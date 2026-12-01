@@ -306,6 +306,17 @@ body.lock{overflow:hidden}
 .d-check[open] .d-show{display:none}
 .d-check p{margin:8px 0 0;font-size:14.5px}
 .d-next{display:grid;gap:6px}
+.d-more{border:1px solid var(--line);background:#FBFAFF;border-radius:12px;padding:9px 12px}
+.d-more>summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--accent)}
+.d-more ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:5px;font-size:14px;overflow-wrap:anywhere}
+.d-ctl{background:#FFFBEF;border-color:#F0DFAE}
+.d-ctl>summary{color:#8A5A00}
+.d-inl{border:0;background:none;padding:0;font:inherit;color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer}
+.home-route{margin:14px 2px 0;font-size:14.5px;color:var(--ink)}
+.home-route a{color:var(--accent);font-weight:700}
+.vhint{flex:1 1 100%;margin:-2px 0 4px;font-size:12.5px;color:var(--muted)}
+.setup-in .vpick{max-width:100%;min-width:0;flex-wrap:wrap}
+.setup-in .vpick select{max-width:100%;min-width:0;flex:1 1 160px}
 .d-next button{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .d-next button:hover{background:var(--accent-soft)}
 .d-next button b{color:var(--accent)} .d-next small{color:var(--muted);font-size:12px}
@@ -1098,7 +1109,7 @@ body[data-view="home"] .brand{display:none}
         <path class="tw t3" d="M150 120 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#B9A6F2"/>
         <circle cx="200" cy="30" r="3" fill="#BFE3FF"/><circle cx="240" cy="120" r="2.5" fill="#FFD66B"/><circle cx="20" cy="20" r="2.5" fill="#F7A9C8"/>
       </svg>
-      <div class="sticky-note" id="snote"><span class="sn-hi" id="sn-hi">Hello! ☺</span><span class="sn-k">★ Today's tip</span><span class="sn-t" id="sn-t">Pick one card, try it on a copy, then tick it ✓</span><div class="sn-row"><button class="sn-lk" type="button" id="sn-show">Show me ›</button><button class="sn-lk" type="button" id="sn-next">Next tip ↻</button></div><div class="sn-mini"><button type="button" data-sngo="basics">Start here</button><button type="button" data-sngo="ask">Ask</button></div></div>
+      <div class="sticky-note" id="snote"><span class="sn-hi" id="sn-hi">Hello! ☺</span><span class="sn-k">★ Today's tip</span><span class="sn-t" id="sn-t">Pick one card, try it on a copy, then tick it ✓</span><div class="sn-row"><button class="sn-lk" type="button" id="sn-show">Show me ›</button><button class="sn-lk" type="button" id="sn-next">Next tip ↻</button></div><div class="sn-mini"><button type="button" data-sngo="basics">Start here</button><button type="button" data-sngo="ask">Ask a question</button></div></div>
     </div>
   </div>
   <nav class="doors" aria-label="What do you want to do?">
@@ -1106,6 +1117,7 @@ body[data-view="home"] .brand{display:none}
     <a class="door dr-task" href="#tools"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2"/><path d="M3 13h18"/></svg><b>Do a work task</b><span>Pick the job. See which tool to use and the steps.</span></a>
     <a class="door dr-path" href="#paths"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20h4.5v-4.5h4.5V11h4.5V6.5h3.5"/></svg><b>Learn step by step</b><span>Five levels, from easy to hard.</span></a>
   </nav>
+  <p class="home-route"><b>New here?</b> Start with the <a href="#finance">Recommended for Finance</a> list, then follow <a href="#paths">Level 1: Excel foundation</a>.</p>
   <div class="progress home-prog">
     <span class="prog-l">Your learning progress: <b id="cnt-done">0</b> of <b id="cnt-all">0</b> features tried <small class="prog-note" title="Ticks are stored in this browser (local storage). They don't follow you to another device or browser, and clearing site data removes them.">(saved in this browser only)</small></span>
     <div class="bar" aria-hidden="true"><i id="bar"></i></div>
@@ -1174,9 +1186,11 @@ body[data-view="home"] .brand{display:none}
   </div>
   <details class="setup" id="setup"><summary>My Microsoft version, Copilot level and what the labels mean</summary>
   <div class="progress setup-in">
-    <label class="vpick">My Microsoft version <select id="myver" aria-label="My Microsoft version"><option value="">Show everything</option><option value="365">Microsoft 365 (subscription)</option><option value="2024">Office 2024</option><option value="2021">Office 2021 (support ended)</option><option value="2019">Office 2019 (support ended)</option><option value="2016">Office 2016 (support ended)</option></select></label>
+    <label class="vpick">Set my Microsoft version <select id="myver" aria-label="My Microsoft version"><option value="">Show everything</option><option value="365">Microsoft 365 (subscription)</option><option value="2024">Office 2024</option><option value="2021">Office 2021 (support ended)</option><option value="2019">Office 2019 (support ended)</option><option value="2016">Office 2016 (support ended)</option></select></label>
     <details class="vhelp"><summary>How do I check?</summary>Open Excel or Word › File › Account. Under Product Information: "Microsoft 365 Apps…" = Microsoft 365. "Office LTSC 2021" or "Office Professional Plus 2021" = Office 2021.</details>
-    <label class="vpick">My Copilot level <select id="mycp" aria-label="My Copilot level"><option value="">Show everything</option><option value="basic">Basic (free Copilot Chat)</option><option value="premium">Premium (Microsoft 365 Copilot licence)</option><option value="full">Full (Premium + Power BI/Fabric capacity)</option></select></label>
+    <p class="vhint">Cards your version can't use get a "Not in …" label.</p>
+    <label class="vpick">Set my Copilot access <select id="mycp" aria-label="My Copilot level"><option value="">Show everything</option><option value="basic">Basic (free Copilot Chat)</option><option value="premium">Premium (Microsoft 365 Copilot licence)</option><option value="full">Full (Premium + Power BI/Fabric capacity)</option></select></label>
+    <p class="vhint">Basic, Premium and Full are this site's own labels, not Microsoft licence names. Premium means the Microsoft 365 Copilot licence. Full means Premium plus Copilot in Power BI/Fabric capacity set up by IT.</p>
   </div>
   <p class="ver-warn" id="ver-warn" hidden></p>
   <details class="legend-d" id="legend-d"><summary>What the labels mean</summary>
@@ -1188,10 +1202,11 @@ body[data-view="home"] .brand{display:none}
     <span class="sw"><span style="color:var(--core)">★</span> Core, must know</span>
     <span class="sw"><span class="pill it">IT</span> IT may block</span>
     <span class="sw"><span class="pill lic">Licence</span> needs paid add-on</span>
-    <span class="sw"><span class="pill old">Old ver.</span> breaks in older Office</span>
-    <span class="sw"><span class="pill cp-basic">Copilot Basic</span> no paid Copilot licence</span>
-    <span class="sw"><span class="pill cp-premium">Copilot Premium</span> Microsoft 365 Copilot licence</span>
-    <span class="sw"><span class="pill cp-full">Copilot Full</span> Premium + Power BI/Fabric capacity</span>
+    <span class="sw"><span class="pill old">Old ver.</span> old version: breaks in older Office</span>
+    <span class="sw"><span class="pill fin">F&amp;A pick</span> recommended for Finance &amp; Accounts</span>
+    <span class="sw"><span class="pill cp-basic">Copilot Basic</span> site label: no paid Copilot licence</span>
+    <span class="sw"><span class="pill cp-premium">Copilot Premium</span> site label: needs the Microsoft 365 Copilot licence</span>
+    <span class="sw"><span class="pill cp-full">Copilot Full</span> site label: Premium + Power BI/Fabric capacity</span>
   </div></details>
   </details>
   <div id="notes"></div>
@@ -1691,10 +1706,12 @@ function openDrawer(idx){
     <div class="d-sec"><div class="d-k">${K("Why Finance would use it")}</div><div class="use">${esc(it.use)}</div></div>
     <div class="d-sec"><div class="d-k">${K("Before you start")}</div><div class="d-before">${before}</div></div>
     ${it.where?`<div class="d-sec"><div class="d-k">${K("Where to find it")}</div><div class="d-where">${esc(it.where)}</div></div>`:""}
-    ${it.tryit?`<div class="d-try"><div class="d-k">${K("Try it yourself")}${tl?`<span class="d-time">${esc(tl)}</span>`:""}</div><p>${esc(it.tryit)}</p><p class="d-hint">Use sample data or a copy of a real file, never the live file.</p></div>`:""}
+    ${it.tryit?`<div class="d-try"><div class="d-k">${K("Try it yourself")}${tl?`<span class="d-time">${esc(tl)}</span>`:""}</div><p>${esc(it.tryit)}</p><p class="d-hint">Use sample data or a copy of a real file, never the live file.${it.app==="b"?" Before you share, check that the total matches the source file or SAP extract.":""}</p></div>`:""}
     ${it.steps && it.steps.length?`<div class="d-sec"><div class="d-k">${K("Step by step")}</div><ol class="d-steps">${it.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:""}
     ${it.result?`<div class="d-res2"><div class="d-k">${K("Expected result")}</div><p>${esc(it.result)}</p></div>`:""}
+    ${Array.isArray(it.further)&&it.further.length?`<details class="d-more"><summary>Go further (optional)</summary><ul>${it.further.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}
     ${ml.length?`<div class="d-watch"><span class="d-k">${K(ml.length>1?"Common mistakes":"Common mistake / watch out")}</span>${ml.length>1?`<ul>${ml.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:esc(ml[0])}</div>`:""}
+    ${stdBox(it)}
     ${Array.isArray(it.check)&&it.check.length===2?`<details class="d-check"><summary><span class="d-k">Quick check</span><span>${esc(it.check[0])}</span><span class="d-show">Show answer</span></summary><p>${esc(it.check[1])}</p></details>`:""}
     ${it.example?`<div class="d-sec"><div class="d-k">Example</div><div class="d-ex">${esc(it.example)}</div></div>`:""}
     <div class="d-sec"><div class="d-k">${it.pic?"What it looks like":"Where to click and the result"}</div>${it.pic?picHTML(it.pic):uiPic(it)}</div>
@@ -1712,6 +1729,24 @@ function hbRef(ref){ // "xl|Tables & clean data" -> {href, label}
   if (!ref) return null; const [sid, t] = ref.split("|");
   let idx = -1; if (HB){ const sb = HB.subjects.find(x=>x.id===sid); if (sb) idx = sb.pages.findIndex(p=>p.t===t); }
   return {href: "#handbook-" + sid + (idx > 0 ? "-" + idx : ""), label: t, key: idx >= 0 ? sid + ":" + idx : ""};
+}
+function stdBox(it){
+  const link = id => { const i = items.findIndex(f=>f.id===id); return i >= 0 ? `<button type="button" class="d-inl" data-open="${i}">${esc(items[i].name)}</button>` : ""; };
+  if (it.app === "a") return `<details class="d-more d-ctl"><summary>Before you use a flow for real</summary><ul>
+    <li>Add a co-owner, so the flow keeps running when you are away.</li>
+    <li>Save files to a shared SharePoint or Teams folder, not your personal OneDrive.</li>
+    <li>Get a message when it fails, and check the run history each month. See ${link("FEAT-FLOW-010")}.</li>
+    <li>Test with duplicates and unusual emails or files before you rely on it.</li>
+    <li>Check the licence and your company's data rules with IT.</li>
+    <li>Keep posting entries and releasing bank payments outside the flow unless your company has formally approved it.</li></ul></details>`;
+  if (it.app === "q") return `<details class="d-more d-ctl"><summary>Refresh failed? Check these</summary><ul>
+    <li>Source file moved or renamed: fix the path in the first step (Source) under Applied Steps.</li>
+    <li>A column was renamed in the source: fix the step that still uses the old name.</li>
+    <li>The path points to someone's own C: drive: move the file to SharePoint or OneDrive.</li>
+    <li>Sign-in expired: Data › Get Data › Data Source Settings › Edit Permissions.</li>
+    <li>Errors after a type change: check the column's data type and locale. See ${link("FEAT-PQ-005")}.</li>
+    <li>Typing in the loaded table does not change the source or the steps, and the next refresh overwrites it. Make changes in Power Query.</li></ul></details>`;
+  return "";
 }
 function practiceLabel(m){
   if (!m) return "";

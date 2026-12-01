@@ -11,7 +11,10 @@ const ALLOWED = [
   /^data\.json:\.?versions\[(8|17)\]\.(v2016|v2019|v2021|v2024|fails)$/, // Python in Excel, PowerPoint Zoom (logged 27 Nov 2026)
   /^data\.json:\.?features\[\d+\]\.updated$/,                          // card got new content (Try it) on 27 Nov 2026
   /^data\.json:\.?changes/,
-  /^data\.json:\.?features\[102\]\.licence$/                          // Workspaces & Apps: F64 correction, verified on Microsoft Learn (logged 1 Dec 2026)
+  /^data\.json:\.?features\[102\]\.licence$/,
+  /^data\.json:\.?features\[(21|22)\]\.steps\[\d+\]$/,                 // SUMIFS, XLOOKUP: beginner steps with sample cells; old steps kept in "further" (logged 1 Dec 2026)
+  /^data\.json:\.?features\[22\]\.mistakes\[2\]$/,                       // XLOOKUP: removed a duplicate of the card's own #NAME? warning (logged 1 Dec 2026)
+  /^data\.json:\.?features\[(139|144)\]\.use$/                          // Sharing link types, Retention labels: wording (logged 1 Dec 2026)                          // Workspaces & Apps: F64 correction, verified on Microsoft Learn (logged 1 Dec 2026)
 ];
 const problems = [];
 function walk(a, b, p) {

@@ -19,7 +19,11 @@
     "Learning paths: a \"Where you are\" summary with steps done, a progress bar and the next step for each level, worked out from your own ticks.",
     "Last verified dates on 23 fast-changing cards: 20 Copilot and Auto-refresh PivotTables cards use the dates their official sources were checked (22 and 27 Nov 2026); Workspaces & Apps, Scheduled refresh & gateway, and Cloud flow or desktop flow? were checked today (Microsoft Learn: Configure scheduled refresh; Licenses and subscriptions for business users; Power Automate licensing FAQ; Types of Power Automate licenses).",
     "Workspaces & Apps: licence note corrected. Free users can view only on Fabric F64 or larger (or Premium P) capacity; smaller F capacities still need Pro for every viewer (Microsoft Learn: Licenses and subscriptions for business users).",
-    "Simpler menu: five big buttons on every page (Home, Apps, Tasks, Steps, More). Home now has one search box and three big buttons; Apps shows every app as a tile; More holds everything else. Your Microsoft version, Copilot level and the label meanings are now in one folded line on the feature cards page, and the welcome pop-up no longer opens by itself. No content was removed."
+    "Simpler menu: five big buttons on every page (Home, Apps, Tasks, Steps, More). Home now has one search box and three big buttons; Apps shows every app as a tile; More holds everything else. Your Microsoft version, Copilot level and the label meanings are now in one folded line on the feature cards page, and the welcome pop-up no longer opens by itself. No content was removed.",
+    "XLOOKUP and SUMIFS: the steps now walk through a small example with real cells (sheet names, columns and the exact formula to type), and the advanced variations (several columns, last match, Table references, grids) moved to a new \"Go further\" section. Nothing was removed.",
+    "How-to panels: Power Automate cards show a \"Before you use a flow for real\" checklist (co-owner, shared folder, failure alerts, licence and data rules, no bank release in the flow); Power Query cards show a \"Refresh failed? Check these\" list; Power BI practice tasks remind you to check totals against the source.",
+    "Clearer wording: \"Set my Microsoft version\" and \"Set my Copilot access\" now say what they do; Copilot Basic, Premium and Full are marked as this site's labels, not Microsoft licence names; the label list explains F&A pick; Home suggests a first step for new visitors; the tip note's \"Ask\" button now reads \"Ask a question\".",
+    "Sharing link types and Retention labels: F&A use wording now points to your company's sharing policy and retention schedule; Rules: one more common mistake about rules that are too broad. XLOOKUP: removed a common mistake that repeated the card's own #NAME? warning."
    ]
   },
   {
@@ -1642,9 +1646,10 @@
    "oldVersion": "",
    "where": "Formulas › Math & Trig › SUMIFS",
    "steps": [
-    "Pattern: =SUMIFS(sum_range, criteria_range1, criteria1, …)",
-    "Example: =SUMIFS(tblGL[Amount], tblGL[CoCode], $A2, tblGL[Period], B$1)",
-    "Lock with $ so it copies across a grid"
+    "Use an expense list with Cost Centre in column A, Month in column B and Amount in column C (rows 2 to 200)",
+    "In F1 type a cost centre, e.g. CC100, and in G1 type a month exactly as it appears in column B, e.g. Apr",
+    "In H1 type =SUMIFS($C$2:$C$200, $A$2:$A$200, F1, $B$2:$B$200, G1) and press Enter",
+    "Check: filter the list on CC100 and Apr, select the Amount cells, and compare the Sum in the status bar with H1"
    ],
    "plain": "Add up (or count) only the rows that meet your conditions.",
    "example": "=SUMIFS(Amount, CoCode, \"1000\", Month, \"Oct\") adds only company 1000's October amounts.",
@@ -1699,6 +1704,12 @@
    "check": [
     "Your SUMIFS total is lower than the total you get by filtering the same rows. What is the most likely cause?",
     "Some amounts or criteria values are stored as text or have extra spaces, so those rows don't match. Convert them to numbers or TRIM them."
+   ],
+   "further": [
+    "Pattern: =SUMIFS(sum_range, criteria_range1, criteria1, …)",
+    "Example: =SUMIFS(tblGL[Amount], tblGL[CoCode], $A2, tblGL[Period], B$1)",
+    "Lock with $ so it copies across a grid",
+    "COUNTIFS uses the same criteria pairs with no sum range: =COUNTIFS($A$2:$A$200, F1). AVERAGEIFS has the same shape as SUMIFS: =AVERAGEIFS($C$2:$C$200, $A$2:$A$200, F1)"
    ]
   },
   {
@@ -1715,9 +1726,11 @@
    "oldVersion": "Excel 2019 and older show #NAME? when they recalculate. Use INDEX+MATCH for files going to old Excel.",
    "where": "Formulas › Lookup & Reference › XLOOKUP",
    "steps": [
-    "=XLOOKUP(lookup_value, lookup_array, return_array, \"Not found\")",
-    "Return several columns: select them all as return_array",
-    "Last match: add match mode 0 and search mode -1"
+    "On a sheet named Vendors, type Vendor Code in A1 and Vendor Name in B1, then a few rows below, e.g. V001 · ABC Supplies, V002 · Global Pack",
+    "On your AP sheet, put the vendor codes in column A (from A2) and leave column B empty for the names",
+    "Click B2 and type =XLOOKUP(A2, Vendors!$A$2:$A$50, Vendors!$B$2:$B$50, \"Not found\") then press Enter",
+    "Double-click the small square at the bottom-right of B2 to copy the formula down",
+    "Check: a code that is not on the Vendors sheet shows Not found instead of #N/A"
    ],
    "plain": "Find a value in one list and bring back related information. It's the modern, easier VLOOKUP.",
    "example": "=XLOOKUP(\"V001\", VendorID, VendorName, \"Not found\") returns 'ABC Supplies'.",
@@ -1753,12 +1766,17 @@
    ],
    "mistakes": [
     "Codes don't match because of leading or trailing spaces, or because one column holds numbers stored as text. Use TRIM, or convert both columns to the same type.",
-    "Lookup and return ranges of different sizes give #VALUE!. Select whole Table columns.",
-    "Sent to someone on Excel 2019 or older, the formula shows #NAME?. Check the Sharing & old versions tab first."
+    "Lookup and return ranges of different sizes give #VALUE!. Select whole Table columns."
    ],
    "check": [
     "Why give XLOOKUP a fourth argument such as \"Not found\"?",
     "Without it, missing codes show #N/A. With it, you see a clear message you can filter and follow up, and totals are not broken by errors."
+   ],
+   "further": [
+    "Pattern: =XLOOKUP(lookup_value, lookup_array, return_array, \"Not found\")",
+    "Return several columns: select them all as return_array",
+    "Last match: add match mode 0 and search mode -1",
+    "With Tables: =XLOOKUP([@Code], tblVendor[Code], tblVendor[Name], \"Not found\") grows with the table and needs no $ signs"
    ]
   },
   {
@@ -4174,7 +4192,8 @@
     "FEAT-FLOW-002"
    ],
    "mistakes": [
-    "Emails already in your Inbox don't move: rules act on new mail unless you use Run Rules Now."
+    "Emails already in your Inbox don't move: rules act on new mail unless you use Run Rules Now.",
+    "A rule that is too broad (e.g. every email with \"invoice\" in the subject) can move urgent emails out of sight. Make conditions specific and check the target folder daily."
    ]
   },
   {
@@ -6271,7 +6290,7 @@
    "level": "B",
    "core": true,
    "what": "Specific people / people in the organisation / anyone with the link. Can block download.",
-   "use": "Share payroll schedule only with HOD, view-only.",
+   "use": "Share a payroll schedule only with the people authorised to see it: Specific people, view only, and block download where needed. Follow your company's sharing policy.",
    "version": "Cloud files",
    "it": "'Anyone' links are usually disabled; external sharing restricted.",
    "licence": "",
@@ -6436,7 +6455,7 @@
    "level": "A",
    "core": false,
    "what": "Keep or delete content automatically after a period.",
-   "use": "Accounting records kept 7 years (Companies Act 2016).",
+   "use": "Accounting records kept 7 years (Companies Act 2016). Tax, payroll and contract records can have different periods, so follow your company's approved retention schedule.",
    "version": "SharePoint",
    "it": "Set up by IT/compliance only.",
    "licence": "",
@@ -6450,7 +6469,7 @@
    "example": "Invoices labelled 'Keep 7 years' can't be deleted before 2033.",
    "watch": "Only IT/compliance can set these up.",
    "minv": "cloud",
-   "updated": "2026-11-04"
+   "updated": "2026-12-01"
   },
   {
    "id": "FEAT-ONENOTE-001",
