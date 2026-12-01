@@ -1036,6 +1036,9 @@ body[data-view="home"] .brand{display:none}
 .mt:hover{border-color:var(--accent)}
 .mt b{font-size:16px;color:var(--accent)} .mt span{font-size:13.5px;color:var(--muted)}
 .ncrumb:empty{display:none}
+#old-new{scroll-margin-top:150px}
+.ncx{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.ncx a{background:#E9F8F1!important;border-color:#BFE3CF!important;color:#0B6E4F!important}
 .ncrumb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
 .ncrumb a{color:var(--accent);font-weight:700;text-decoration:none;border:1px solid #D9D0F5;background:#fff;border-radius:99px;padding:6px 14px}
 .ncrumb h2{display:flex;align-items:center;gap:10px;margin:0;font-size:24px}
@@ -1132,7 +1135,7 @@ body[data-view="home"] .brand{display:none}
   <div class="mtiles">
     <a class="mt" href="#basics"><b>Button guide</b><span>What each button on the ribbon does</span></a>
     <a class="mt" href="#handbook"><b>Handbook</b><span>One topic per page, with a quiz</span></a>
-    <a class="mt" href="#formulas"><b>Excel formulas</b><span>New functions and old-to-new swaps</span></a>
+    <a class="mt" href="#old-new"><b>Excel formulas: old → new</b><span>VLOOKUP → XLOOKUP and other swaps, plus new functions</span></a>
   </div>
 </section>
 <section class="panel" id="v-more" hidden>
@@ -1141,6 +1144,7 @@ body[data-view="home"] .brand{display:none}
   <h3 class="mt-h">Look something up</h3>
   <div class="mtiles">
     <a class="mt" href="#faq"><b>Common questions</b><span>Short answers to things people often ask</span></a>
+    <a class="mt" href="#old-new"><b>Excel formulas: old → new</b><span>VLOOKUP → XLOOKUP and other swaps</span></a>
     <a class="mt" href="#files"><b>Save as types</b><span>Which file type to save as, and why</span></a>
     <a class="mt" href="#notes" data-pickapp="all"><b>All feature cards</b><span>Search and filter every card</span></a>
   </div>
@@ -1239,7 +1243,7 @@ body[data-view="home"] .brand{display:none}
       <div class="lvlrow" id="fx-fams" style="margin:0"></div></div>
   </div>
   <p id="fx-loading" class="empty">Loading formulas…</p>
-  <h2 class="sec-title">Old way → new way</h2>
+  <h2 class="sec-title" id="old-new">Old way → new way</h2>
   <p class="lead2">The struck-out formula is the old way; the green one is the new way to use instead.</p>
   <div class="swaps" id="fx-swaps"></div>
   <h2 class="sec-title">New functions and what they do</h2>
@@ -1919,7 +1923,7 @@ function initSession(){
   $("ss-ch").addEventListener("click", e=>{ const b = e.target.closest("[data-t]"); if (!b) return; v.currentTime = +b.dataset.t + 0.05; v.play().catch(()=>{}); });
   v.addEventListener("timeupdate", ()=>{ let k = 0; SS_CH.forEach((c,i)=>{ if (v.currentTime >= c[0]) k = i; }); $("ss-ch").querySelectorAll("li").forEach((li,i)=>li.classList.toggle("on", i===k)); });
 }
-const SUBV = {finance:"paths", cycle:"learn", compat:"sharing", "share-files":"sharing", "lic-check":"it", "lic-who":"it", "copilot-check":"it", safety:"it"};
+const SUBV = {"old-new":"formulas", finance:"paths", cycle:"learn", compat:"sharing", "share-files":"sharing", "lic-check":"it", "lic-who":"it", "copilot-check":"it", safety:"it"};
 function showView(v){
   let sub = "";
   if (SUBV[v]){ sub = v; v = SUBV[v]; }
@@ -1965,7 +1969,8 @@ function renderCrumb(){
   const el = $("ncrumb"); if (!el || !DATA) return;
   const a = S.app !== "all" ? appById[S.app] : null;
   $("v-notes").classList.toggle("one-app", !!a);
-  el.innerHTML = `<a href="#apps">‹ All apps</a>` + (a ? `<h2 style="--c:var(${a.c})">${tile(a)}${esc(a.name)}</h2>` : `<h2>All feature cards</h2>`);
+  const extra = a && a.id === "x" ? `<span class="ncx"><a href="#old-new">Formulas: old → new</a><a href="#formulas">New functions</a></span>` : "";
+  el.innerHTML = `<a href="#apps">‹ All apps</a>` + (a ? `<h2 style="--c:var(${a.c})">${tile(a)}${esc(a.name)}</h2>` : `<h2>All feature cards</h2>`) + extra;
 }
 document.addEventListener("click", e=>{
   const pa = e.target.closest("[data-pickapp]"); if (!pa || !DATA) return;
@@ -2535,6 +2540,7 @@ function renderFormulas(){
     <div class="sw-f"><code class="o">${esc(s[3])}</code><code class="n">${esc(s[4])}</code></div>
     ${ok(s[5])?"":`<p class="warn">Not in your chosen version. Keep the old way for files going to older Excel.</p>`}
     ${ytLink("Excel "+s[1].split(" ")[0]+" vs "+s[0].split(" ")[0]+" tutorial","Watch")}</div>`).join("");
+  if (location.hash === "#old-new" && !FXs.q) setTimeout(()=>{ const h = $("old-new"); if (h) h.scrollIntoView({block:"start"}); }, 30);
   const list = FX.fns.filter(f=>(FXs.fam==="All"||f[1]===FXs.fam) && (!q || f.join(" ").toLowerCase().includes(q)));
   $("fx-fns").innerHTML = list.map(f=>`<article class="fn ${ok(f[2])?'':'dim'}">
     <div class="fn-h"><h3>${esc(f[0])}</h3><span class="vb v${f[2]}">${vlabel(f[2])}</span></div>
