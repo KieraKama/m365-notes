@@ -13,6 +13,7 @@ const ALLOWED = [
   /^data\.json:\.?changes/,
   /^data\.json:\.?features\[102\]\.licence$/,
   /^data\.json:\.?features\[(21|22)\]\.steps\[\d+\]$/,                 // SUMIFS, XLOOKUP: beginner steps with sample cells; old steps kept in "further" (logged 1 Dec 2026)
+  /^data\.json:\.?features\[(33|58|60|89|91)\]\.steps\[\d+\]$/,   // PivotTable, From Folder, Merge, relationships, measures: basic-first steps; old steps kept in "further" (logged 1 Dec 2026)
   /^data\.json:\.?features\[22\]\.mistakes\[2\]$/,                       // XLOOKUP: removed a duplicate of the card's own #NAME? warning (logged 1 Dec 2026)
   /^data\.json:\.?features\[(139|144)\]\.use$/                          // Sharing link types, Retention labels: wording (logged 1 Dec 2026)                          // Workspaces & Apps: F64 correction, verified on Microsoft Learn (logged 1 Dec 2026)
 ];

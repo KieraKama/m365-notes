@@ -23,7 +23,9 @@
     "XLOOKUP and SUMIFS: the steps now walk through a small example with real cells (sheet names, columns and the exact formula to type), and the advanced variations (several columns, last match, Table references, grids) moved to a new \"Go further\" section. Nothing was removed.",
     "How-to panels: Power Automate cards show a \"Before you use a flow for real\" checklist (co-owner, shared folder, failure alerts, licence and data rules, no bank release in the flow); Power Query cards show a \"Refresh failed? Check these\" list; Power BI practice tasks remind you to check totals against the source.",
     "Clearer wording: \"Set my Microsoft version\" and \"Set my Copilot access\" now say what they do; Copilot Basic, Premium and Full are marked as this site's labels, not Microsoft licence names; the label list explains F&A pick; Home suggests a first step for new visitors; the tip note's \"Ask\" button now reads \"Ask a question\".",
-    "Sharing link types and Retention labels: F&A use wording now points to your company's sharing policy and retention schedule; Rules: one more common mistake about rules that are too broad. XLOOKUP: removed a common mistake that repeated the card's own #NAME? warning."
+    "Sharing link types and Retention labels: F&A use wording now points to your company's sharing policy and retention schedule; Rules: one more common mistake about rules that are too broad. XLOOKUP: removed a common mistake that repeated the card's own #NAME? warning.",
+    "PivotTable, Get Data from Folder, Merge queries, Star schema & relationships, and DAX measures: the steps now walk through one small example that matches each card's practice task (with a check at the end), and the advanced steps moved to \"Go further\". Nothing was removed.",
+    "New card: Finance payment scams: red flags (BEC), with steps for checking payment and bank-detail requests, QR-code warnings, what to do if money has already gone, and a quick check. Added to Recommended for Finance (Microsoft Security: What is business email compromise; Microsoft Security blog: AI-assisted executive impersonation and invoice fraud, 10 Sep 2026; Microsoft Support: Phishing and suspicious behavior in Outlook; Microsoft Defender for Office 365 blog: QR code phishing)."
    ]
   },
   {
@@ -613,6 +615,22 @@
   [
    "Configure scheduled refresh (Microsoft Learn)",
    "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh"
+  ],
+  [
+   "What is business email compromise (BEC)? (Microsoft Security)",
+   "https://www.microsoft.com/en-us/security/business/security-101/what-is-business-email-compromise-bec"
+  ],
+  [
+   "Protecting organizations from AI-assisted executive impersonation and invoice fraud (Microsoft Security blog, 10 Sep 2026)",
+   "https://www.microsoft.com/en-us/security/blog/2026/09/10/protecting-organizations-ai-assisted-executive-impersonation-invoice-fraud/"
+  ],
+  [
+   "Phishing and suspicious behavior in Outlook (Microsoft Support)",
+   "https://support.microsoft.com/en-us/outlook/mail/phishing-and-suspicious-behavior-in-outlook"
+  ],
+  [
+   "Protect your organizations against QR code phishing (Microsoft Defender for Office 365 blog)",
+   "https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/protect-your-organizations-against-qr-code-phishing-with-defender-for-office-365/4007041"
   ]
  ],
  "apps": [
@@ -2297,10 +2315,11 @@
    "oldVersion": "",
    "where": "Insert › PivotTable",
    "steps": [
-    "Click inside your Table › Insert › PivotTable › New Worksheet",
-    "Drag Account to Rows, Company to Columns, Amount to Values",
-    "Right-click › Refresh after the data changes",
-    "PivotTable Design › Report Layout › Show in Tabular Form"
+    "Use an expense list with Cost Centre, Month and Amount columns. Click any cell in it and press Ctrl+T (tick My table has headers)",
+    "Insert › PivotTable › choose New Worksheet › OK",
+    "In the PivotTable Fields pane, drag Cost Centre to Rows, Month to Columns and Amount to Values",
+    "Check the Values box says Sum of Amount. If it says Count of Amount, click it › Value Field Settings › Sum",
+    "Check: the Grand Total equals the total of the Amount column (select the column and read Sum in the status bar)"
    ],
    "plain": "Summarise thousands of rows into a small table by dragging fields, with no formulas.",
    "example": "50,000 GL lines become a table of account × company totals in 10 seconds.",
@@ -2362,6 +2381,13 @@
    "check": [
     "You added June rows to the source, but the PivotTable still shows May totals. What two things do you check?",
     "That the source is a Table (or the range includes the new rows), and that you refreshed the PivotTable (right-click › Refresh)."
+   ],
+   "further": [
+    "Click inside your Table › Insert › PivotTable › New Worksheet",
+    "Drag Account to Rows, Company to Columns, Amount to Values",
+    "Right-click › Refresh after the data changes",
+    "PivotTable Design › Report Layout › Show in Tabular Form",
+    "Months sort A to Z when they are text (Apr, Aug, Dec…). Use a real date column and group it by Months, or add a month-number column to sort by"
    ]
   },
   {
@@ -3272,10 +3298,11 @@
    "oldVersion": "Excel 2010/2013 need the free add-in; refresh breaks if the folder is on your C: drive.",
    "where": "Data › Get Data › From File › From Folder (or From SharePoint Folder)",
    "steps": [
-    "Put all monthly files (same layout) in one folder",
-    "Get Data › From Folder › Combine & Transform Data",
-    "Clean the 'Transform Sample File' query once; all files follow",
-    "Next month: drop the new file in the folder › Data › Refresh All"
+    "Make a folder and save three monthly files with the same columns in it, e.g. Jan.xlsx, Feb.xlsx and Mar.xlsx. Keep nothing else in the folder",
+    "In a new workbook: Data › Get Data › From File › From Folder › pick the folder › Open",
+    "Click Combine › Combine & Transform Data, choose the sheet or table that holds the data › OK",
+    "In Power Query, check that the Source.Name column shows all three file names, then Home › Close & Load",
+    "Check: Data › Queries & Connections shows the rows loaded. It should equal the three files' rows added together"
    ],
    "plain": "Power Query reads every file in a folder and stacks them into one table. New month = drop the file in and refresh.",
    "example": "Jan.xlsx, Feb.xlsx, Mar.xlsx (1,000 rows each) become one 3,000-row table. Add Apr.xlsx, Refresh, and it's 4,000 rows.",
@@ -3306,6 +3333,13 @@
    "check": [
     "Next month you drop a new file into the folder. What do you click to include it?",
     "Data › Refresh All. The query reads every file in the folder again, so the new month is added without changing any steps."
+   ],
+   "further": [
+    "Put all monthly files (same layout) in one folder",
+    "Get Data › From Folder › Combine & Transform Data",
+    "Clean the 'Transform Sample File' query once; all files follow",
+    "Next month: drop the new file in the folder › Data › Refresh All",
+    "Files the team shares: use Get Data › From File › From SharePoint Folder, so the query does not depend on your own PC"
    ]
   },
   {
@@ -3385,10 +3419,12 @@
    "oldVersion": "",
    "where": "Power Query › Home › Merge Queries",
    "steps": [
-    "Merge Bank with System on Amount (plus Date or Reference)",
-    "Join Kind: Left Anti › shows bank items not in the books",
-    "Do it again System → Bank for the other side",
-    "Load both lists as your reconciling items"
+    "Make the bank statement and the cash book each a Table (Ctrl+T). Name them Bank and Books (Table Design › Table Name)",
+    "For each one: click inside it › Data › From Table/Range, then in Power Query Home › Close & Load To… › Only Create Connection",
+    "Data › Get Data › Combine Queries › Merge. Top: Bank. Bottom: Books",
+    "Click the Reference column in both tables, then Ctrl+click Amount in both (same order). Join Kind: Left Anti (rows only in first) › OK",
+    "Remove the empty Books column that the merge adds, then Home › Close & Load",
+    "Check: every line in the result is a bank line you cannot find in the cash book"
    ],
    "plain": "Join two tables on a common column, like a lookup for whole tables. 'Anti join' shows what's missing.",
    "example": "Bank 100 rows, books 98 rows. Left Anti join (Bank vs Books) shows the 2 bank items not in your books.",
@@ -3431,6 +3467,12 @@
    "check": [
     "What does a Left Anti join return?",
     "Rows from the first table that have no match in the second table, for example bank lines that are not yet in the cash book."
+   ],
+   "further": [
+    "Merge Bank with System on Amount (plus Date or Reference)",
+    "Join Kind: Left Anti › shows bank items not in the books",
+    "Do it again System → Bank for the other side",
+    "Load both lists as your reconciling items"
    ]
   },
   {
@@ -4472,10 +4514,11 @@
    "oldVersion": "",
    "where": "Power BI Desktop › Model view",
    "steps": [
-    "Keep amounts (facts) separate from lists (dimensions) in Power Query",
-    "Model view › drag the key from dimension to fact",
-    "One-to-many, single direction",
-    "Hide key columns in the fact table"
+    "Get Data: load a Sales table (Date, CustomerCode, Amount) and a Customer table (CustomerCode, CustomerName, Group). Each customer must appear only once in Customer",
+    "Open Model view (icons on the left side of Power BI Desktop)",
+    "Drag CustomerCode from Customer onto CustomerCode in Sales. Do the same for your Date and Product tables",
+    "Double-click the new line. Check Cardinality is One to many (1:*) or Many to one (*:1), depending on which table is listed first, and Cross filter direction is Single › OK",
+    "In Report view, add a table visual with Customer Group and Sales Amount. Check the total matches the source file"
    ],
    "plain": "Organise data as one central table of transactions linked to smaller lookup tables. Faster and easier.",
    "example": "Sales (amounts) in the middle, linked to Date, Customer, Company. Filter Company B and Sales follows.",
@@ -4516,6 +4559,12 @@
    "check": [
     "Which table belongs on the \"one\" side of the relationship: Customer or Sales?",
     "Customer. Each customer appears once (one) and can have many sales lines (many)."
+   ],
+   "further": [
+    "Keep amounts (facts) separate from lists (dimensions) in Power Query",
+    "Model view › drag the key from dimension to fact",
+    "One-to-many, single direction",
+    "Hide key columns in the fact table"
    ]
   },
   {
@@ -4591,9 +4640,11 @@
    "oldVersion": "",
    "where": "Home › New measure",
    "steps": [
-    "Total Sales = SUM(Sales[Amount])",
-    "Sales Co A = CALCULATE([Total Sales], Company[Code] = \"1000\")",
-    "Var % = DIVIDE([Actual] - [Budget], [Budget])"
+    "In Report view, click the Sales table in the Data pane, then Home › New measure",
+    "In the formula bar type Total Sales = SUM(Sales[Amount]) and press Enter",
+    "Add a Card visual and drag Total Sales into it. Check it equals the source total",
+    "New measure again: Sales North = CALCULATE([Total Sales], Sales[Region] = \"North\")",
+    "Add a table visual with Region, Total Sales and Sales North. Total Sales changes by region; Sales North shows the North total on every row"
    ],
    "plain": "Measures are formulas that recalculate for every filter. CALCULATE changes which data a measure looks at.",
    "example": "[Sales] = 10m total. Click Company A, it shows 4m. [Sales Co A] always shows 4m.",
@@ -4643,6 +4694,11 @@
    "check": [
     "Why write DIVIDE([Actual]-[Budget],[Budget]) instead of ([Actual]-[Budget])/[Budget]?",
     "DIVIDE returns blank (or a value you choose) when the budget is zero, instead of an error."
+   ],
+   "further": [
+    "Total Sales = SUM(Sales[Amount])",
+    "Sales Co A = CALCULATE([Total Sales], Company[Code] = \"1000\")",
+    "Var % = DIVIDE([Actual] - [Budget], [Budget])"
    ]
   },
   {
@@ -8135,7 +8191,10 @@
     "Select the email › Report › Report phishing",
     "If you clicked a link or entered a password, tell IT straight away"
    ],
-   "updated": "2026-11-05"
+   "updated": "2026-11-05",
+   "next": [
+    "FEAT-SEC-006"
+   ]
   },
   {
    "id": "FEAT-SEC-003",
@@ -9422,6 +9481,65 @@
     ]
    ],
    "verified": "2026-11-27"
+  },
+  {
+   "id": "FEAT-SEC-006",
+   "app": "sec",
+   "name": "Finance payment scams: red flags (BEC)",
+   "level": "B",
+   "core": true,
+   "plain": "Scammers pretend to be your boss, a supplier or a colleague and push Finance to pay into their bank account. Spotting the signs stops the payment.",
+   "what": "Business email compromise (BEC): fake or hacked email accounts that ask for urgent payments, new bank details or invoice approvals. QR codes in emails are another trick to steal your sign-in.",
+   "use": "AP payments, supplier bank-detail changes, and \"urgent\" payment requests that appear to come from management.",
+   "example": "An email showing your CEO's name says \"Pay this invoice today and keep it between us\". The address behind the name is one letter different from the real one. Don't pay: check with the CEO another way and report the email.",
+   "watch": "Replying to the same email is not a check. If the account was hacked, the scammer answers. Check through a channel you already trust.",
+   "version": "All versions",
+   "minv": "all",
+   "it": "IT decides where reported emails go. No Report button in your Outlook? Ask IT how to report.",
+   "licence": "",
+   "oldVersion": "",
+   "where": "Outlook › select the email › Report › Report phishing",
+   "steps": [
+    "Stop when an email asks you to pay urgently, change bank details, keep it secret, or move the conversation to text or WhatsApp",
+    "Look at the address behind the name: one letter different, or a name that doesn't match the address, is a warning sign",
+    "Be wary of \"forwarded\" threads that show an approval: scammers fake them. Check the approval in your normal approval record",
+    "Check the request through a channel you already trust, such as a phone number in your own records, and follow your company's payment approval steps",
+    "Don't scan QR codes in emails that ask you to sign in, verify your account or sign a document",
+    "Report it: select the email › Report › Report phishing, and tell your manager and IT",
+    "If money has already gone, call your bank straight away to try to stop or recall the transfer"
+   ],
+   "mistakes": [
+    "Changing a supplier's bank details in the system from an email, or a letter attached to it, without an independent check.",
+    "Trusting an email because it looks like part of a real thread. Fake threads can copy names, signatures and earlier messages."
+   ],
+   "check": [
+    "A supplier emails new bank details for this month's payment. What do you do?",
+    "Don't update the details or pay yet. Call the supplier on a number you already have in your records (not one from the email), confirm the change, and follow your company's approval steps."
+   ],
+   "next": [
+    "FEAT-SEC-002",
+    "FEAT-SEC-001"
+   ],
+   "src": [
+    [
+     "What is business email compromise (BEC)? (Microsoft Security)",
+     "https://www.microsoft.com/en-us/security/business/security-101/what-is-business-email-compromise-bec"
+    ],
+    [
+     "Protecting organizations from AI-assisted executive impersonation and invoice fraud (Microsoft Security blog, 10 Sep 2026)",
+     "https://www.microsoft.com/en-us/security/blog/2026/09/10/protecting-organizations-ai-assisted-executive-impersonation-invoice-fraud/"
+    ],
+    [
+     "Phishing and suspicious behavior in Outlook (Microsoft Support)",
+     "https://support.microsoft.com/en-us/outlook/mail/phishing-and-suspicious-behavior-in-outlook"
+    ],
+    [
+     "Protect your organizations against QR code phishing (Microsoft Defender for Office 365 blog)",
+     "https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/protect-your-organizations-against-qr-code-phishing-with-defender-for-office-365/4007041"
+    ]
+   ],
+   "verified": "2026-12-01",
+   "updated": "2026-12-01"
   }
  ],
  "tasks": [
@@ -13161,7 +13279,8 @@
     "Sharing safely & AI",
     [
      "FEAT-EXCEL-040",
-     "FEAT-COPILOT-001"
+     "FEAT-COPILOT-001",
+     "FEAT-SEC-006"
     ]
    ]
   ]
