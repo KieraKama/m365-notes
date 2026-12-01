@@ -293,6 +293,50 @@ body.lock{overflow:hidden}
 .d-ex{background:#F4FBF6;border:1px solid #CDEBD8;border-radius:10px;padding:9px 11px;font-size:14px;overflow-wrap:anywhere}
 .d-watch{background:#FFF1F1;border:1px solid #F6C9C9;border-radius:10px;padding:9px 11px;font-size:14px;display:grid;gap:3px}
 .d-watch .d-k{color:#B42323}
+.d-watch ul{margin:2px 0 0;padding-left:18px;display:grid;gap:4px}
+.d-time{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:#fff;border:1px solid #BFE3CF;color:#0B6E4F;font-size:11px;letter-spacing:.02em;text-transform:none;font-weight:700}
+.d-hint{font-size:12.5px;color:var(--muted)}
+.d-res2{border:2px solid #BFE3CF;background:#F1FAF5;border-radius:14px;padding:10px 14px;display:grid;gap:4px}
+.d-res2 .d-k{color:#0B6E4F} .d-res2 p{margin:0}
+.d-before{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#FBFAFF}
+.d-check{border:1px solid #D9D0F5;background:#F6F3FF;border-radius:12px;padding:10px 12px}
+.d-check summary{cursor:pointer;display:grid;gap:4px;list-style:none}
+.d-check summary::-webkit-details-marker{display:none}
+.d-check .d-show{justify-self:start;margin-top:4px;font-size:13px;font-weight:700;color:var(--accent);border:1px solid #D9D0F5;background:#fff;border-radius:99px;padding:3px 11px}
+.d-check[open] .d-show{display:none}
+.d-check p{margin:8px 0 0;font-size:14.5px}
+.d-next{display:grid;gap:6px}
+.d-next button{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.d-next button:hover{background:var(--accent-soft)}
+.d-next button b{color:var(--accent)} .d-next small{color:var(--muted);font-size:12px}
+.d-next .nx-ok{font-size:12px;font-weight:700;color:#0B6E4F}
+.d-done{border:2px dashed #BFE3CF;border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.d-done p{margin:0;font-size:12.5px;color:var(--muted)}
+.d-done .tried.big{width:auto;max-width:100%}
+.d-ver b{color:var(--ink)}
+.apphead-h{margin:0;font-size:inherit}
+button.apphead{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin-bottom:0}
+.apphead .ah-t{display:grid;gap:2px;flex:1;min-width:0}
+.apphead .ah-t b{font-family:var(--f-display);font-size:22px;line-height:1.15;color:color-mix(in oklab,var(--c) 85%,black)}
+.apphead .ah-t small{color:var(--muted);font-size:13px}
+.apphead .ah-c{font-weight:600;color:var(--ink)!important}
+.apphead .ah-x{flex:none;font-weight:700;font-size:13px;color:color-mix(in oklab,var(--c) 85%,black);border:1px solid color-mix(in oklab,var(--c) 35%,white);background:#fff;border-radius:99px;padding:5px 11px}
+.appsec{margin-top:12px}
+.appsec.open{margin-top:22px}
+.appsec.open .apphead{margin-bottom:12px}
+.sec-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 2px;font-size:13px;color:var(--muted)}
+.sec-tools button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer}
+.psum{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.psum li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.psum li a{font-weight:700;color:#0B6E4F;text-decoration:none}
+.psum .pc{font-size:13px;font-weight:600;color:var(--ink)}
+.psum .pbar{grid-column:1/-1;height:8px;border-radius:99px;background:#E7F3EC;overflow:hidden}
+.psum .pbar i{display:block;height:100%;background:#0B6E4F;border-radius:99px}
+.psum .pnext{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.psum .pnext button{border:0;background:none;padding:0;font:inherit;color:var(--accent);font-weight:700;cursor:pointer;text-decoration:underline}
+.psteps li.now{outline:2px solid #0B6E4F;outline-offset:2px;border-radius:10px}
+.pnow{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#0B6E4F;border-radius:99px;padding:1px 8px;vertical-align:1px}
+@media (max-width:520px){.apphead .ah-t b{font-size:19px}.apphead .ah-x{padding:4px 9px}.psum li{grid-template-columns:1fr}}
 .d-what{color:var(--muted);font-size:14px!important}
 footer .copy{font-size:14px;color:var(--ink);margin-bottom:4px}
 
@@ -1110,7 +1154,7 @@ td .p.s, .c .s{color:#6A4CE0;font-weight:700}
 </section>
 <section class="panel" id="v-paths" hidden>
   <h2 class="sec-title" style="margin-top:4px">Finance learning paths</h2>
-  <p class="lead2">An optional order to learn in, built from the existing cards and Handbook pages. A step turns green when you tick its card as tried or read its Handbook page. You can still open any card on its own from Feature notes.</p>
+  <p class="lead2">An optional order to learn in, built from the existing cards and Handbook pages. A step turns green when you tick its card as tried or read its Handbook page. "Tried" means you have practised or reviewed it, not that you have mastered it. You can still open any card on its own from Feature notes.</p>
   <div id="paths-list"><p class="muted">Loading…</p></div>
   <h2 class="sec-title" id="finance">Recommended for Finance &amp; Accounts</h2>
   <p class="lead2" id="fin-intro"></p>
@@ -1474,23 +1518,45 @@ function card(it, idx){
       <label class="tried"><input type="checkbox" data-tried="${esc(it.name)}" ${done?"checked":""}> Tried</label></div>
   </article>`;
 }
+let OPENA = new Set();
+try{ OPENA = new Set(JSON.parse(sessionStorage.getItem("m365-open") || "[]")); }catch(e){}
+function saveOpen(){ try{ sessionStorage.setItem("m365-open", JSON.stringify([...OPENA])); }catch(e){} }
+function filtering(){ return !!(S.q || S.lv.size || S.app!=="all" || ["core","fin","safe","free","todo","mine","cpmine"].some(k=>S[k])); }
+function appCounts(id){ const l = items.filter(i=>i.app===id); return {n:l.length, fin:l.filter(i=>FIN.has(i.id)).length, core:l.filter(i=>i.core).length, tried:l.filter(i=>S.tried.has(i.name)).length}; }
+function countsHtml(id){ const c = appCounts(id); return [`${c.n} features`, c.fin?`${c.fin} F&amp;A picks`:"", c.core?`${c.core} core`:"", `<span data-tc="${id}">${c.tried} tried</span>`].filter(Boolean).join(" · "); }
+function updTried(){ document.querySelectorAll("[data-tc]").forEach(e=>{ e.textContent = appCounts(e.dataset.tc).tried + " tried"; }); }
 function renderNotes(){
   const on = ["core","fin","safe","free","todo","mine","cpmine"].filter(k=>S[k]).length;
   if ($("fcount")) $("fcount").textContent = on ? "(" + on + " on)" : "";
-  const out = []; let total = 0;
+  const filt = filtering();
+  const out = []; let total = 0, shown = 0;
   for (const a of DATA.apps){
     const list = items.map((it,i)=>[it,i]).filter(([it])=>it.app===a.id && match(it));
     if (!list.length) continue;
-    total += list.length;
-    const lv = Object.keys(CPL).map(k=>[k, list.filter(([it])=>it.cp===k)]).filter(x=>x[1].length);
-    const rest = list.filter(([it])=>!CPL[it.cp]);
-    const body = (a.id==="c" && lv.length)
-      ? lv.map(([k,l])=>`<h3 class="cp-sub"><span class="pill cp-${k}">${CPL[k][0]}</span><small>${esc(CPL[k][1])}</small></h3><div class="grid">${l.map(([it,i])=>card(it,i)).join("")}</div>`).join("") + (rest.length?`<div class="grid">${rest.map(([it,i])=>card(it,i)).join("")}</div>`:"")
-      : `<div class="grid">${list.map(([it,i])=>card(it,i)).join("")}</div>`;
-    out.push(`<section class="appsec"><div class="apphead" style="--c:var(${a.c})">${tile(a)}<div><h2>${esc(a.name)}</h2><p>${esc(a.sub)}</p></div></div>
-      ${body}</section>`);
+    total += list.length; shown++;
+    const open = filt || OPENA.has(a.id);
+    let body = "";
+    if (open){
+      const lv = Object.keys(CPL).map(k=>[k, list.filter(([it])=>it.cp===k)]).filter(x=>x[1].length);
+      const rest = list.filter(([it])=>!CPL[it.cp]);
+      body = (a.id==="c" && lv.length)
+        ? lv.map(([k,l])=>`<h3 class="cp-sub"><span class="pill cp-${k}">${CPL[k][0]}</span><small>${esc(CPL[k][1])}</small></h3><div class="grid">${l.map(([it,i])=>card(it,i)).join("")}</div>`).join("") + (rest.length?`<div class="grid">${rest.map(([it,i])=>card(it,i)).join("")}</div>`:"")
+        : `<div class="grid">${list.map(([it,i])=>card(it,i)).join("")}</div>`;
+    }
+    const inner = `${tile(a)}<span class="ah-t"><b>${esc(a.name)}</b><small>${esc(a.sub)}</small><small class="ah-c">${filt ? `${list.length} matching of ${appCounts(a.id).n} · ` + `<span data-tc="${a.id}">${appCounts(a.id).tried} tried</span>` : countsHtml(a.id)}</small></span>`;
+    const head = filt
+      ? `<h2 class="apphead-h"><div class="apphead" style="--c:var(${a.c})">${inner}</div></h2>`
+      : `<h2 class="apphead-h"><button type="button" class="apphead" id="sech-${a.id}" style="--c:var(${a.c})" data-sec="${a.id}" aria-expanded="${open}" aria-controls="secb-${a.id}">${inner}<span class="ah-x">${open?"Hide":"Show"} <span aria-hidden="true">${open?"▴":"▾"}</span></span></button></h2>`;
+    out.push(`<section class="appsec${open?" open":""}" id="sec-${a.id}">${head}<div id="secb-${a.id}"${open?"":" hidden"}>${body}</div></section>`);
   }
-  $("notes").innerHTML = total ? out.join("") : `<div class="empty">Nothing matches. Clear a filter or try another word.</div>`;
+  const tools = filt
+    ? `<p class="sec-tools">${total} matching card${total===1?"":"s"} in ${shown} app${shown===1?"":"s"}. Every app with a match is open.</p>`
+    : `<div class="sec-tools"><span>${items.length} features in ${shown} apps. Choose an app to see its cards, or search above.</span><button type="button" data-secall="1">Show all</button><button type="button" data-secall="0">Hide all</button></div>`;
+  $("notes").innerHTML = total ? tools + out.join("") : `<div class="empty">Nothing matches. Clear a filter or try another word.</div>`;
+}
+function toggleSec(id, focus){
+  OPENA.has(id) ? OPENA.delete(id) : OPENA.add(id); saveOpen(); renderNotes();
+  if (focus){ const b = $("sech-" + id); if (b) b.focus({preventScroll:true}); }
 }
 function renderProgress(){
   const d = items.filter(i=>S.tried.has(i.name)).length, p = Math.round(d/items.length*100);
@@ -1501,7 +1567,7 @@ function setTried(name, on){
   on ? S.tried.add(name) : S.tried.delete(name);
   store.set("m365-tried",[...S.tried]);
   document.querySelectorAll(`[data-tried="${CSS.escape(name)}"]`).forEach(cb=>{ cb.checked = on; const c = cb.closest(".card"); if(c) c.classList.toggle("done", on); });
-  renderApps(); renderProgress();
+  renderApps(); renderProgress(); updTried();
   if (S.todo) renderNotes();
   if (pathsReady) renderPaths();
 }
@@ -1514,23 +1580,30 @@ function openDrawer(idx){
   $("drawer").style.setProperty("--c", `var(${a.c})`);
   $("d-app").innerHTML = `${tile(a)}<span>${esc(a.name)}</span><span class="lvl${it.level==="C"?" code":""}" style="--lc:var(${lc})">${ln}</span>${it.core?'<span class="star">★ Core</span>':""}`;
   $("d-title").textContent = it.name;
+  let num = 0; const K = t => `${++num} · ${t}`;
+  const ml = [it.watch, ...(it.mistakes||[])].filter(Boolean), tl = practiceLabel(it.mins);
+  const before = [`<div><div class="d-k">Version required</div><div class="ver">${esc(it.version)}</div>${verNote(it)}</div>`,
+    CPL[it.cp] ? `<div><div class="d-k">Copilot level</div>${cpNote(it)}</div>` : "",
+    notesHtml(it) ? `<div class="notes"><div class="d-k">Licence and possible IT restriction</div>${notesHtml(it)}</div>` : ""].join("");
   $("d-body").innerHTML = `
     ${it.plain?`<div class="d-plain"><div class="d-k">In plain words</div>${esc(it.plain)}</div>`:""}
-    <div class="d-sec"><div class="d-k">1 · What it does</div><p class="d-what" style="margin:0">${esc(it.what)}</p></div>
-    <div class="d-sec"><div class="d-k">2 · Finance &amp; Accounts use</div><div class="use">${esc(it.use)}</div></div>
-    ${it.where?`<div class="d-sec"><div class="d-k">3 · Where to find it</div><div class="d-where">${esc(it.where)}</div></div>`:""}
-    ${it.steps && it.steps.length?`<div class="d-sec"><div class="d-k">4 · How to try it</div><ol class="d-steps">${it.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`:""}
-    ${it.tryit?`<div class="d-try"><div class="d-k">Try it: practice task</div><p>${esc(it.tryit)}</p>${it.result?`<div class="d-res"><div class="d-k">5 · Expected result</div><p>${esc(it.result)}</p></div>`:""}</div>`:""}
-    ${it.example?`<div class="d-sec"><div class="d-k">${it.tryit?"Example":"5 · Example"}</div><div class="d-ex">${esc(it.example)}</div></div>`:""}
+    <div class="d-sec"><div class="d-k">${K("What it does")}</div><p class="d-what" style="margin:0">${esc(it.what)}</p></div>
+    <div class="d-sec"><div class="d-k">${K("Why Finance would use it")}</div><div class="use">${esc(it.use)}</div></div>
+    <div class="d-sec"><div class="d-k">${K("Before you start")}</div><div class="d-before">${before}</div></div>
+    ${it.where?`<div class="d-sec"><div class="d-k">${K("Where to find it")}</div><div class="d-where">${esc(it.where)}</div></div>`:""}
+    ${it.tryit?`<div class="d-try"><div class="d-k">${K("Try it yourself")}${tl?`<span class="d-time">${esc(tl)}</span>`:""}</div><p>${esc(it.tryit)}</p><p class="d-hint">Use sample data or a copy of a real file, never the live file.</p></div>`:""}
+    ${it.steps && it.steps.length?`<div class="d-sec"><div class="d-k">${K("Step by step")}</div><ol class="d-steps">${it.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:""}
+    ${it.result?`<div class="d-res2"><div class="d-k">${K("Expected result")}</div><p>${esc(it.result)}</p></div>`:""}
+    ${ml.length?`<div class="d-watch"><span class="d-k">${K(ml.length>1?"Common mistakes":"Common mistake / watch out")}</span>${ml.length>1?`<ul>${ml.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:esc(ml[0])}</div>`:""}
+    ${Array.isArray(it.check)&&it.check.length===2?`<details class="d-check"><summary><span class="d-k">Quick check</span><span>${esc(it.check[0])}</span><span class="d-show">Show answer</span></summary><p>${esc(it.check[1])}</p></details>`:""}
+    ${it.example?`<div class="d-sec"><div class="d-k">Example</div><div class="d-ex">${esc(it.example)}</div></div>`:""}
     <div class="d-sec"><div class="d-k">${it.pic?"What it looks like":"Where to click and the result"}</div>${it.pic?picHTML(it.pic):uiPic(it)}</div>
-    <div class="d-sec"><div class="d-k">6 · Version required</div><div class="ver">${esc(it.version)}</div>${verNote(it)}</div>
-    ${CPL[it.cp]?`<div class="d-sec"><div class="d-k">Copilot level</div>${cpNote(it)}</div>`:""}
-    ${notesHtml(it)?`<div class="d-sec notes"><div class="d-k">7–8 · Licence and possible IT restriction</div>${notesHtml(it)}</div>`:""}
-    ${it.watch?`<div class="d-watch"><span class="d-k">9 · Common mistake / watch out</span>${esc(it.watch)}</div>`:""}
+    ${nextHtml(it)}
     ${relHtml(it)}
-    <div class="d-sec"><div class="d-k">Checked</div><div class="d-meta"><span>Last updated ${it.updated?esc(fmtDate(it.updated)):"not recorded"}</span>${it.id?`<span>Card ID <code>${esc(it.id)}</code></span><button type="button" class="d-link" data-cardlink="${esc(it.id)}">Copy link to this card</button>`:""}</div>${srcHtml(it)}</div>
+    <div class="d-sec"><div class="d-k">Checked</div><div class="d-meta">${it.verified?`<span class="d-ver">Last verified <b>${esc(fmtDate(it.verified))}</b> against the official source below</span>`:""}<span>Last updated ${it.updated?esc(fmtDate(it.updated)):"not recorded"}</span>${it.id?`<span>Card ID <code>${esc(it.id)}</code></span><button type="button" class="d-link" data-cardlink="${esc(it.id)}">Copy link to this card</button>`:""}</div>${srcHtml(it)}</div>
     <div class="d-sec">${ytLink(appById[it.app].name+" "+it.name.split(" (")[0]+" tutorial")}</div>
-    <label class="tried big"><input type="checkbox" data-tried="${esc(it.name)}" ${S.tried.has(it.name)?"checked":""}> I've tried this</label>`;
+    <div class="d-done"><label class="tried big"><input type="checkbox" data-tried="${esc(it.name)}" ${S.tried.has(it.name)?"checked":""}> ✓ Mark as tried</label><p>Tried means you have practised or reviewed this feature, not that you have mastered it. Saved in this browser only.</p></div>`;
+  try{ $("drawer").scrollTop = 0; $("d-body").scrollTop = 0; }catch(e){}
   $("dbg").hidden = false; $("drawer").hidden = false;
   document.body.classList.add("lock");
   $("d-close").focus();
@@ -1540,19 +1613,36 @@ function hbRef(ref){ // "xl|Tables & clean data" -> {href, label}
   let idx = -1; if (HB){ const sb = HB.subjects.find(x=>x.id===sid); if (sb) idx = sb.pages.findIndex(p=>p.t===t); }
   return {href: "#handbook-" + sid + (idx > 0 ? "-" + idx : ""), label: t, key: idx >= 0 ? sid + ":" + idx : ""};
 }
+function practiceLabel(m){
+  if (!m) return "";
+  return m <= 5 ? "Quick try · 5 min" : m <= 10 ? "Practice · 10 min" : m <= 15 ? "Guided exercise · 15 min" : "Longer practice · 20–30 min";
+}
+function nextList(it){ // explicit "next" first, then the next step in any learning path; only cards that exist
+  const out = [], seen = new Set([it.id]);
+  const add = (id, why) => { if (!id || seen.has(id)) return; const i = items.findIndex(f=>f.id===id); if (i < 0) return; seen.add(id); out.push({i, why}); };
+  (it.next||[]).forEach(id=>add(id, ""));
+  (DATA.paths||[]).forEach(p=>p.steps.forEach((st,k)=>{
+    if (st.card !== it.id) return;
+    for (let j = k+1; j < p.steps.length; j++){ const nx = p.steps[j]; if (nx.card === it.id) continue; if (nx.card) add(nx.card, p.name.split(":")[0]); break; }
+  }));
+  return out.slice(0,3);
+}
+function nextHtml(it){
+  const L = nextList(it), hb = [];
+  (DATA.paths||[]).forEach(p=>p.steps.forEach((st,k)=>{
+    if (st.card !== it.id) return; const nx = p.steps[k+1];
+    if (nx && !nx.card && nx.hb){ const h = hbRef(nx.hb); hb.push(`<a href="${h.href}">Next in ${esc(p.name.split(":")[0])}: ${esc(nx.t)} (Handbook)</a>`); }
+  }));
+  if (!L.length && !hb.length) return "";
+  return `<div class="d-sec"><div class="d-k">Next to learn</div><div class="d-next">${L.map(x=>{ const f = items[x.i];
+    return `<button type="button" data-open="${x.i}"><b>${esc(f.name)}</b><small>${esc(appById[f.app].name)}${x.why?" · next in "+esc(x.why):""}</small>${S.tried.has(f.name)?'<span class="nx-ok">✓ Tried</span>':""}</button>`; }).join("")}</div>${hb.length?`<div class="d-rel">${[...new Set(hb)].join("")}</div>`:""}</div>`;
+}
 function relHtml(it){
   const out = [];
   (DATA.tasks||[]).forEach((t,i)=>{ if ((t.related||[]).includes(it.name)) out.push(`<button type="button" data-taskopen="${i}">Task: ${esc(t.task)}</button>`); });
-  (DATA.paths||[]).forEach(p=>p.steps.forEach((st,k)=>{
-    if (st.card !== it.id) return;
-    const nx = p.steps[k+1];
-    if (st.hb){ const h = hbRef(st.hb); out.push(`<a href="${h.href}">Handbook: ${esc(h.label)}</a>`); }
-    if (nx){ const ni = nx.card ? items.findIndex(f=>f.id===nx.card) : -1;
-      if (ni >= 0 && nx.card !== it.id) out.push(`<button type="button" data-open="${ni}">Next in ${esc(p.name.split(":")[0])}: ${esc(nx.t)}</button>`);
-      else if (nx.hb){ const h = hbRef(nx.hb); out.push(`<a href="${h.href}">Next in ${esc(p.name.split(":")[0])}: ${esc(nx.t)}</a>`); } }
-  }));
+  (DATA.paths||[]).forEach(p=>p.steps.forEach(st=>{ if (st.card === it.id && st.hb){ const h = hbRef(st.hb); out.push(`<a href="${h.href}">Handbook: ${esc(h.label)}</a>`); } }));
   const uniq = [...new Set(out)];
-  return uniq.length ? `<div class="d-sec"><div class="d-k">10 · Related / next topic</div><div class="d-rel">${uniq.join("")}</div></div>` : "";
+  return uniq.length ? `<div class="d-sec"><div class="d-k">Related</div><div class="d-rel">${uniq.join("")}</div></div>` : "";
 }
 function srcHtml(it){
   if (Array.isArray(it.src) && it.src.length) return `<div class="d-src">Official source: ${it.src.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(" · ")}</div>`;
@@ -1707,7 +1797,7 @@ function showView(v){
   document.querySelectorAll(".vtab").forEach(b=>b.setAttribute("aria-selected", b.dataset.view===v));
   const cur = document.querySelector(`.vtab[data-view="${v}"]`); if (cur && $("vcur")) $("vcur").textContent = cur.textContent;
   $("views").classList.remove("open"); $("vmenu").setAttribute("aria-expanded","false");
-  if (cardWant && items){ const ci = items.findIndex(x=>x.id===cardWant); if (ci >= 0) setTimeout(()=>openDrawer(ci), 0); }
+  if (cardWant && items){ const ci = items.findIndex(x=>x.id===cardWant); if (ci >= 0){ if (!OPENA.has(items[ci].app)){ OPENA.add(items[ci].app); saveOpen(); renderNotes(); } setTimeout(()=>openDrawer(ci), 0); } }
   if (v==="faq") initFAQ();
   if (v==="updates") loadComments();
   if (v==="basics") initBasics();
@@ -1725,11 +1815,13 @@ function renderPaths(){
   const P = DATA.paths || [];
   const stepDone = st => { const ci = st.card ? items.findIndex(f=>f.id===st.card) : -1; const h = hbRef(st.hb);
     return (ci >= 0 && S.tried.has(items[ci].name)) || (h && h.key && HBread.has(h.key)); };
-  $("paths-list").innerHTML = P.map((p,pi)=>{
-    const done = p.steps.filter(stepDone).length;
-    return `<details class="path" ${pi===0||done?"open":""}><summary><h3>${esc(p.name)}</h3><span class="pg">${done} of ${p.steps.length} steps done</span></summary><p class="goal">${esc(p.goal)}</p>
-      <ol class="psteps">${p.steps.map(st=>{ const ci = st.card ? items.findIndex(f=>f.id===st.card) : -1; const h = hbRef(st.hb); const ok = stepDone(st);
-        return `<li class="${ok?"done":""}"><span class="ok" aria-label="${ok?"Done":"Not done yet"}">${ok?"✓":""}</span><span>${esc(st.t)}${st.note?`<small>${esc(st.note)}</small>`:""}</span><span class="acts">${ci>=0?`<button type="button" data-open="${ci}">Card</button>`:""}${h?`<a href="${h.href}">Handbook</a>`:""}${st.link?`<a href="#${esc(st.link)}">Guidance</a>`:""}</span></li>`; }).join("")}</ol></details>`;
+  const sum = P.map((p,pi)=>{ const done = p.steps.filter(stepDone).length, tot = p.steps.length, nx = p.steps.findIndex(st=>!stepDone(st));
+    return `<li><a href="#path-${esc(p.id)}" data-pjump="${pi}">${esc(p.name)}</a><span class="pc">${done} of ${tot} steps done</span><span class="pbar" role="progressbar" aria-label="${esc(p.name)} progress" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${done}"><i style="width:${Math.round(done/tot*100)}%"></i></span><span class="pnext">${nx >= 0 ? `Next step: <button type="button" data-pjump="${pi}">${esc(p.steps[nx].t)}</button>` : "✓ Every step done"}</span></li>`; }).join("");
+  $("paths-list").innerHTML = `<h3 class="bx-h" style="margin-top:0">Where you are</h3><ol class="psum">${sum}</ol>` + P.map((p,pi)=>{
+    const done = p.steps.filter(stepDone).length, nx = p.steps.findIndex(st=>!stepDone(st));
+    return `<details class="path" id="path-${esc(p.id)}" ${pi===0||done?"open":""}><summary><h3>${esc(p.name)}</h3><span class="pg">${done} of ${p.steps.length} steps done</span></summary><p class="goal">${esc(p.goal)}</p>
+      <ol class="psteps">${p.steps.map((st,k)=>{ const ci = st.card ? items.findIndex(f=>f.id===st.card) : -1; const h = hbRef(st.hb); const ok = stepDone(st);
+        return `<li class="${ok?"done":""}${k===nx?" now":""}"${k===nx?' aria-current="step"':""}><span class="ok" aria-label="${ok?"Done":"Not done yet"}">${ok?"✓":""}</span><span>${esc(st.t)}${k===nx?'<span class="pnow">Next</span>':""}${st.note?`<small>${esc(st.note)}</small>`:""}</span><span class="acts">${ci>=0?`<button type="button" data-open="${ci}">Card</button>`:""}${h?`<a href="${h.href}">Handbook</a>`:""}${st.link?`<a href="#${esc(st.link)}">Guidance</a>`:""}</span></li>`; }).join("")}</ol></details>`;
   }).join("");
   const F = DATA.finance;
   if (F){ $("fin-intro").textContent = F.intro + " Tick a card as tried and it counts towards your progress.";
@@ -1737,7 +1829,8 @@ function renderPaths(){
 }
 function initPaths(){
   if (!pathsReady){ pathsReady = true;
-    const click = e=>{ if (e.target.closest(".tried")) return; const o = e.target.closest("[data-open]"); if (o){ openDrawer(+o.dataset.open); return; } const c = e.target.closest(".card"); if (c) openDrawer(+c.dataset.idx); };
+    const click = e=>{ const pj = e.target.closest("[data-pjump]"); if (pj){ e.preventDefault(); const d = document.querySelectorAll("#paths-list details.path")[+pj.dataset.pjump]; if (d){ d.open = true; d.scrollIntoView({behavior:"smooth", block:"start"}); const n = d.querySelector("li.now button, li.now a"); if (n) setTimeout(()=>n.focus({preventScroll:true}), 350); } return; }
+      if (e.target.closest(".tried")) return; const o = e.target.closest("[data-open]"); if (o){ openDrawer(+o.dataset.open); return; } const c = e.target.closest(".card"); if (c) openDrawer(+c.dataset.idx); };
     $("paths-list").addEventListener("click", click); $("fin-list").addEventListener("click", click);
     $("fin-list").addEventListener("keydown", e=>{ if ((e.key==="Enter"||e.key===" ") && e.target.classList.contains("card")){ e.preventDefault(); openDrawer(+e.target.dataset.idx); } });
   }
@@ -1761,6 +1854,8 @@ function wire(){
   $("q").addEventListener("input",e=>{ S.q = e.target.value.trim(); renderNotes(); });
   [["f-core","core"],["f-fin","fin"],["f-safe","safe"],["f-free","free"],["f-todo","todo"],["f-mine","mine"],["f-cpmine","cpmine"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{ S[k]=e.target.checked; renderNotes(); }));
   $("notes").addEventListener("click",e=>{
+    const sb = e.target.closest("[data-sec]"); if (sb){ toggleSec(sb.dataset.sec, true); return; }
+    const sa = e.target.closest("[data-secall]"); if (sa){ if (sa.dataset.secall === "1") DATA.apps.forEach(a=>OPENA.add(a.id)); else OPENA.clear(); saveOpen(); renderNotes(); return; }
     if (e.target.closest(".tried")) return;
     const c = e.target.closest(".card"); if (c) openDrawer(+c.dataset.idx);
   });

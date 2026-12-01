@@ -10,7 +10,8 @@ const files = ['data.json', 'handbook.json', 'ribbon.json', 'formulas.json', 'fi
 const ALLOWED = [
   /^data\.json:\.?versions\[(8|17)\]\.(v2016|v2019|v2021|v2024|fails)$/, // Python in Excel, PowerPoint Zoom (logged 27 Nov 2026)
   /^data\.json:\.?features\[\d+\]\.updated$/,                          // card got new content (Try it) on 27 Nov 2026
-  /^data\.json:\.?changes/
+  /^data\.json:\.?changes/,
+  /^data\.json:\.?features\[102\]\.licence$/                          // Workspaces & Apps: F64 correction, verified on Microsoft Learn (logged 1 Dec 2026)
 ];
 const problems = [];
 function walk(a, b, p) {

@@ -10,6 +10,18 @@
  },
  "changes": [
   {
+   "date": "2026-12-01",
+   "items": [
+    "Learning experience (Round 2): the how-to panel now runs What it does › Why Finance would use it › Before you start (version, licence, IT) › Where to find it › Try it yourself (with an approximate practice time) › Step by step › Expected result › Common mistakes › Quick check › Next to learn › Mark as tried. Nothing was removed from the cards.",
+    "Practice tasks on 12 more cards (38 in all), extra common mistakes on 27 cards, a quick check on 11 cards, and Next to learn links on 57 cards. Next to learn only links to cards that exist.",
+    "\"Tried\" now says what it means: you have practised or reviewed the feature, not mastered it. Your existing ticks are unchanged.",
+    "Feature notes: each app is a compact header with its own counts (features, F&A picks, core, tried). Tap an app to see its cards. Searching or filtering opens every app with a match, and links to a card open its app.",
+    "Learning paths: a \"Where you are\" summary with steps done, a progress bar and the next step for each level, worked out from your own ticks.",
+    "Last verified dates on 23 fast-changing cards: 20 Copilot and Auto-refresh PivotTables cards use the dates their official sources were checked (22 and 27 Nov 2026); Workspaces & Apps, Scheduled refresh & gateway, and Cloud flow or desktop flow? were checked today (Microsoft Learn: Configure scheduled refresh; Licenses and subscriptions for business users; Power Automate licensing FAQ; Types of Power Automate licenses).",
+    "Workspaces & Apps: licence note corrected. Free users can view only on Fabric F64 or larger (or Premium P) capacity; smaller F capacities still need Pro for every viewer (Microsoft Learn: Licenses and subscriptions for business users)."
+   ]
+  },
+  {
    "date": "2026-11-27",
    "items": [
     "New cards for the Copilot app left menu: Search, Library, and the Agents menu (find, add and share agents); Notebooks card updated; new common question \"What does each item in the Copilot left menu do?\"; new \"Left menu\" tab in the Copilot button guide and a Handbook page (Microsoft Support: Get started with the Microsoft Copilot app; Search; Library; Agents; Get more agents; Agents built by Microsoft).",
@@ -592,6 +604,10 @@
   [
    "Frequently asked questions about Microsoft Planner (Microsoft Support)",
    "https://support.microsoft.com/en-us/office/frequently-asked-questions-about-microsoft-planner-d1a2d4e6-a4d7-408c-a48a-31caaa267de5"
+  ],
+  [
+   "Configure scheduled refresh (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh"
   ]
  ],
  "apps": [
@@ -781,7 +797,10 @@
      "2. Steps  (Heading 1)"
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-WORD-002"
+   ]
   },
   {
    "id": "FEAT-WORD-002",
@@ -857,7 +876,10 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-WORD-008"
+   ]
   },
   {
    "id": "FEAT-WORD-004",
@@ -1281,9 +1303,22 @@
      ]
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Turn last month's AP export into a Table named tblAP and switch on Total Row (Table Design tab).",
-   "result": "Banded rows with filter buttons, a total under the Amount column, and formulas that read tblAP[Amount]."
+   "result": "Banded rows with filter buttons, a total under the Amount column, and formulas that read tblAP[Amount].",
+   "mins": 5,
+   "next": [
+    "FEAT-EXCEL-008",
+    "FEAT-EXCEL-020"
+   ],
+   "mistakes": [
+    "A row typed below a blank row does not join the Table. Type straight under the last row.",
+    "Formulas that point to A2:A100 stop at row 100. Use the column name, e.g. tblAP[Amount], so new rows are included."
+   ],
+   "check": [
+    "Why is a Table better than a fixed range like A1:E100 for a monthly AP list?",
+    "A Table grows when you add rows, so formulas, PivotTables and Power Query that use it pick up next month's rows without you changing any ranges."
+   ]
   },
   {
    "id": "FEAT-EXCEL-002",
@@ -1647,9 +1682,23 @@
      3
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "On an expense list, total one cost centre for one month with SUMIFS.",
-   "result": "One number that matches the total you get by filtering the same rows."
+   "result": "One number that matches the total you get by filtering the same rows.",
+   "mins": 10,
+   "next": [
+    "FEAT-EXCEL-009",
+    "FEAT-EXCEL-020"
+   ],
+   "mistakes": [
+    "Amounts exported as text add up to 0. Test with =ISNUMBER(cell) and convert them (Data › Text to Columns › Finish).",
+    "The sum range and every criteria range must be the same size, or you get #VALUE!.",
+    "Copying the formula across shifts the ranges unless you lock them with $ or use Table column names."
+   ],
+   "check": [
+    "Your SUMIFS total is lower than the total you get by filtering the same rows. What is the most likely cause?",
+    "Some amounts or criteria values are stored as text or have extra spaces, so those rows don't match. Convert them to numbers or TRIM them."
+   ]
   },
   {
    "id": "FEAT-EXCEL-009",
@@ -1693,9 +1742,23 @@
      ]
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Bring the vendor name into an AP list from a vendor master, using the vendor code.",
-   "result": "Every row shows a vendor name; codes missing from the master show your \"not found\" text instead of #N/A."
+   "result": "Every row shows a vendor name; codes missing from the master show your \"not found\" text instead of #N/A.",
+   "mins": 10,
+   "next": [
+    "FEAT-EXCEL-010",
+    "FEAT-PQ-003"
+   ],
+   "mistakes": [
+    "Codes don't match because of leading or trailing spaces, or because one column holds numbers stored as text. Use TRIM, or convert both columns to the same type.",
+    "Lookup and return ranges of different sizes give #VALUE!. Select whole Table columns.",
+    "Sent to someone on Excel 2019 or older, the formula shows #NAME?. Check the Sharing & old versions tab first."
+   ],
+   "check": [
+    "Why give XLOOKUP a fourth argument such as \"Not found\"?",
+    "Without it, missing codes show #N/A. With it, you see a clear message you can filter and follow up, and totals are not broken by errors."
+   ]
   },
   {
    "id": "FEAT-EXCEL-010",
@@ -1736,7 +1799,13 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "next": [
+    "FEAT-EXCEL-009"
+   ],
+   "mistakes": [
+    "The INDEX range and the MATCH range must start on the same row, or every result is shifted by one row."
+   ]
   },
   {
    "id": "FEAT-EXCEL-011",
@@ -1786,9 +1855,22 @@
      ]
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "From an invoice date, work out the fiscal year and fiscal month for an April–March year.",
-   "result": "Each date shows its fiscal year and period. Check a few March and April dates by hand."
+   "result": "Each date shows its fiscal year and period. Check a few March and April dates by hand.",
+   "mins": 10,
+   "next": [
+    "FEAT-EXCEL-008",
+    "FEAT-PBI-002"
+   ],
+   "mistakes": [
+    "Dates imported as text give #VALUE!. If they are left-aligned, convert them (Data › Text to Columns, or Change Type with Locale in Power Query).",
+    "Using the calendar year puts January to March in the wrong fiscal year. Test one March and one April date."
+   ],
+   "check": [
+    "With an April–March year, what does =\"FY\"&(YEAR(A2)-(MONTH(A2)<4)) show for 15 Feb 2027?",
+    "FY2026. February is before April, so 1 is taken off 2027."
+   ]
   },
   {
    "id": "FEAT-EXCEL-012",
@@ -1847,7 +1929,11 @@
    },
    "updated": "2026-11-27",
    "tryit": "Round a column of FX-converted amounts to 2 decimals with ROUND and compare the total with the unrounded total.",
-   "result": "You can see the rounding difference and decide where to post it."
+   "result": "You can see the rounding difference and decide where to post it.",
+   "mins": 5,
+   "next": [
+    "FEAT-EXCEL-031"
+   ]
   },
   {
    "id": "FEAT-EXCEL-013",
@@ -1892,9 +1978,17 @@
      ]
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Add a status column that shows \"Overdue\" when the due date is before today, otherwise \"Current\".",
-   "result": "A status column you can filter and count, with no error values on blank rows."
+   "result": "A status column you can filter and count, with no error values on blank rows.",
+   "mins": 10,
+   "next": [
+    "FEAT-EXCEL-009"
+   ],
+   "mistakes": [
+    "Wrapping every formula in IFERROR(…,0) hides broken links and typos, so totals look fine but are wrong.",
+    "SWITCH(A2,\"1000\",…) won't match 1000 stored as a number. Make the types the same."
+   ]
   },
   {
    "id": "FEAT-EXCEL-014",
@@ -1953,7 +2047,17 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "tryit": "List the open invoices for one vendor with FILTER, then make a sorted list of unique customers with =SORT(UNIQUE(…)).",
+   "result": "Two lists that spill down by themselves and change when the source Table changes.",
+   "mins": 10,
+   "next": [
+    "FEAT-EXCEL-017"
+   ],
+   "mistakes": [
+    "#SPILL! means a cell below or beside the formula is not empty. Clear it.",
+    "FILTER shows #CALC! when nothing matches. Add the third argument, e.g. \"None\"."
+   ]
   },
   {
    "id": "FEAT-EXCEL-015",
@@ -1989,7 +2093,10 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-EXCEL-016"
+   ]
   },
   {
    "id": "FEAT-EXCEL-016",
@@ -2062,7 +2169,10 @@
      2
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-EXCEL-018"
+   ]
   },
   {
    "id": "FEAT-EXCEL-018",
@@ -2217,9 +2327,23 @@
      ]
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Create a PivotTable showing expenses by cost centre (rows) and month (columns).",
-   "result": "One row per cost centre, months across the columns, and grand totals."
+   "result": "One row per cost centre, months across the columns, and grand totals.",
+   "mins": 10,
+   "next": [
+    "FEAT-EXCEL-023",
+    "FEAT-EXCEL-022"
+   ],
+   "mistakes": [
+    "New rows don't appear: the source isn't a Table, or the PivotTable wasn't refreshed. Make the source a Table and right-click › Refresh.",
+    "It shows Count of Amount instead of Sum: some cells in the Amount column are blank or text. Fix the data, or change Value Field Settings to Sum.",
+    "Dates group into years and quarters by themselves. Use a Month column, or right-click a date › Ungroup."
+   ],
+   "check": [
+    "You added June rows to the source, but the PivotTable still shows May totals. What two things do you check?",
+    "That the source is a Table (or the range includes the new rows), and that you refreshed the PivotTable (right-click › Refresh)."
+   ]
   },
   {
    "id": "FEAT-EXCEL-021",
@@ -2271,7 +2395,8 @@
      "Refresh PivotTable data (Microsoft Support)",
      "https://support.microsoft.com/en-us/excel/refresh-pivottable-data"
     ]
-   ]
+   ],
+   "verified": "2026-11-22"
   },
   {
    "id": "FEAT-EXCEL-022",
@@ -2362,7 +2487,13 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "tryit": "Add a Company slicer and a Posting Date timeline to an expense PivotTable.",
+   "result": "Clicking a company or dragging the timeline filters the PivotTable straight away.",
+   "mins": 5,
+   "next": [
+    "FEAT-EXCEL-026"
+   ]
   },
   {
    "id": "FEAT-EXCEL-024",
@@ -2411,9 +2542,23 @@
    "example": "GL table + Account master linked by account number. A pivot shows amounts by account group straight away.",
    "watch": "Relationships need one unique row per key in the master table. Duplicates cause errors.",
    "minv": "all",
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Add a sales table and a customer table to the Data Model, relate them by customer code, and build one PivotTable from both.",
-   "result": "A PivotTable of sales by customer group with no lookup columns in the sales sheet."
+   "result": "A PivotTable of sales by customer group with no lookup columns in the sales sheet.",
+   "mins": 20,
+   "next": [
+    "FEAT-PBI-001",
+    "FEAT-PBI-003"
+   ],
+   "mistakes": [
+    "\"Both columns contain duplicate values\" when relating: the master table (e.g. customers) has the same code twice. Remove duplicates there first.",
+    "A field from an unrelated table shows the same total on every row: the relationship is missing or goes the wrong way.",
+    "Big models make the file large and slow to open. Load only the columns you need."
+   ],
+   "check": [
+    "Why is the Data Model better than adding XLOOKUP columns to a 200,000-row sales sheet?",
+    "The tables stay separate and are linked once by a relationship, so the sales sheet needs no extra lookup columns and stays smaller and faster."
+   ]
   },
   {
    "id": "FEAT-EXCEL-026",
@@ -2463,9 +2608,16 @@
      "Actual"
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Build a waterfall chart from budget profit to actual profit with the main variances in between.",
-   "result": "A bridge: starting bar, up and down bars for each variance, ending bar."
+   "result": "A bridge: starting bar, up and down bars for each variance, ending bar.",
+   "mins": 15,
+   "next": [
+    "FEAT-EXCEL-023"
+   ],
+   "mistakes": [
+    "Costs above budget must reduce profit. Enter unfavourable variances as negative numbers, or the bridge goes the wrong way."
+   ]
   },
   {
    "id": "FEAT-EXCEL-027",
@@ -2645,7 +2797,8 @@
    },
    "updated": "2026-11-27",
    "tryit": "Use Evaluate Formula on a SUMIFS that gives an unexpected total.",
-   "result": "You see each step of the calculation and which argument gives the wrong result."
+   "result": "You see each step of the calculation and which argument gives the wrong result.",
+   "mins": 5
   },
   {
    "id": "FEAT-EXCEL-032",
@@ -2958,7 +3111,8 @@
    },
    "updated": "2026-11-27",
    "tryit": "Before emailing a workbook outside the company, run Check Compatibility and Inspect Document on a copy.",
-   "result": "A list of features that may break in older Excel, and hidden data you can remove."
+   "result": "A list of features that may break in older Excel, and hidden data you can remove.",
+   "mins": 5
   },
   {
    "id": "FEAT-EXCEL-041",
@@ -3040,7 +3194,13 @@
    "example": "Every morning a flow runs your script: format the export, add totals, email it.",
    "watch": "Can't control other apps (like SAP) the way VBA can.",
    "minv": "365",
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "next": [
+    "FEAT-FLOW-009"
+   ],
+   "mistakes": [
+    "A recorded script uses fixed sheet names and ranges. It fails when a sheet is renamed or the data moves."
+   ]
   },
   {
    "id": "FEAT-EXCEL-044",
@@ -3111,9 +3271,23 @@
      "Add Jul.xlsx → Refresh → 4,000 rows"
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Put three monthly exports with the same columns in one folder and combine them with From Folder.",
-   "result": "One table with every row, plus a Source.Name column showing which file each row came from."
+   "result": "One table with every row, plus a Source.Name column showing which file each row came from.",
+   "mins": 15,
+   "next": [
+    "FEAT-PQ-012",
+    "FEAT-PQ-008"
+   ],
+   "mistakes": [
+    "A new month's file doesn't appear: it was saved in a different folder, or its layout or sheet name is different.",
+    "Refresh fails with a \"column not found\" error: a column was renamed in one file. Fix the file, or the step that uses that column name.",
+    "Temporary files (names starting ~$) or a stray file in the folder get combined too. Keep the folder clean, or filter the Name column to the right file type."
+   ],
+   "check": [
+    "Next month you drop a new file into the folder. What do you click to include it?",
+    "Data › Refresh All. The query reads every file in the folder again, so the new month is added without changing any steps."
+   ]
   },
   {
    "id": "FEAT-PQ-002",
@@ -3166,7 +3340,17 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "tryit": "Take a budget sheet with the months April to March across the columns and unpivot it into Account, Month and Amount.",
+   "result": "A long table with one row per account per month, ready for a PivotTable or Power BI.",
+   "mins": 10,
+   "next": [
+    "FEAT-PBI-001"
+   ],
+   "mistakes": [
+    "Choosing Unpivot Columns on the month columns fixes those months in the query; new month columns are ignored. Select the columns to keep and use Unpivot Other Columns.",
+    "A \"Full year\" total column gets unpivoted as if it were a month. Remove it first."
+   ]
   },
   {
    "id": "FEAT-PQ-003",
@@ -3212,9 +3396,23 @@
      "Left Anti result: 45 (not in books)"
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Merge a bank statement with the cash book, then use a Left Anti join to list bank lines with no match.",
-   "result": "A short list of unmatched bank lines to investigate."
+   "result": "A short list of unmatched bank lines to investigate.",
+   "mins": 15,
+   "next": [
+    "FEAT-PQ-009",
+    "FEAT-PQ-004"
+   ],
+   "mistakes": [
+    "Good matches fail because of extra spaces or text-versus-number keys. Trim and set the same data type on both sides first.",
+    "Duplicate keys in the second table multiply your rows after you expand. Remove duplicates in that table first.",
+    "Matching on Amount alone pairs the wrong lines when two items have the same amount. Add Date or Reference to the match."
+   ],
+   "check": [
+    "What does a Left Anti join return?",
+    "Rows from the first table that have no match in the second table, for example bank lines that are not yet in the cash book."
+   ]
   },
   {
    "id": "FEAT-PQ-004",
@@ -3262,9 +3460,16 @@
      ]
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Append the AR lists of two companies into one query.",
-   "result": "One table with both companies' rows; columns with the same name line up."
+   "result": "One table with both companies' rows; columns with the same name line up.",
+   "mins": 10,
+   "next": [
+    "FEAT-PQ-001"
+   ],
+   "mistakes": [
+    "Appending one query per monthly file means editing the query every month. For repeating files with the same layout, use From Folder."
+   ]
   },
   {
    "id": "FEAT-PQ-005",
@@ -3307,7 +3512,8 @@
    },
    "updated": "2026-11-27",
    "tryit": "Load a CSV whose dates are day/month/year and set the Date type using the locale the file was made in.",
-   "result": "Dates read correctly (5 April stays 5 April), with no errors or swapped day and month."
+   "result": "Dates read correctly (5 April stays 5 April), with no errors or swapped day and month.",
+   "mins": 5
   },
   {
    "id": "FEAT-PQ-006",
@@ -3349,9 +3555,17 @@
      ]
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "On an export with the cost centre only on the first row of each block, Fill Down, Trim and remove blank rows.",
-   "result": "Every row has its cost centre and there are no blank or padded rows."
+   "result": "Every row has its cost centre and there are no blank or padded rows.",
+   "mins": 10,
+   "next": [
+    "FEAT-PQ-002"
+   ],
+   "mistakes": [
+    "Fill Down only fills null cells. If the blank cells hold empty text, use Replace Values to change them to null first.",
+    "Renaming a column after later steps use it breaks those steps with a \"column not found\" error. Rename early, or fix the later step."
+   ]
   },
   {
    "id": "FEAT-PQ-007",
@@ -3430,7 +3644,10 @@
    "example": "FolderPath = 'C:\\Data\\2026'. Change it to the SharePoint folder and every query follows.",
    "watch": "Avoid personal paths like C:\\Users\\yourname. They break on colleagues' PCs.",
    "minv": "2016",
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-PQ-011"
+   ]
   },
   {
    "id": "FEAT-PQ-009",
@@ -3516,7 +3733,13 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "tryit": "Open a GL export in Power Query, turn on Column quality, distribution and profile, and set profiling to the entire data set.",
+   "result": "Each column shows its Valid, Error and Empty percentages, so you can see which columns need cleaning before you load.",
+   "mins": 5,
+   "next": [
+    "FEAT-PQ-006"
+   ]
   },
   {
    "id": "FEAT-PQ-011",
@@ -3581,9 +3804,16 @@
    "example": "The diagram shows Folder → Clean → Merge with Master → Final Report.",
    "watch": "Refresh on open can make big files slow to open. Use it only where needed.",
    "minv": "2016",
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Open Query Dependencies to see which files the workbook reads, then Refresh All.",
-   "result": "A diagram from source files to queries; after refresh the loaded row counts change to the new data."
+   "result": "A diagram from source files to queries; after refresh the loaded row counts change to the new data.",
+   "mins": 5,
+   "next": [
+    "FEAT-PQ-008"
+   ],
+   "mistakes": [
+    "Refresh fails after a source file is moved or renamed. Update the path in the Source step, or use a parameter for it."
+   ]
   },
   {
    "id": "FEAT-PPT-001",
@@ -3616,7 +3846,10 @@
      "Footer: Confidential"
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-PPT-002"
+   ]
   },
   {
    "id": "FEAT-PPT-002",
@@ -3931,9 +4164,17 @@
      "Moved to folder: Bank"
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Make a rule that moves bank advice emails from one sender into a \"Bank advices\" folder.",
-   "result": "New emails from that sender go straight into the folder."
+   "result": "New emails from that sender go straight into the folder.",
+   "mins": 5,
+   "next": [
+    "FEAT-OUTLOOK-002",
+    "FEAT-FLOW-002"
+   ],
+   "mistakes": [
+    "Emails already in your Inbox don't move: rules act on new mail unless you use Run Rules Now."
+   ]
   },
   {
    "id": "FEAT-OUTLOOK-002",
@@ -3966,7 +4207,10 @@
      "Move to AP folder"
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-OUTLOOK-001"
+   ]
   },
   {
    "id": "FEAT-OUTLOOK-003",
@@ -4236,9 +4480,23 @@
      ]
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Build a model with one Sales table and Date, Customer and Product tables related one-to-many.",
-   "result": "Slicers on Customer and Date filter every sales visual correctly."
+   "result": "Slicers on Customer and Date filter every sales visual correctly.",
+   "mins": 20,
+   "next": [
+    "FEAT-PBI-002",
+    "FEAT-PBI-003"
+   ],
+   "mistakes": [
+    "The same total repeats on every row: the visual uses a field from a table with no relationship to the facts.",
+    "Duplicate keys in a dimension (e.g. one customer code twice) force a many-to-many relationship and can give wrong totals. Remove duplicates in Power Query first.",
+    "Two-way (Both) filter direction can give confusing or ambiguous results. Keep Single unless you know why you need Both."
+   ],
+   "check": [
+    "Which table belongs on the \"one\" side of the relationship: Customer or Sales?",
+    "Customer. Each customer appears once (one) and can have many sales lines (many)."
+   ]
   },
   {
    "id": "FEAT-PBI-002",
@@ -4288,7 +4546,16 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "tryit": "Create a Date table from 1 April 2024 to 31 March 2027 with FY and fiscal period columns, mark it as a date table and relate it to your sales date.",
+   "result": "Visuals grouped by FY show April–March years, and slicing by fiscal period works on every sales visual.",
+   "mins": 15,
+   "next": [
+    "FEAT-PBI-004"
+   ],
+   "mistakes": [
+    "The Date table doesn't cover every date in your data, so some sales disappear from visuals. Start and end it on full fiscal years that cover all your data."
+   ]
   },
   {
    "id": "FEAT-PBI-003",
@@ -4340,9 +4607,23 @@
      2
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Write Total Sales = SUM(Sales[Amount]) and a second measure that uses CALCULATE to show one region only.",
-   "result": "Both measures react to slicers; the second always stays on that region."
+   "result": "Both measures react to slicers; the second always stays on that region.",
+   "mins": 20,
+   "next": [
+    "FEAT-PBI-004",
+    "FEAT-PBI-008"
+   ],
+   "mistakes": [
+    "Using New column instead of New measure for totals adds a value to every row and makes the file bigger. Use New measure for totals and ratios.",
+    "Dividing with / gives an error when the budget is 0. Use DIVIDE().",
+    "A matrix total that looks wrong usually means the filter context isn't what you expect. Test the measure in a simple table first."
+   ],
+   "check": [
+    "Why write DIVIDE([Actual]-[Budget],[Budget]) instead of ([Actual]-[Budget])/[Budget]?",
+    "DIVIDE returns blank (or a value you choose) when the budget is zero, instead of an error."
+   ]
   },
   {
    "id": "FEAT-PBI-004",
@@ -4389,7 +4670,10 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-PBI-005"
+   ]
   },
   {
    "id": "FEAT-PBI-005",
@@ -4546,7 +4830,13 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "tryit": "Set a Company slicer to one company, save it as a bookmark, add a button that goes to that bookmark, and test it with Ctrl+click.",
+   "result": "Clicking the button brings back the saved view, including the slicer choice.",
+   "mins": 10,
+   "next": [
+    "FEAT-PBI-009"
+   ]
   },
   {
    "id": "FEAT-PBI-009",
@@ -4580,7 +4870,10 @@
      "Back button returns"
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-PBI-014"
+   ]
   },
   {
    "id": "FEAT-PBI-010",
@@ -4726,7 +5019,7 @@
    "use": "One 'F&A Management Reports' app for Top Management.",
    "version": "Service",
    "it": "",
-   "licence": "Pro for you and for every viewer, unless the workspace is on Fabric/Premium capacity.",
+   "licence": "Pro for you and for every viewer, unless the workspace is on Fabric F64 or larger (or Premium P) capacity. Smaller F capacities still need Pro for every viewer.",
    "oldVersion": "",
    "where": "Power BI Service › Workspaces › New workspace · Create app",
    "steps": [
@@ -4758,7 +5051,17 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "next": [
+    "FEAT-PBI-015"
+   ],
+   "src": [
+    [
+     "Licenses and subscriptions for business users (Microsoft Learn)",
+     "https://learn.microsoft.com/en-us/power-bi/fundamentals/end-user-license"
+    ]
+   ],
+   "verified": "2026-12-01"
   },
   {
    "id": "FEAT-PBI-015",
@@ -4814,7 +5117,17 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-PBI-016"
+   ],
+   "src": [
+    [
+     "Configure scheduled refresh (Microsoft Learn)",
+     "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh"
+    ]
+   ],
+   "verified": "2026-12-01"
   },
   {
    "id": "FEAT-PBI-016",
@@ -5139,7 +5452,22 @@
      "Both → Cloud starts Desktop"
     ]
    },
-   "updated": "2026-11-05"
+   "updated": "2026-11-05",
+   "next": [
+    "FEAT-FLOW-002",
+    "FEAT-FLOW-003"
+   ],
+   "src": [
+    [
+     "Power Automate licensing FAQ (Microsoft Learn)",
+     "https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs"
+    ],
+    [
+     "Types of Power Automate licenses (Microsoft Learn)",
+     "https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types"
+    ]
+   ],
+   "verified": "2026-12-01"
   },
   {
    "id": "FEAT-FLOW-002",
@@ -5172,9 +5500,23 @@
      "Create file: Bank/2026-11-04 advice.pdf"
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Make a flow that saves PDF attachments from one sender into a SharePoint folder.",
-   "result": "After the flow runs, each new email's PDF is in the folder; the run history shows Succeeded."
+   "result": "After the flow runs, each new email's PDF is in the folder; the run history shows Succeeded.",
+   "mins": 15,
+   "next": [
+    "FEAT-FLOW-010",
+    "FEAT-FLOW-011"
+   ],
+   "mistakes": [
+    "Signature logos (logo.png) get saved too. Add a Condition so only attachments whose name ends with .pdf are saved.",
+    "The flow works for you but fails for others: it runs with the owner's connections, permissions and licence. Save to a shared folder and add a co-owner.",
+    "Two attachments with the same name clash. Add the date and time to the file name."
+   ],
+   "check": [
+    "The flow saved logo.png from every email. How do you stop that?",
+    "Add a Condition inside Apply to each so only attachments whose name ends with .pdf are saved."
+   ]
   },
   {
    "id": "FEAT-FLOW-003",
@@ -5205,7 +5547,10 @@
      "Send email to HODs: submit accruals"
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "tryit": "Make a scheduled flow that emails you a month-end reminder on the 25th of every month at 9:00 am in your own time zone.",
+   "result": "Test › Manually sends you the email straight away; after that it runs by itself each month on the 25th at 9:00.",
+   "mins": 10
   },
   {
    "id": "FEAT-FLOW-004",
@@ -5237,9 +5582,17 @@
      "Approved → requester notified + logged"
     ]
    },
-   "updated": "2026-11-27",
+   "updated": "2026-12-01",
    "tryit": "Build an approval for a payment request item in a list.",
-   "result": "The approver gets the request in Teams and email, and the item status changes to Approved or Rejected."
+   "result": "The approver gets the request in Teams and email, and the item status changes to Approved or Rejected.",
+   "mins": 20,
+   "next": [
+    "FEAT-FLOW-010"
+   ],
+   "mistakes": [
+    "The approver gets nothing: check the approver's email address and the flow's run history.",
+    "The Condition never matches: for Approve/Reject approvals the Outcome is \"Approve\" or \"Reject\", not \"Approved\"."
+   ]
   },
   {
    "id": "FEAT-FLOW-005",
@@ -5271,7 +5624,17 @@
      "Email reviewer"
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "tryit": "Make a flow that adds each new response from a petty-cash request form to an Excel Table and emails the reviewer.",
+   "result": "A test response adds a row to the Table, and the reviewer gets an email with the answers.",
+   "mins": 15,
+   "next": [
+    "FEAT-FLOW-006"
+   ],
+   "mistakes": [
+    "Fields come out empty: Get response details points to a different form, or not to the Response Id from the trigger.",
+    "Add a row into a table fails: the Excel data isn't a formatted Table, or the file is somewhere the flow's connection can't reach."
+   ]
   },
   {
    "id": "FEAT-FLOW-006",
@@ -5304,7 +5667,10 @@
      "Send reminder email"
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-FLOW-007"
+   ]
   },
   {
    "id": "FEAT-FLOW-007",
@@ -5328,7 +5694,10 @@
    "example": "If Amount > 10,000 then get HOD approval, else get supervisor approval.",
    "watch": "Apply to each over many rows is slow. Filter first.",
    "minv": "cloud",
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-FLOW-010"
+   ]
   },
   {
    "id": "FEAT-FLOW-008",
@@ -5415,7 +5784,10 @@
      "Open run ›"
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "mistakes": [
+    "A step set to run after \"has failed\" only won't run when the step before it timed out. Tick \"has timed out\" too."
+   ]
   },
   {
    "id": "FEAT-FLOW-011",
@@ -5439,7 +5811,10 @@
    "example": "Every email to ap@ is logged in a List with sender, subject and date.",
    "watch": "You need access to the shared mailbox first, granted by IT.",
    "minv": "cloud",
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-FLOW-002"
+   ]
   },
   {
    "id": "FEAT-FLOW-012",
@@ -5882,7 +6257,11 @@
    },
    "updated": "2026-11-27",
    "tryit": "Open the version history of a shared reconciliation file and view an earlier version.",
-   "result": "A list of versions with who changed the file and when; you can open or restore one."
+   "result": "A list of versions with who changed the file and when; you can open or restore one.",
+   "mins": 5,
+   "next": [
+    "FEAT-SP-002"
+   ]
   },
   {
    "id": "FEAT-SP-002",
@@ -5922,7 +6301,13 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-12-01",
+   "tryit": "Share a reconciliation file with one colleague using Specific people and Can view, then check who has access.",
+   "result": "Only that colleague can open the link, and Manage access lists them with view rights.",
+   "mins": 5,
+   "next": [
+    "FEAT-SP-006"
+   ]
   },
   {
    "id": "FEAT-SP-003",
@@ -6365,7 +6750,12 @@
    },
    "updated": "2026-11-27",
    "tryit": "Create a list to track audit PBC requests with owner, due date and status.",
-   "result": "A shared tracker the team can filter by owner and status."
+   "result": "A shared tracker the team can filter by owner and status.",
+   "mins": 10,
+   "next": [
+    "FEAT-LISTS-003",
+    "FEAT-FLOW-004"
+   ]
   },
   {
    "id": "FEAT-LISTS-002",
@@ -6412,7 +6802,10 @@
      ]
     ]
    },
-   "updated": "2026-11-04"
+   "updated": "2026-11-04",
+   "next": [
+    "FEAT-LISTS-003"
+   ]
   },
   {
    "id": "FEAT-LISTS-003",
@@ -6509,7 +6902,11 @@
    },
    "updated": "2026-11-27",
    "tryit": "Create a month-end plan with buckets D+1, D+2, D+3 and a recurring task.",
-   "result": "A board of close tasks; the recurring task comes back each month."
+   "result": "A board of close tasks; the recurring task comes back each month.",
+   "mins": 10,
+   "next": [
+    "FEAT-PLANNER-004"
+   ]
   },
   {
    "id": "FEAT-PLANNER-002",
@@ -6669,14 +7066,25 @@
      ]
     ]
    },
-   "updated": "2026-11-22",
+   "updated": "2026-12-01",
    "cp": "basic",
    "src": [
     [
      "Overview of Copilot for Power BI (Microsoft Learn)",
      "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction"
     ]
-   ]
+   ],
+   "tryit": "Find the label under your name on the microsoft365.com home page and set \"My Copilot level\" on this site to match.",
+   "result": "Cards above your level are marked, so you can see which Copilot features you can really use.",
+   "mins": 5,
+   "next": [
+    "FEAT-COPILOT-002"
+   ],
+   "mistakes": [
+    "Seeing a Copilot button in Word or Excel doesn't prove you have Premium. Check the label under your name.",
+    "A feature being visible doesn't mean your organisation allows it. IT settings can still turn it off."
+   ],
+   "verified": "2026-11-22"
   },
   {
    "id": "FEAT-COPILOT-002",
@@ -6705,8 +7113,18 @@
     "q": "Explain =SUMIFS(D:D,A:A,\"1000\")",
     "a": "It adds column D only where column A is 1000."
    },
-   "updated": "2026-11-11",
-   "cp": "basic"
+   "updated": "2026-12-01",
+   "cp": "basic",
+   "tryit": "Upload a sample, non-confidential expense list to Copilot Chat and ask for the five largest items and the total.",
+   "result": "A short answer with five items and a total. Check the total against the file before you use it.",
+   "mins": 10,
+   "next": [
+    "FEAT-COPILOT-018"
+   ],
+   "mistakes": [
+    "Asking about your emails or meetings: Basic can't see them. It only reads files you upload.",
+    "Uploading confidential data when your company AI policy says no."
+   ]
   },
   {
    "id": "FEAT-COPILOT-003",
@@ -6737,7 +7155,10 @@
     "a": "Credit note RM300, balance paid by 15 Nov (source: email 3 Nov)"
    },
    "updated": "2026-11-12",
-   "cp": "premium"
+   "cp": "premium",
+   "next": [
+    "FEAT-COPILOT-011"
+   ]
   },
   {
    "id": "FEAT-COPILOT-004",
@@ -6895,7 +7316,8 @@
      "https://techcommunity.microsoft.com/blog/excelblog/whats-new-in-excel-october-2026/4549758"
     ]
    ],
-   "cp": "premium"
+   "cp": "premium",
+   "verified": "2026-11-22"
   },
   {
    "id": "FEAT-COPILOT-008",
@@ -6985,7 +7407,8 @@
      "https://mc.merill.net/message/MC1454373"
     ]
    ],
-   "cp": "premium"
+   "cp": "premium",
+   "verified": "2026-11-22"
   },
   {
    "id": "FEAT-COPILOT-010",
@@ -7029,7 +7452,8 @@
      "https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview"
     ]
    ],
-   "cp": "full"
+   "cp": "full",
+   "verified": "2026-11-22"
   },
   {
    "id": "FEAT-COPILOT-011",
@@ -7172,7 +7596,8 @@
      "Frequently asked questions about Copilot Library (Microsoft Support)",
      "https://support.microsoft.com/en-us/microsoft-365-copilot/frequently-asked-questions-about-microsoft-365-copilot-library"
     ]
-   ]
+   ],
+   "verified": "2026-11-27"
   },
   {
    "id": "FEAT-COPILOT-015",
@@ -8497,7 +8922,8 @@
      "Overview of Copilot for Power BI (Microsoft Learn)",
      "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction"
     ]
-   ]
+   ],
+   "verified": "2026-11-22"
   },
   {
    "id": "FEAT-COPILOT-017",
@@ -8533,7 +8959,8 @@
      "Overview of Copilot for Power BI (Microsoft Learn)",
      "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction"
     ]
-   ]
+   ],
+   "verified": "2026-11-22"
   },
   {
    "app": "c",
@@ -8566,14 +8993,18 @@
      "Welcome to Copilot in Word (Microsoft Support)",
      "https://support.microsoft.com/en-us/word/welcome-to-copilot-in-word"
     ]
-   ]
+   ],
+   "next": [
+    "FEAT-COPILOT-019"
+   ],
+   "verified": "2026-11-22"
   },
   {
    "app": "c",
    "core": false,
    "oldVersion": "",
    "minv": "cloud",
-   "updated": "2026-11-22",
+   "updated": "2026-12-01",
    "id": "FEAT-COPILOT-019",
    "cp": "premium",
    "name": "Copilot in Excel",
@@ -8603,7 +9034,14 @@
      "What is Copilot in Excel? FAQ (Microsoft Support)",
      "https://support.microsoft.com/excel/copilot/frequently-asked-questions-about-copilot-in-excel"
     ]
-   ]
+   ],
+   "tryit": "On a copy of an AR list, ask Copilot to add a days-overdue column, then check the formula on three rows yourself.",
+   "result": "A new column with a formula you can read, and your three hand checks match.",
+   "mins": 10,
+   "next": [
+    "FEAT-COPILOT-020"
+   ],
+   "verified": "2026-11-22"
   },
   {
    "app": "c",
@@ -8635,7 +9073,11 @@
      "Welcome to Copilot in PowerPoint (Microsoft Support)",
      "https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint"
     ]
-   ]
+   ],
+   "next": [
+    "FEAT-COPILOT-003"
+   ],
+   "verified": "2026-11-22"
   },
   {
    "app": "c",
@@ -8667,7 +9109,8 @@
      "Welcome to Copilot in OneNote (Microsoft Support)",
      "https://support.microsoft.com/en-us/onenote/welcome-to-copilot-in-onenote"
     ]
-   ]
+   ],
+   "verified": "2026-11-22"
   },
   {
    "app": "c",
@@ -8703,7 +9146,8 @@
      "Frequently asked questions about Copilot in Loop (Microsoft Support)",
      "https://support.microsoft.com/en-us/loop/frequently-asked-questions-about-copilot-in-loop"
     ]
-   ]
+   ],
+   "verified": "2026-11-22"
   },
   {
    "app": "c",
@@ -8735,7 +9179,8 @@
      "Welcome to Copilot in Forms (Microsoft Support)",
      "https://support.microsoft.com/en-us/forms/welcome-to-copilot-in-forms"
     ]
-   ]
+   ],
+   "verified": "2026-11-22"
   },
   {
    "app": "c",
@@ -8772,7 +9217,8 @@
      "Copilot in Power Automate (Microsoft Learn)",
      "https://learn.microsoft.com/en-us/power-automate/copilot-overview"
     ]
-   ]
+   ],
+   "verified": "2026-11-22"
   },
   {
    "app": "c",
@@ -8805,7 +9251,8 @@
      "Get started with Copilot in Power Automate for desktop (Microsoft Learn)",
      "https://learn.microsoft.com/en-us/power-automate/desktop-flows/copilot-in-power-automate-for-desktop"
     ]
-   ]
+   ],
+   "verified": "2026-11-22"
   },
   {
    "app": "c",
@@ -8837,7 +9284,8 @@
      "Build apps through conversation with Copilot (Microsoft Learn)",
      "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/ai-conversations-create-app"
     ]
-   ]
+   ],
+   "verified": "2026-11-22"
   },
   {
    "app": "c",
@@ -8874,7 +9322,8 @@
      "Get started with the Microsoft Copilot app (Microsoft Support)",
      "https://support.microsoft.com/en-us/microsoft-365-copilot/what-is-microsoft-copilot-app"
     ]
-   ]
+   ],
+   "verified": "2026-11-27"
   },
   {
    "app": "c",
@@ -8910,7 +9359,8 @@
      "Frequently asked questions about Copilot Library (Microsoft Support)",
      "https://support.microsoft.com/en-us/microsoft-365-copilot/frequently-asked-questions-about-microsoft-365-copilot-library"
     ]
-   ]
+   ],
+   "verified": "2026-11-27"
   },
   {
    "app": "c",
@@ -8950,7 +9400,8 @@
      "Get started with agents in the Microsoft Copilot app (Microsoft Support)",
      "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-agents-in-the-microsoft-365-copilot-app"
     ]
-   ]
+   ],
+   "verified": "2026-11-27"
   }
  ],
  "tasks": [
