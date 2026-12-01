@@ -18,7 +18,8 @@
     "Feature notes: each app is a compact header with its own counts (features, F&A picks, core, tried). Tap an app to see its cards. Searching or filtering opens every app with a match, and links to a card open its app.",
     "Learning paths: a \"Where you are\" summary with steps done, a progress bar and the next step for each level, worked out from your own ticks.",
     "Last verified dates on 23 fast-changing cards: 20 Copilot and Auto-refresh PivotTables cards use the dates their official sources were checked (22 and 27 Nov 2026); Workspaces & Apps, Scheduled refresh & gateway, and Cloud flow or desktop flow? were checked today (Microsoft Learn: Configure scheduled refresh; Licenses and subscriptions for business users; Power Automate licensing FAQ; Types of Power Automate licenses).",
-    "Workspaces & Apps: licence note corrected. Free users can view only on Fabric F64 or larger (or Premium P) capacity; smaller F capacities still need Pro for every viewer (Microsoft Learn: Licenses and subscriptions for business users)."
+    "Workspaces & Apps: licence note corrected. Free users can view only on Fabric F64 or larger (or Premium P) capacity; smaller F capacities still need Pro for every viewer (Microsoft Learn: Licenses and subscriptions for business users).",
+    "Simpler menu: five big buttons on every page (Home, Apps, Tasks, Steps, More). Home now has one search box and three big buttons; Apps shows every app as a tile; More holds everything else. Your Microsoft version, Copilot level and the label meanings are now in one folded line on the feature cards page, and the welcome pop-up no longer opens by itself. No content was removed."
    ]
   },
   {
