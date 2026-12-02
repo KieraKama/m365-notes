@@ -1062,7 +1062,7 @@ body[data-view="home"] .brand{display:none}
 @media (prefers-reduced-motion:reduce){.door:hover,.at:hover{transform:none}}
 
 /* ---------- Kid-simple pass (Dec 2026) ---------- */
-#v-home .eyebrow,#v-home .howdo-pop,.sticky-note .sn-row{display:none!important}
+#v-home .eyebrow,#v-home .howdo-pop,.sticky-note .sn-mini{display:none!important}
 body[data-view="home"] .bot-fab{display:none}
 body[data-view="home"] .site-index{display:none}
 #v-home .lede{font-size:17px}
@@ -1862,7 +1862,7 @@ function renderStatic(){
   if (DS && $("safet")){ $("never").textContent = DS.never; $("safe-note").textContent = DS.note; document.querySelector("#safet tbody").innerHTML = DS.rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${gov(r[3])}</td></tr>`).join(""); }
   if ($("cycle-list")) $("cycle-list").innerHTML = (DATA.learnCycle||[]).map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join("");
   const TG = DATA.toolGuide;
-  if (TG && $("tg")){ $("tg-note").textContent = TG.note; $("tg").innerHTML = `<thead><tr>${TG.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${TG.rows.map(r=>{ const a = appById[r[0]]; return `<tr><td>${a?tile(a):""} ${esc(r[1])}</td>${r.slice(2).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`; }).join("")}</tbody>`; $("tg-src").innerHTML = "Licence facts checked against: " + TG.src.map(srcA).join(" · "); if (window.matchMedia("(min-width:900px)").matches) $("tg-wrap").open = true; }
+  if (TG && $("tg")){ $("tg-note").textContent = TG.note; $("tg").innerHTML = `<thead><tr>${TG.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${TG.rows.map(r=>{ const a = appById[r[0]]; return `<tr><td>${a?tile(a):""} ${esc(r[1])}</td>${r.slice(2).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`; }).join("")}</tbody>`; $("tg-src").innerHTML = "Licence facts checked against: " + TG.src.map(srcA).join(" · "); }
   if ($("review")) $("review").innerHTML = (DATA.review||[]).map(r=>`<li><b>${esc(r[0])}:</b> ${esc(r[1])} ${r[2]?srcA(r[2]):""}</li>`).join("");
   document.querySelector("#vt tbody").innerHTML = DATA.versions.map(r=>
     `<tr><td><b>${esc(r.feature)}</b></td>${["v2016","v2019","v2021","v2024","m365","web","mobile"].map(k=>`<td class="c">${sym[r[k]]||""}</td>`).join("")}<td>${esc(r.fails)}</td></tr>`).join("");
