@@ -1117,12 +1117,19 @@ body[data-season] .hero-side .deco{display:none}
   .season-fx{height:300px}
 }
 @media (prefers-reduced-motion:reduce){.season-fx{display:none}.season-art svg{animation:none}}
+
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.season-top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;color:#B5523B;white-space:nowrap}
+.season-top[hidden]{display:none}
+.season-top svg{height:44px;width:auto;flex:none}
+body[data-view="home"] .season-top{display:none}
+@media (max-width:560px){.season-top span{display:none}.season-top svg{height:36px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="#home" aria-label="M365 &amp; Power Platform Notes, home"><span class="mark">M365</span> &amp; Power Platform Notes</a>
+  <div class="topline"><a class="brand" href="#home" aria-label="M365 &amp; Power Platform Notes, home"><span class="mark">M365</span> &amp; Power Platform Notes</a><span class="season-top" id="season-top" hidden></span></div>
   <div class="notice" id="notice" role="status" hidden></div>
 </header>
 </div>
@@ -2356,6 +2363,7 @@ function applySeason(){
   const txt = SEASON_TEXT[k].replace("{YEAR}", k === "newyear" ? new Date().getFullYear() : yr), svg = SEASON_ART[art].replace("{YEAR}", new Date().getFullYear());
   document.body.dataset.season = k;
   if ($("season-art")){ $("season-art").innerHTML = svg; $("season-art").hidden = false; }
+  if ($("season-top")){ $("season-top").innerHTML = svg.replace("<svg ", '<svg aria-hidden="true" ') + `<span>${esc(txt)}</span>`; $("season-top").hidden = false; }
   if ($("sn-season")){ $("sn-season").textContent = txt; $("sn-season").hidden = false; }
   if ($("season-mini")){ $("season-mini").innerHTML = svg.replace("<svg ", '<svg aria-hidden="true" ') + `<span>${esc(txt)}</span>`; $("season-mini").hidden = false; }
   const fx = SEASON_FX[k], box = $("season-fx");
