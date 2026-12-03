@@ -2005,7 +2005,20 @@ function showView(v){
 const VPARENT = {home:"home", apps:"apps", notes:"apps", basics:"more", handbook:"more", formulas:"more", tools:"tools", paths:"paths", more:"more", faq:"more", files:"more", sharing:"more", it:"more", session:"more", learn:"more", updates:"more"};
 const VNAME = {notes:"Feature cards", basics:"Button guide", handbook:"Handbook", formulas:"Excel formulas", faq:"Common questions", files:"Save as types", sharing:"Sharing & old versions", it:"IT blocks & licences", session:"Copilot sharing session", learn:"Self-learn kit", updates:"Updates & suggestions"};
 const PNAME = {apps:"Apps", more:"More"};
+let CUR_V = "", BACK = null; // where the visitor came from, so the back link returns there
 function navMark(v){
+  if (v !== CUR_V){
+    if (CUR_V === "notes" && v !== "notes" && VNAME[v] && VPARENT[v] === "more") BACK = {app: S.app};
+    else if (!(BACK && VNAME[v] && VPARENT[v] === "more" && VNAME[CUR_V] && VPARENT[CUR_V] === "more")) BACK = null;
+    CUR_V = v;
+  }
+  if (BACK && VNAME[v]){
+    const a = BACK.app && BACK.app !== "all" ? appById[BACK.app] : null, label = a ? a.name : "Feature cards";
+    document.body.dataset.view = v;
+    document.querySelectorAll(".nb").forEach(x=>{ if (x.dataset.nav === "apps") x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current"); });
+    const c = $("crumb"); if (c){ c.innerHTML = `<a href="#notes" data-backapp="${esc(BACK.app||"all")}">‹ ${esc(label)}</a><span aria-hidden="true">›</span><b>${esc(VNAME[v])}</b>`; c.hidden = false; }
+    return;
+  }
   const top = VPARENT[v] || "home";
   document.body.dataset.view = v;
   document.querySelectorAll(".nb").forEach(a=>{ if (a.dataset.nav === top) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
@@ -2027,6 +2040,7 @@ function renderCrumb(){
   el.innerHTML = `<a href="#apps">‹ All apps</a>` + (a ? `<h2 style="--c:var(${a.c})">${tile(a)}${esc(a.name)}</h2>` : `<h2>All feature cards</h2>`) + extra;
 }
 document.addEventListener("click", e=>{
+  const ba = e.target.closest("[data-backapp]"); if (ba && DATA){ S.app = ba.dataset.backapp; renderApps(); renderNotes(); renderCrumb(); return; }
   const pa = e.target.closest("[data-pickapp]"); if (!pa || !DATA) return;
   S.app = pa.dataset.pickapp; S.q = ""; if ($("q")) $("q").value = "";
   renderApps(); renderNotes(); renderCrumb(); window.scrollTo({top:0});
