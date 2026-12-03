@@ -17,7 +17,10 @@
     "Light seasonal decorations on Home: rainy season, Christmas, New Year, Chinese New Year, Ramadan, Hari Raya Aidilfitri, Hari Raya Aidiladha, Deepavali, Merdeka and Malaysia Day. They change by date and stay still if your device is set to reduce motion.",
     "The seasonal decoration now also shows, small, in the top bar of every page (picture only on phones).",
     "Fixed: after opening Excel formulas from the Excel page, the back link now says ‹ Excel and returns there, and the menu stays on Apps.",
-    "Home search now shows results on the page as you type: a quick answer from Common questions, matching notes, work tasks, Excel formulas and Handbook pages. Typing an app name (e.g. Excel) shows that app's core notes. The Find an answer chat button stays for questions the notes don't cover."
+    "Home search now shows results on the page as you type: a quick answer from Common questions, matching notes, work tasks, Excel formulas and Handbook pages. Typing an app name (e.g. Excel) shows that app's core notes. The Find an answer chat button stays for questions the notes don't cover.",
+    "New common questions: XLOOKUP with more than one condition, match or column; and how to get all matches, not just the first (FILTER). XLOOKUP Go further: two more lines for more than one condition and more than one match.",
+    "Home search: understands more ways of asking (e.g. multiple, several, criteria, conditions), looks inside each card and shows the exact line that answers you; tapping it opens the card at that line. Quick answers only show when the question really matches.",
+    "Back link: after opening a page from Home, Tasks, Steps or an app page, the back link now returns there instead of to More."
    ]
   },
   {
@@ -1786,7 +1789,7 @@
      ]
     ]
    },
-   "updated": "2026-12-01",
+   "updated": "2026-12-03",
    "tryit": "Bring the vendor name into an AP list from a vendor master, using the vendor code.",
    "result": "Every row shows a vendor name; codes missing from the master show your \"not found\" text instead of #N/A.",
    "mins": 10,
@@ -1806,7 +1809,9 @@
     "Pattern: =XLOOKUP(lookup_value, lookup_array, return_array, \"Not found\")",
     "Return several columns: select them all as return_array",
     "Last match: add match mode 0 and search mode -1",
-    "With Tables: =XLOOKUP([@Code], tblVendor[Code], tblVendor[Name], \"Not found\") grows with the table and needs no $ signs"
+    "With Tables: =XLOOKUP([@Code], tblVendor[Code], tblVendor[Name], \"Not found\") grows with the table and needs no $ signs",
+    "More than one condition: =XLOOKUP(1, (Vendors!$A$2:$A$50=A2)*(Vendors!$C$2:$C$50=C2), Vendors!$B$2:$B$50, \"Not found\")",
+    "More than one match: XLOOKUP returns only the first. Use FILTER to list every match, e.g. =FILTER(Vendors!$B$2:$B$50, Vendors!$A$2:$A$50=A2, \"None\")"
    ]
   },
   {
@@ -12934,6 +12939,26 @@
     "IT tools (Entra ID, Intune, Defender, Purview, Exchange Online) are under 'Security & safety'"
    ],
    "tip": "Still missing? Leave a note in Updates & suggestions."
+  },
+  {
+   "app": "x",
+   "q": "XLOOKUP with more than one condition, match or column?",
+   "a": [
+    "More than one condition: =XLOOKUP(1, (tblAP[Vendor]=F2)*(tblAP[Month]=G2), tblAP[Amount], \"Not found\"). Each (…=…) is one condition",
+    "More than one match (every row, not just the first): =FILTER(tblAP[Invoice], tblAP[Vendor]=F2, \"None\")",
+    "More than one column back: select the columns together as the return range, e.g. =XLOOKUP(F2, tblVendor[Code], tblVendor[[Name]:[Terms]]). The results spill across"
+   ],
+   "tip": "These need Excel 2021 or Microsoft 365. In older Excel, join the conditions in a helper column and use INDEX + MATCH."
+  },
+  {
+   "app": "x",
+   "q": "How do I get all matches, not just the first?",
+   "a": [
+    "Use FILTER: =FILTER(tblAP[Invoice], tblAP[Vendor]=F2, \"None\") lists every matching row",
+    "Two conditions: multiply them, e.g. =FILTER(tblAP[Invoice], (tblAP[Vendor]=F2)*(tblAP[Month]=G2), \"None\")",
+    "Need a total, not a list? Use SUMIFS instead"
+   ],
+   "tip": "FILTER needs Excel 2021 or Microsoft 365. In older Excel, use a PivotTable or AutoFilter."
   }
  ],
  "notice": {
@@ -13235,6 +13260,19 @@
   [
    "cash flow",
    "cashflow"
+  ],
+  [
+   "more than one",
+   "multiple",
+   "several",
+   "two or more",
+   "many"
+  ],
+  [
+   "criteria",
+   "criterion",
+   "condition",
+   "conditions"
   ]
  ],
  "finance": {
