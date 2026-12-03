@@ -10,6 +10,14 @@
  },
  "changes": [
   {
+   "date": "2026-12-03",
+   "items": [
+    "Simpler pages: Home has one search box and three big buttons (Notes by app, Notes for a work task, Notes in order). Apps shows only the app tiles; an app page shows its cards with search and filters folded away; Tasks is a one-line list; Steps shows five levels; More is one list. Nothing was removed.",
+    "Each card's How to now shows Try it, Steps, You should see, Watch out and Mark as tried first; everything else is under More details.",
+    "Light seasonal decorations on Home: rainy season, Christmas, New Year, Chinese New Year, Ramadan, Hari Raya Aidilfitri, Hari Raya Aidiladha, Deepavali, Merdeka and Malaysia Day. They change by date and stay still if your device is set to reduce motion."
+   ]
+  },
+  {
    "date": "2026-12-01",
    "items": [
     "Learning experience (Round 2): the how-to panel now runs What it does › Why Finance would use it › Before you start (version, licence, IT) › Where to find it › Try it yourself (with an approximate practice time) › Step by step › Expected result › Common mistakes › Quick check › Next to learn › Mark as tried. Nothing was removed from the cards.",
