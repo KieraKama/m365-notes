@@ -1124,6 +1124,37 @@ body[data-season] .hero-side .deco{display:none}
 .season-top svg{height:44px;width:auto;flex:none}
 body[data-view="home"] .season-top{display:none}
 @media (max-width:560px){.season-top span{display:none}.season-top svg{height:36px}}
+
+/* ---------- Home search results ---------- */
+.howdo-row button.howdo-x{border:0;background:none;font-size:24px;line-height:1;color:var(--muted);padding:0 10px;cursor:pointer;font-weight:400}
+.howdo-row button.howdo-x[hidden]{display:none}
+#howdo-in::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+#v-home.searching .doors{display:none}
+.hres{margin-top:16px;display:grid;gap:16px;max-width:760px}
+.hres[hidden]{display:none}
+.hres section{display:grid;gap:8px}
+.hres h3{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hr-list{display:grid;gap:8px}
+.hr-row,.hr-app{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid color-mix(in oklab,var(--c) 25%,white);border-radius:14px;padding:10px 14px;cursor:pointer;text-decoration:none}
+.hr-row:hover,.hr-app:hover{border-color:var(--c)}
+.hr-row .tile,.hr-app .tile{width:36px;height:36px;border-radius:10px;flex:none}
+.hr-row>span:nth-child(2),.hr-app>span:nth-child(2){display:grid;gap:2px;flex:1;min-width:0}
+.hr-row b,.hr-app b{font-size:15.5px;line-height:1.25}
+.hr-row small{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hr-app small{font-size:13px;color:var(--muted)}
+.hr-row>span:last-child,.hr-app>span:last-child{font-size:22px;color:var(--muted)}
+.hr-all{font-weight:700;color:var(--accent);text-decoration:none;font-size:14.5px}
+.hr-faq{background:#F1FAF5;border:2px solid #BFE3CF;border-radius:14px;padding:12px 16px;display:grid;gap:6px}
+.hr-faq ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.hr-faq span{font-size:13.5px;color:var(--muted)}
+.hr-links{display:grid;gap:8px}
+.hr-links a{display:grid;gap:2px;text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.hr-links a:hover{border-color:var(--accent)}
+.hr-links b{color:var(--accent);font-size:15px} .hr-links small{font-size:13px;color:var(--muted)}
+.hr-none{display:grid;gap:4px;background:var(--paper);border:1.5px dashed var(--line);border-radius:14px;padding:14px 16px}
+.hr-none span{color:var(--muted);font-size:14px}
+.hr-more{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.hr-more button,.hr-more a{border:1px solid #D9D0F5;background:#fff;color:var(--accent);border-radius:99px;padding:6px 13px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none}
 </style>
 </head>
 <body>
@@ -1156,7 +1187,7 @@ body[data-view="home"] .season-top{display:none}
       <p class="lede">Notes on how to do things in Microsoft 365, explained simply.</p>
       <form class="howdo" id="howdo" role="search" autocomplete="off">
         <label class="howdo-l" for="howdo-in">What do you want to do?</label>
-        <div class="howdo-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="howdo-in" type="search" placeholder="e.g. remove duplicates" enterkeyhint="search"><button type="submit">Search</button></div>
+        <div class="howdo-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="howdo-in" type="search" placeholder="e.g. remove duplicates" enterkeyhint="search"><button type="button" class="howdo-x" id="howdo-x" aria-label="Clear search" hidden>×</button><button type="submit">Search</button></div>
         <div class="howdo-pop" aria-label="Popular searches"><span>Popular</span>
           <button type="button" data-howdo="Combine monthly SAP files">Combine monthly files</button>
           <button type="button" data-howdo="Bank reconciliation">Bank reconciliation</button>
@@ -1181,6 +1212,7 @@ body[data-view="home"] .season-top{display:none}
       <div class="sticky-note" id="snote"><span class="sn-hi" id="sn-hi">Hello! ☺</span><span class="sn-season" id="sn-season" hidden></span><span class="sn-k">★ Today's tip</span><span class="sn-t" id="sn-t">Pick one card, try it on a copy, then tick it ✓</span><div class="sn-row"><button class="sn-lk" type="button" id="sn-show">Show me ›</button><button class="sn-lk" type="button" id="sn-next">Next tip ↻</button></div><div class="sn-mini"><button type="button" data-sngo="basics">Start here</button><button type="button" data-sngo="ask">Ask a question</button></div></div>
     </div>
   </div>
+  <div class="hres" id="hres" aria-live="polite" hidden></div>
   <nav class="doors" aria-label="What do you want to do?">
     <a class="door dr-app" href="#apps"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><b>Notes by app</b><span>Excel, Power BI, Outlook… tap one to see its notes.</span></a>
     <a class="door dr-task" href="#tools"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2"/><path d="M3 13h18"/></svg><b>Notes for a work task</b><span>Pick the job. See which tool to use and the steps.</span></a>
@@ -2264,9 +2296,66 @@ function howdoAsk(q){
   if (!S.ver){ botPending = q; return; }
   $("bot-in").value = q; $("bot-form").requestSubmit();
 }
+// ---------- Home search: results on the page (Dec 2026) ----------
+let HS_FX_LOADING = false;
+function homeSearch(q){
+  q = (q || "").trim();
+  const box = $("hres"); if (!box) return;
+  $("howdo-x").hidden = !q;
+  $("v-home").classList.toggle("searching", q.length >= 2);
+  if (q.length < 2){ box.hidden = true; box.innerHTML = ""; return; }
+  if (!HB) hbLoad(()=>{ if ($("howdo-in").value.trim() === q) homeSearch(q); });
+  if (!FX && !HS_FX_LOADING){ HS_FX_LOADING = true; fetch("formulas.json?v=" + Date.now(), {cache:"no-store"}).then(r=>r.json()).then(d=>{ if (!FX) FX = d; if ($("howdo-in").value.trim() === q) homeSearch(q); }).catch(()=>{}); }
+  if (!IDX) buildIndex();
+  const tok = tokens(q), parts = [];
+  const am = appMatch(q);
+  if (am){ const n = items.filter(x=>x.app===am.id).length;
+    parts.push(`<a class="hr-app" href="#notes" data-pickapp="${am.id}" style="--c:var(${am.c})">${tile(am)}<span><b>Open ${esc(am.name)} notes</b><small>${n} cards</small></span><span aria-hidden="true">›</span></a>`); }
+  const hasW = (t, w) => t.includes(w) || (w.length > 3 && w.endsWith("s") && t.includes(w.slice(0,-1)));
+  const own = t => { const n = norm(t); return tok.base.filter(w=>hasW(n, w)).length; };
+  let fq = tok.base.length ? faqSearch(q) : null;
+  if (fq && own(fq.q) < Math.max(1, Math.ceil(tok.base.length * 0.6))) fq = null;
+  if (fq) parts.push(`<section><h3>Quick answer</h3><div class="hr-faq"><b>${esc(fq.q)}</b><ol>${fq.a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${fq.tip?`<span>${esc(fq.tip)}</span>`:""}</div></section>`);
+  let total = 0;
+  if (tok.base.length){
+    const f = IDX.f.map(x=>({i:x.i, s:scoreText(tok,x.name,x.body,x.deep) * (items[x.i].core ? 1.15 : 1) * (own(items[x.i].name) ? 1.2 : 1)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+    const top = f[0] ? f[0].s : 0, good = f.filter(x=>x.s >= Math.max(8, top*0.45));
+    if (am){ good.length = 0; items.map((it,i)=>({it,i})).filter(x=>x.it.app===am.id).sort((x,y)=>(y.it.core?1:0)-(x.it.core?1:0)).forEach(x=>good.push({i:x.i, s:1})); }
+    total = good.length;
+    if (good.length) parts.push(`<section><h3>Notes</h3><div class="hr-list">${good.slice(0,6).map(x=>{ const it = items[x.i], a = appById[it.app];
+      return `<button type="button" class="hr-row" data-open="${x.i}" style="--c:var(${a.c})">${tile(a)}<span><b>${esc(it.name)}</b><small>${esc(a.name)} · ${esc(it.plain || it.what)}</small></span><span aria-hidden="true">›</span></button>`; }).join("")}</div>${good.length > 6 ? (am ? `<a class="hr-all" href="#notes" data-pickapp="${am.id}">See all ${good.length} ${esc(am.name)} notes ›</a>` : `<a class="hr-all" href="#notes" data-seeall="${esc(q)}">See all ${good.length} matching notes ›</a>`) : ""}</section>`);
+    const t = IDX.t.map(x=>({i:x.i, s:scoreText(tok,x.name,x.body,null)})).filter(x=>x.s >= 12).sort((a,b)=>b.s-a.s).slice(0,3);
+    if (t.length) parts.push(`<section><h3>Work tasks</h3><div class="hr-list">${t.map(x=>{ const tk = DATA.tasks[x.i], a = appById[tk.app];
+      return `<button type="button" class="hr-row" data-task="${x.i}" style="--c:var(${a.c})">${tile(a)}<span><b>${esc(tk.task)}</b><small>Use ${esc(a.name)}</small></span><span aria-hidden="true">›</span></button>`; }).join("")}</div></section>`);
+    if (FX){
+      const sw = FX.swaps.map((x,i)=>({x, s:scoreText(tok, norm(x[0]+" "+x[1]), norm(x[2]), "")})).filter(x=>x.s >= 8 && own(x.x[0]+" "+x.x[1])).sort((a,b)=>b.s-a.s).slice(0,2);
+      const fn = FX.fns.map(x=>({x, s:scoreText(tok, norm(x[0]), norm(x[4]), norm(x[1]))})).filter(x=>x.s >= 8 && own(x.x[0]+" "+x.x[4])).sort((a,b)=>b.s-a.s).slice(0,3);
+      if (sw.length || fn.length) parts.push(`<section><h3>Excel formulas</h3><div class="hr-links">${sw.map(y=>`<a href="#old-new"><b>${esc(y.x[0])} → ${esc(y.x[1])}</b><small>${esc(y.x[2])}</small></a>`).join("")}${fn.map(y=>`<a href="#formulas"><b>${esc(y.x[0])}</b><small>${esc(y.x[4])}</small></a>`).join("")}</div></section>`);
+    }
+    if (HB){
+      const hp = []; HB.subjects.forEach(sb=>sb.pages.forEach((pg,pi)=>{ const sc = scoreText(tok, norm(pg.t), norm((pg.intro||"")+" "+(pg.tag||"")), norm(sb.name)); if (sc >= 8 && own(pg.t + " " + sb.name)) hp.push({sb, pg, pi, sc}); }));
+      hp.sort((a,b)=>b.sc-a.sc);
+      if (hp.length) parts.push(`<section><h3>Handbook</h3><div class="hr-links">${hp.slice(0,3).map(y=>`<a href="#handbook-${esc(y.sb.id)}${y.pi>0?"-"+y.pi:""}"><b>${esc(y.pg.t)}</b><small>${esc(y.sb.name)}</small></a>`).join("")}</div></section>`);
+    }
+  }
+  const found = parts.length > 0;
+  box.innerHTML = (found ? parts.join("") : `<div class="hr-none"><b>Nothing in the notes matches "${esc(q)}" yet.</b><span>Try a shorter or different word, for example "pivot" or "duplicates".</span></div>`)
+    + `<div class="hr-more"><span>${found ? "Not what you need?" : "Or ask:"}</span><button type="button" data-askbot="${esc(q)}">Ask in Find an answer</button><a href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener">Open Microsoft Copilot ↗</a></div>`;
+  box.hidden = false;
+}
 function wireBot(){
   let asked = false;
-  $("howdo").addEventListener("submit", e=>{ e.preventDefault(); const q = $("howdo-in").value; $("howdo-in").value = ""; $("howdo-in").blur(); howdoAsk(q); });
+  let hsT = 0;
+  $("howdo").addEventListener("submit", e=>{ e.preventDefault(); clearTimeout(hsT); homeSearch($("howdo-in").value); });
+  $("howdo-in").addEventListener("input", ()=>{ clearTimeout(hsT); hsT = setTimeout(()=>homeSearch($("howdo-in").value), 180); });
+  $("howdo-in").addEventListener("keydown", e=>{ if (e.key === "Escape"){ $("howdo-in").value = ""; homeSearch(""); } });
+  $("howdo-x").addEventListener("click", ()=>{ $("howdo-in").value = ""; homeSearch(""); $("howdo-in").focus(); });
+  $("hres").addEventListener("click", e=>{
+    const o = e.target.closest("[data-open]"); if (o){ openDrawer(+o.dataset.open); return; }
+    const t = e.target.closest("[data-task]"); if (t){ openTask(+t.dataset.task); return; }
+    const a = e.target.closest("[data-seeall]"); if (a){ S.q = a.dataset.seeall; if ($("q")) $("q").value = S.q; S.app = "all"; renderApps(); renderNotes(); renderCrumb(); return; }
+    const b = e.target.closest("[data-askbot]"); if (b){ howdoAsk(b.dataset.askbot); return; }
+  });
   $("howdo").addEventListener("click", e=>{ const b = e.target.closest("[data-howdo]"); if (b) howdoAsk(b.dataset.howdo); });
   const askVersion = () => { asked = true; botAdd(`<p><b>First, which Microsoft version do you use?</b> I'll only suggest what works for you.</p><div class="b-starts">${VOPTS.map(o=>`<button data-setver="${o[0]}">${esc(o[1])}</button>`).join("")}</div><details class="b-how"><summary>How do I check?</summary>Open Excel or Word › File › Account. Under Product Information: "Microsoft 365 Apps…" = Microsoft 365. "Office LTSC 2021" or "Professional Plus 2021" = Office 2021.</details>`, "bot"); };
   const open = on => { $("bot").hidden = !on; $("bot-fab").setAttribute("aria-expanded", on); if (on){ if (!S.ver && !asked) askVersion(); if (S.ver) $("bot-in").focus(); } };
