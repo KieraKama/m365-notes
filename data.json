@@ -20,7 +20,8 @@
     "Home search now shows results on the page as you type: a quick answer from Common questions, matching notes, work tasks, Excel formulas and Handbook pages. Typing an app name (e.g. Excel) shows that app's core notes. The Find an answer chat button stays for questions the notes don't cover.",
     "New common questions: XLOOKUP with more than one condition, match or column; and how to get all matches, not just the first (FILTER). XLOOKUP Go further: two more lines for more than one condition and more than one match.",
     "Home search: understands more ways of asking (e.g. multiple, several, criteria, conditions), looks inside each card and shows the exact line that answers you; tapping it opens the card at that line. Quick answers only show when the question really matches.",
-    "Back link: after opening a page from Home, Tasks, Steps or an app page, the back link now returns there instead of to More."
+    "Back link: after opening a page from Home, Tasks, Steps or an app page, the back link now returns there instead of to More.",
+    "New common question: how to check if a value is in a column or list, with 1 or 2 criteria (COUNTIF / COUNTIFS / XLOOKUP). Home search: when two quick answers fit, both are shown (\"Or did you mean\")."
    ]
   },
   {
@@ -12959,6 +12960,18 @@
     "Need a total, not a list? Use SUMIFS instead"
    ],
    "tip": "FILTER needs Excel 2021 or Microsoft 365. In older Excel, use a PivotTable or AutoFilter."
+  },
+  {
+   "app": "x",
+   "q": "Lookup: how do I check if a value is in a column or list (1 or 2 criteria)?",
+   "a": [
+    "TRUE or FALSE: =COUNTIF(B:B, A2)>0 shows TRUE if the value in A2 appears anywhere in column B",
+    "A word instead: =IF(COUNTIF(B:B, A2)>0, \"Found\", \"Missing\")",
+    "With 2 criteria (e.g. vendor AND invoice): =COUNTIFS(B:B, A2, C:C, D2)>0, or =IF(COUNTIFS(B:B, A2, C:C, D2)>0, \"Found\", \"Missing\"). Add more pairs for more criteria",
+    "Bring back the matching item: =XLOOKUP(A2, B:B, B:B, \"Missing\")",
+    "To see them at a glance: Home › Conditional Formatting › New Rule › Use a formula, with =COUNTIF($B:$B, A2)=0 to colour the missing ones"
+   ],
+   "tip": "COUNTIF and COUNTIFS work in every Excel version; XLOOKUP needs Excel 2021 or Microsoft 365. Extra spaces or numbers stored as text can make a real match look missing."
   }
  ],
  "notice": {
@@ -13266,13 +13279,24 @@
    "multiple",
    "several",
    "two or more",
-   "many"
+   "many",
+   "2",
+   "two"
   ],
   [
    "criteria",
    "criterion",
    "condition",
    "conditions"
+  ],
+  [
+   "exist",
+   "exists",
+   "in the list",
+   "in the column",
+   "is in",
+   "found",
+   "missing"
   ]
  ],
  "finance": {

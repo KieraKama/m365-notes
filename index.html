@@ -1145,6 +1145,7 @@ body[data-view="home"] .season-top{display:none}
 .hr-row>span:last-child,.hr-app>span:last-child{font-size:22px;color:var(--muted)}
 .hr-snip{display:block;font-style:normal;font-size:13px;color:#0B6E4F;background:#F1FAF5;border-radius:8px;padding:5px 8px;margin-top:4px;overflow-wrap:anywhere}
 .hr-all{font-weight:700;color:var(--accent);text-decoration:none;font-size:14.5px}
+.hr-also{margin:10px 0 6px;font-size:.85rem;color:var(--muted,#667)}
 .hr-faq{background:#F1FAF5;border:2px solid #BFE3CF;border-radius:14px;padding:12px 16px;display:grid;gap:6px}
 .hr-faq ol{margin:0;padding-left:20px;display:grid;gap:4px}
 .hr-faq span{font-size:13.5px;color:var(--muted)}
@@ -2316,7 +2317,7 @@ function homeSearch(q){
   const am = appMatch(q);
   if (am){ const n = items.filter(x=>x.app===am.id).length;
     parts.push(`<a class="hr-app" href="#notes" data-pickapp="${am.id}" style="--c:var(${am.c})">${tile(am)}<span><b>Open ${esc(am.name)} notes</b><small>${n} cards</small></span><span aria-hidden="true">›</span></a>`); }
-  const hasW = (t, w) => t.includes(w) || (w.length > 3 && w.endsWith("s") && t.includes(w.slice(0,-1)));
+  const hasW = (t, w) => w.length <= 3 ? (" " + t.replace(/[^a-z0-9#]+/g," ") + " ").includes(" " + w + " ") : (t.includes(w) || (w.endsWith("s") && t.includes(w.slice(0,-1))));
   const altsOf = w => { const out = [w]; (SYN[w]||[]).forEach(x=>out.push(norm(x))); (typeof SYNG !== "undefined" && SYNG || []).forEach(g=>{ if (g.includes(w)) g.forEach(x=>out.push(x)); }); return out; };
   const hasAny = (t, w) => altsOf(w).some(x=>hasW(t, x));
   const own = t => { const n = norm(t); return tok.base.filter(w=>hasW(n, w)).length; };   // exact words only
@@ -2324,12 +2325,14 @@ function homeSearch(q){
   const rare = tok.base.filter(w=>idf(w) >= 3);
   // how much of the search a question covers, weighting important words more; synonyms count a little less
   const cover = t => { const n = norm(t); let got = 0, all = 0; tok.base.forEach(w=>{ const wt = idf(w); all += wt; if (hasW(n, w)) got += wt; else if (hasAny(n, w)) got += wt*0.8; }); return all ? got/all : 0; };
-  let fq = null;
+  let fq = null, best = 0; const cands = [];
   if (tok.base.length){
-    let best = 0;
-    if (!am) (DATA.faq||[]).forEach(f=>{ const c = cover(f.q); if (c >= 0.7 && rare.every(w=>hasAny(norm(f.q), w)) && c > best){ best = c; fq = f; } });
+    if (!am) (DATA.faq||[]).forEach(f=>{ const c = cover(f.q) + own(f.q)*0.01, ex = own(f.q); if (c >= 0.7 && ex >= 1 && rare.every(w=>hasAny(norm(f.q), w))) cands.push({f, c}); });
+    cands.sort((x,y)=>y.c-x.c); if (cands[0]){ fq = cands[0].f; best = cands[0].c; }
   }
-  if (fq) parts.push(`<section><h3>Quick answer</h3><div class="hr-faq"><b>${esc(fq.q)}</b><ol>${fq.a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${fq.tip?`<span>${esc(fq.tip)}</span>`:""}</div></section>`);
+  const faqBox = f => `<div class="hr-faq"><b>${esc(f.q)}</b><ol>${f.a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${f.tip?`<span>${esc(f.tip)}</span>`:""}</div>`;
+  const fq2 = cands[1] && cands[1].c >= Math.max(0.8, best - 0.25) ? cands[1].f : null;
+  if (fq) parts.push(`<section><h3>Quick answer</h3>${faqBox(fq)}${fq2 ? `<p class="hr-also">Or did you mean:</p>${faqBox(fq2)}` : ""}</section>`);
   let total = 0;
   if (tok.base.length){
     const f = IDX.f.map(x=>({i:x.i, s:scoreText(tok,x.name,x.body,x.deep) * (items[x.i].core ? 1.15 : 1) * (own(items[x.i].name) ? 1.2 : 1)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
@@ -2338,7 +2341,7 @@ function homeSearch(q){
     total = good.length;
     if (good.length) parts.push(`<section><h3>Notes</h3><div class="hr-list">${good.slice(0,6).map(x=>{ const it = items[x.i], a = appById[it.app];
       const lines = [...(it.further||[]).map(l=>[l,1]), ...(it.steps||[]).map(l=>[l,0]), ...(it.mistakes||[]).map(l=>[l,0])].map(([l,f])=>({l, f, n: own(l)})).sort((p,q2)=>q2.n-p.n || q2.f-p.f);
-      const need = Math.max(2, Math.ceil(tok.base.length * 0.6)), sn = lines[0] && lines[0].n >= Math.min(need, tok.base.length) && tok.base.length > 1 ? lines[0] : null;
+      const need = tok.base.length <= 3 ? tok.base.length : Math.ceil(tok.base.length * 0.75), sn = lines[0] && tok.base.length > 1 && lines[0].n >= need ? lines[0] : null;
       return `<button type="button" class="hr-row" data-open="${x.i}"${sn && sn.f ? ' data-further="1"' : ""} style="--c:var(${a.c})">${tile(a)}<span><b>${esc(it.name)}</b><small>${esc(a.name)} · ${esc(it.plain || it.what)}</small>${sn ? `<em class="hr-snip">${sn.f ? "Go further: " : ""}${esc(sn.l)}</em>` : ""}</span><span aria-hidden="true">›</span></button>`; }).join("")}</div>${good.length > 6 ? (am ? `<a class="hr-all" href="#notes" data-pickapp="${am.id}">See all ${good.length} ${esc(am.name)} notes ›</a>` : `<a class="hr-all" href="#notes" data-seeall="${esc(q)}">See all ${good.length} matching notes ›</a>`) : ""}</section>`);
     const t = IDX.t.map(x=>({i:x.i, s:scoreText(tok,x.name,x.body,null)})).filter(x=>x.s >= 12).sort((a,b)=>b.s-a.s).slice(0,3);
     if (t.length) parts.push(`<section><h3>Work tasks</h3><div class="hr-list">${t.map(x=>{ const tk = DATA.tasks[x.i], a = appById[tk.app];
