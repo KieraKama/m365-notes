@@ -21,7 +21,11 @@
     "New common questions: XLOOKUP with more than one condition, match or column; and how to get all matches, not just the first (FILTER). XLOOKUP Go further: two more lines for more than one condition and more than one match.",
     "Home search: understands more ways of asking (e.g. multiple, several, criteria, conditions), looks inside each card and shows the exact line that answers you; tapping it opens the card at that line. Quick answers only show when the question really matches.",
     "Back link: after opening a page from Home, Tasks, Steps or an app page, the back link now returns there instead of to More.",
-    "New common question: how to check if a value is in a column or list, with 1 or 2 criteria (COUNTIF / COUNTIFS / XLOOKUP). Home search: when two quick answers fit, both are shown (\"Or did you mean\")."
+    "New common question: how to check if a value is in a column or list, with 1 or 2 criteria (COUNTIF / COUNTIFS / XLOOKUP). Home search: when two quick answers fit, both are shown (\"Or did you mean\").",
+    "New Handbook subject: Power Apps, 15 pages. Power Platform family, canvas or model-driven, a first app from a SharePoint list, data sources, Dataverse, controls, Power Fx, variables and delegation, running a flow from an app, AI, security and ALM, errors and testing, Finance practice projects, interview Q&A and a cheat sheet. Written in this site's own words with Finance examples. Direct link: add #handbook-ap to the site address (Microsoft Learn: Understand delegation in a canvas app; Create a canvas app that can trigger a flow; Live monitor; Named formulas).",
+    "Power Automate Handbook: added business process flows, sequential approvals, where people see approvals, Compose and variables, retry policy and Resubmit, building a flow from Power Apps, and two interview questions. Nothing was removed.",
+    "Late-2026 changes noted in the new pages: the Power Automate phone app and its push notifications ended 31 Aug 2026; Copilot in the Power Automate designer, Describe it to design it, Power Apps vibe and the App Builder agent retired 30 Nov 2026; Power Apps Ideas and Create a formula retire after 11 Dec 2026 (Explain this formula stays); AI Builder now uses Copilot Credits; Dataverse for Teams and the free Developer Plan are retiring (Microsoft Learn: Important changes coming in Power Apps and Power Automate; End of AI Builder credits; Message center MC1505609).",
+    "New common question: why a Power App shows only 500 items or misses rows (delegation)."
    ]
   },
   {
@@ -647,6 +651,42 @@
   [
    "Protect your organizations against QR code phishing (Microsoft Defender for Office 365 blog)",
    "https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/protect-your-organizations-against-qr-code-phishing-with-defender-for-office-365/4007041"
+  ],
+  [
+   "Understand delegation in a canvas app (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/delegation-overview"
+  ],
+  [
+   "Create a canvas app that can trigger a Power Automate flow (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/how-to/trigger-flow"
+  ],
+  [
+   "Best practices when updating a flow used by a Power App (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/troubleshoot/power-platform/power-apps/connections/best-practices-when-updating-a-flow"
+  ],
+  [
+   "Named formulas: App object (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/power-platform/power-fx/reference/object-app"
+  ],
+  [
+   "Debugging canvas apps with Live monitor (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/power-apps/maker/monitor-canvasapps"
+  ],
+  [
+   "Important changes (deprecations) coming in Power Apps and Power Automate (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/power-platform/important-changes-coming"
+  ],
+  [
+   "End of AI Builder credits (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/ai-builder/endofaibcredits"
+  ],
+  [
+   "AI Builder licensing (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/ai-builder/administer-licensing"
+  ],
+  [
+   "About the Power Apps Developer Plan (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/power-platform/developer/plan"
   ]
  ],
  "apps": [
@@ -12972,6 +13012,18 @@
     "To see them at a glance: Home › Conditional Formatting › New Rule › Use a formula, with =COUNTIF($B:$B, A2)=0 to colour the missing ones"
    ],
    "tip": "COUNTIF and COUNTIFS work in every Excel version; XLOOKUP needs Excel 2021 or Microsoft 365. Extra spaces or numbers stored as text can make a real match look missing."
+  },
+  {
+   "app": "p",
+   "q": "Why does my Power App show only 500 items or miss some rows?",
+   "a": [
+    "It's delegation: the data source can't run that formula, so the app only looks at the first 500 rows",
+    "In Power Apps Studio the formula has a blue underline and a yellow warning triangle",
+    "On SharePoint lists, use Filter with =, < or > and StartsWith; Search() and the in operator aren't delegated",
+    "Settings › General › Data row limit goes up to 2,000, but that only delays the problem",
+    "For big or growing lists, filter first (by month, status or staff), or move the data to Dataverse"
+   ],
+   "tip": "A list that will always stay under 500 rows is safe even with the warning. More in Handbook › Power Apps › Variables, collections & delegation."
   }
  ],
  "notice": {
@@ -13297,6 +13349,13 @@
    "is in",
    "found",
    "missing"
+  ],
+  [
+   "delegation",
+   "delegable",
+   "non-delegable",
+   "row limit",
+   "data row limit"
   ]
  ],
  "finance": {
