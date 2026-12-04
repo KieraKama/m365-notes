@@ -9,6 +9,7 @@ const fx = JSON.parse(fs.readFileSync('formulas.json','utf8'));
 const rb = JSON.parse(fs.readFileSync('ribbon.json','utf8'));
 const ft = JSON.parse(fs.readFileSync('filetypes.json','utf8'));
 const dx = fs.existsSync('dax.json') ? JSON.parse(fs.readFileSync('dax.json','utf8')) : null;
+const pr = fs.existsSync('prompts.json') ? JSON.parse(fs.readFileSync('prompts.json','utf8')) : null;
 const apps = Object.fromEntries(d.apps.map(a => [a.id, a.name]));
 let h = '<details class="site-index" id="site-index"><summary>Site index: everything on this site</summary><div class="si-grid">';
 h += '<section><h3>Feature notes</h3>' + d.apps.map(a => {
@@ -24,6 +25,10 @@ if (dx) {
   h += '<p><b>Most used:</b> ' + dx.fns.filter(f => f[7].includes('*')).map(f => `<a href="#dax" data-sidax="${esc(f[0])}">${esc(f[0])}</a>`).join(' · ') + '</p>';
   const groups = dx.uses || dx.cats.map(c => [c[0], c[1]]);
   h += '<p><b>By what you want to do:</b> ' + groups.map(u => `<a href="#dax" data-sidaxuse="${esc(u[0])}">${esc(u[1])}</a>`).join(' · ') + ` · <a href="#dax" data-sidaxuse="az">All A–Z</a> (${dx.fns.length + dx.info.names.length} functions)</p></section>`;
+}
+if (pr) {
+  h += '<section><h3>Copilot prompts</h3><p><b>By what you want to do:</b> ' + pr.groups.map(g => `<a href="#prompts" data-sipromptg="${esc(g[0])}">${esc(g[1].replace(/^★ /, ''))}</a>`).join(' · ') + ` · <a href="#prompts" data-sipromptg="all">All prompts</a></p>`;
+  h += '<p><b>Prompts:</b> ' + pr.prompts.map(p => `<a href="#prompts" data-siprompt="${esc(p.id)}">${esc(p.t)}</a>`).join(' · ') + ' · <a href="#prompts-tips">Tips for better results</a></p></section>';
 }
 h += '<section><h3>Start here: basics (button guide)</h3><p>' + rb.apps.map(a => `<a href="#basics">${esc(a.name)}</a> (${a.tabs.map(t => esc(t.name)).join(', ')})`).join(' · ') + '</p></section>';
 h += '<section><h3>Learning paths</h3><p>' + (d.paths||[]).map(p => `<a href="#paths">${esc(p.name)}</a>`).join(' · ') + ' · <a href="#finance">Recommended for Finance &amp; Accounts</a></p></section>';

@@ -7,6 +7,7 @@ Self-learning notes on Microsoft 365 for finance & accounts work.
 - `ribbon.json` – 'Start here: basics' button guide for 16 apps, file types, tips, word list, YouTube channels
 - `formulas.json` – new Excel functions and old → new replacements
 - `dax.json` – DAX formulas page: every DAX function with a Finance example, sorted into task groups (`uses`, what you want to do) as well as Microsoft's own groups (`cats`), plus how DAX is used in Power BI and Power Automate
+- `prompts.json` – Copilot prompts page: ready prompts from a Copilot Prompt Library (made with Microsoft 365 Copilot), grouped by what you want to do (`groups`) and what you are working with (`with`); each [bracket] in a prompt is a fill-in box (`f`), with Basic and Premium notes
 - `handbook.json` – Handbook pages (Excel, Power Query, Power BI, Power Automate, Word, PowerPoint, Outlook, Teams, Copilot, Power Apps) with quizzes, What to know Q&A and cheat sheets; shown as a Book or as Slides, and printed on A4 with Print / PDF
 - `lib/page-flip.browser.js` – page turning for the Handbook Book view (page-flip 2.0.7 by Nodlik, MIT licence in `lib/page-flip.LICENSE.txt`)
 - `build-index.js` – rebuilds the folded Site index at the bottom of index.html (run: node build-index.js)

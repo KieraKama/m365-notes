@@ -1,0 +1,1392 @@
+{
+ "version": "2026-12-04",
+ "checked": "2026-12-04",
+ "how": [
+  "Pick what you want to do, then a prompt.",
+  "Fill in the boxes. Leave out what you don't need.",
+  "Copy, then paste into Copilot. Add your file if the prompt says \"attached\".",
+  "Check the answer before you use it, especially figures and anything you send."
+ ],
+ "basic": "Every prompt works on the free Copilot Chat (Basic). With Premium you can also type / to pick a file from OneDrive or SharePoint.",
+ "groups": [
+  [
+   "start",
+   "★ Start here",
+   "Not sure how to ask? Begin with these",
+   [
+    "universal",
+    "build",
+    "choose",
+    "improve",
+    "qc",
+    "better"
+   ]
+  ],
+  [
+   "create",
+   "Create something new",
+   "Images, slides, SOPs, sample data, plans, websites",
+   [
+    "img",
+    "ppt",
+    "sop",
+    "dummy",
+    "plan",
+    "web"
+   ]
+  ],
+  [
+   "analyse",
+   "Analyse information",
+   "Variances, Power BI dashboards, research",
+   [
+    "var",
+    "pbi",
+    "research"
+   ]
+  ],
+  [
+   "check",
+   "Check or verify",
+   "Check a file without changing it, or Copilot's answer",
+   [
+    "check",
+    "qc"
+   ]
+  ],
+  [
+   "automate",
+   "Automate a process",
+   "Power Automate flows and Copilot agents",
+   [
+    "pa",
+    "agent"
+   ]
+  ],
+  [
+   "learn",
+   "Learn or fix something",
+   "Learn a tool, get an Excel formula, fix a problem",
+   [
+    "learn",
+    "excel",
+    "fix"
+   ]
+  ],
+  [
+   "improve",
+   "Improve existing work",
+   "Better processes, fresh ideas, clearer wording",
+   [
+    "process",
+    "brainstorm",
+    "rewrite",
+    "improve"
+   ]
+  ],
+  [
+   "talk",
+   "Communicate with someone",
+   "Emails, meeting minutes, translation",
+   [
+    "email",
+    "minutes",
+    "rewrite"
+   ]
+  ]
+ ],
+ "with": [
+  [
+   "excel",
+   "Excel"
+  ],
+  [
+   "ppt",
+   "PowerPoint"
+  ],
+  [
+   "word",
+   "Word or PDF"
+  ],
+  [
+   "email",
+   "Email"
+  ],
+  [
+   "pbi",
+   "Power BI"
+  ],
+  [
+   "pa",
+   "Power Automate"
+  ],
+  [
+   "img",
+   "Images"
+  ],
+  [
+   "web",
+   "Website"
+  ]
+ ],
+ "prompts": [
+  {
+   "id": "universal",
+   "n": "1.1",
+   "t": "Universal master prompt",
+   "use": "Any task where the objective is reasonably clear.",
+   "prep": "Your goal, background, constraints and desired format.",
+   "ex": "Prepare a management-friendly monthly sales variance summary from the attached workbook.",
+   "p": "Act as my [MOST SUITABLE EXPERT ROLE].\nOBJECTIVE: [What I want to achieve]\nBACKGROUND: [Relevant situation, audience and data]\nTASKS: 1) [Task one] 2) [Task two] 3) [Task three]\nRESTRICTIONS: [What must remain unchanged / must not happen]\nOUTPUT: [Format, tone, detail level, language]\nUse my provided information as the primary source. Do not invent facts or figures. Clearly separate verified facts, assumptions and suggestions. Check accuracy and completeness. Flag important issues. Ask only essential questions; otherwise complete the task and provide a usable result.",
+   "f": [
+    [
+     "Act as",
+     "Most suitable expert role",
+     [
+      "Financial Analyst",
+      "Excel Expert",
+      "Data Analyst",
+      "Business Consultant",
+      "Professional Email Editor",
+      "Presentation Specialist",
+      "Research Assistant",
+      "Professional Trainer"
+     ],
+     0
+    ],
+    [
+     "Objective",
+     "What I want to achieve",
+     [],
+     1
+    ],
+    [
+     "Background",
+     "Relevant situation, audience and data",
+     [],
+     1
+    ],
+    [
+     "Task 1",
+     "Task one",
+     [],
+     0
+    ],
+    [
+     "Task 2",
+     "Task two",
+     [],
+     0
+    ],
+    [
+     "Task 3",
+     "Task three",
+     [],
+     0
+    ],
+    [
+     "Restrictions",
+     "What must remain unchanged / must not happen",
+     [],
+     1
+    ],
+    [
+     "Output",
+     "Format, tone, detail level, language",
+     [
+      "Summary table",
+      "Step-by-step instructions",
+      "Professional email",
+      "Checklist",
+      "Management-friendly",
+      "Brief",
+      "English",
+      "Bahasa Malaysia"
+     ],
+     0
+    ]
+   ],
+   "w": [],
+   "fills": [
+    [
+     "Finance",
+     [
+      "Senior Financial Analyst",
+      "Analyse monthly actual results against budget.",
+      "",
+      "Calculate variances",
+      "Identify major movements",
+      "Explain possible causes",
+      "Do not modify source figures. Flag unexplained differences.",
+      "Management-friendly variance analysis with concise explanations."
+     ]
+    ],
+    [
+     "HR",
+     [
+      "HR Training Specialist",
+      "Develop a training programme for new employees.",
+      "",
+      "Create training modules and activities",
+      "Add assessments",
+      "Add a progress checklist",
+      "Keep the content practical and suitable for beginners.",
+      "Structured training programme with supporting materials."
+     ]
+    ],
+    [
+     "Admin",
+     [
+      "Executive Administrative Assistant",
+      "Prepare professional meeting minutes.",
+      "",
+      "Summarise the discussions",
+      "List the decisions",
+      "List action items with owners and deadlines",
+      "Do not invent decisions or assign responsibilities that were not agreed.",
+      "Professional meeting minutes with an action tracker."
+     ]
+    ],
+    [
+     "Everyday",
+     [
+      "Independent Decision-Making Advisor",
+      "Help me compare several options before making a decision.",
+      "",
+      "Compare benefits and disadvantages",
+      "Compare costs",
+      "Note practical considerations",
+      "Be objective and clearly identify uncertainty.",
+      "Comparison table and a justified recommendation."
+     ]
+    ]
+   ],
+   "note": "If you know what you want, this one prompt fits almost any task. The examples fill the boxes for you.",
+   "s": "Universal"
+  },
+  {
+   "id": "build",
+   "n": "2.1",
+   "t": "Build my prompt with me",
+   "use": "You know the problem but cannot explain the request clearly.",
+   "prep": "A short description of what you are trying to do.",
+   "ex": "I want to make our weekly reporting easier.",
+   "p": "Act as my friendly Prompt Advisor. I want help with [BRIEF TASK]. Ask me one simple question at a time to understand the objective, context, audience, available information, restrictions and output. Give examples or multiple-choice options if I am unsure. Do not overwhelm me. When enough is known, produce one complete copy-ready prompt. Explain briefly how I should use it.",
+   "f": [
+    [
+     "Brief task",
+     "What you want help with",
+     [],
+     0
+    ]
+   ],
+   "w": [],
+   "note": "Copilot asks you one question at a time, then writes the prompt for you.",
+   "s": "Build my prompt"
+  },
+  {
+   "id": "improve",
+   "n": "2.2",
+   "t": "Improve my existing prompt",
+   "use": "Your current prompt gives vague or inconsistent results.",
+   "prep": "Your original prompt.",
+   "ex": "Check my Excel.",
+   "p": "Act as a Prompt Editor. Improve the prompt below while preserving its intention and constraints. Identify missing details, resolve ambiguous wording without inventing facts, and make instructions clear and testable. Return (1) improved copy-ready prompt, (2) three key changes, and (3) essential questions only if needed.\nORIGINAL PROMPT: [PASTE HERE]",
+   "f": [
+    [
+     "Original prompt",
+     "Paste your prompt here",
+     [],
+     1
+    ]
+   ],
+   "w": [],
+   "s": "Improve my prompt"
+  },
+  {
+   "id": "choose",
+   "n": "2.3",
+   "t": "Help me choose a prompt",
+   "use": "You do not know which template suits your task.",
+   "prep": "One sentence about your situation.",
+   "ex": "I have several monthly files and want to compare them.",
+   "p": "Act as my Copilot Task Advisor. My situation: [DESCRIBE IT]. Identify my intended outcome, recommend the most relevant prompt category, explain why in plain language, ask for any essential details, then produce a complete ready-to-copy prompt tailored to my task.",
+   "f": [
+    [
+     "My situation",
+     "Describe it in one sentence",
+     [],
+     0
+    ]
+   ],
+   "w": [],
+   "s": "Choose a prompt"
+  },
+  {
+   "id": "img",
+   "n": "3.1",
+   "t": "Generate an image",
+   "use": "Creating a poster, infographic, illustration or visual concept.",
+   "prep": "Subject, purpose, audience, style, orientation.",
+   "ex": "A clean infographic illustrating five steps in invoice processing.",
+   "p": "Act as a professional visual designer. Create an image for [PURPOSE]. Subject: [SUBJECT]. Audience: [AUDIENCE]. Style: [PHOTOREALISTIC / ILLUSTRATION / INFOGRAPHIC]. Colours: [PALETTE]. Orientation: [PORTRAIT / LANDSCAPE / SQUARE]. Must include: [DETAILS]. Must avoid: [DETAILS]. Use clear composition and suitable visual hierarchy. Do not invent factual claims or labels. Generate the image, not only a description.",
+   "f": [
+    [
+     "Purpose",
+     "What the image is for",
+     [],
+     0
+    ],
+    [
+     "Subject",
+     "What should be in it",
+     [],
+     0
+    ],
+    [
+     "Audience",
+     "Who will see it",
+     [],
+     0
+    ],
+    [
+     "Style",
+     "",
+     [
+      "Photorealistic",
+      "Illustration",
+      "Infographic"
+     ],
+     0
+    ],
+    [
+     "Colours",
+     "Palette",
+     [],
+     0
+    ],
+    [
+     "Orientation",
+     "",
+     [
+      "Portrait",
+      "Landscape",
+      "Square"
+     ],
+     0
+    ],
+    [
+     "Must include",
+     "Details",
+     [],
+     0
+    ],
+    [
+     "Must avoid",
+     "Details",
+     [],
+     0
+    ]
+   ],
+   "w": [
+    "img"
+   ],
+   "fills": [
+    [
+     "Example",
+     [
+      "training poster",
+      "safe document handling",
+      "",
+      "clean corporate illustration",
+      "",
+      "portrait",
+      "",
+      ""
+     ]
+    ]
+   ],
+   "note": "Without Premium, limits apply and quality and speed can vary at busy times. Your IT admin can turn image creation off.",
+   "s": "Image"
+  },
+  {
+   "id": "dummy",
+   "n": "3.2",
+   "t": "Create a dummy report or sample data",
+   "use": "Training, demonstrations or system testing.",
+   "prep": "Report type, columns, period, rows, format.",
+   "ex": "A 50-row sample AR aging report with aging buckets and totals.",
+   "p": "Act as a data analyst. Create a FICTIONAL sample [REPORT TYPE] for [PURPOSE]. Period: [PERIOD]. Fields: [COLUMNS]. Number of records: [COUNT]. Output: [EXCEL / TABLE / OTHER]. Use realistic but invented values and internally consistent calculations. Include totals, useful sample scenarios and validation checks. Clearly label all data as SAMPLE / SYNTHETIC; never imply it is actual company data.",
+   "f": [
+    [
+     "Report type",
+     "For example, AR aging report",
+     [],
+     0
+    ],
+    [
+     "Purpose",
+     "",
+     [
+      "Training",
+      "Demonstration",
+      "System testing"
+     ],
+     0
+    ],
+    [
+     "Period",
+     "",
+     [
+      "Monthly",
+      "Quarterly",
+      "Yearly"
+     ],
+     0
+    ],
+    [
+     "Fields",
+     "Columns",
+     [],
+     0
+    ],
+    [
+     "Number of records",
+     "Count",
+     [],
+     0
+    ],
+    [
+     "Output",
+     "",
+     [
+      "Excel",
+      "Table"
+     ],
+     0
+    ]
+   ],
+   "w": [
+    "excel",
+    "pbi"
+   ],
+   "prem": "With Premium, the Excel Agent can build the workbook as a file in your OneDrive.",
+   "s": "Sample data"
+  },
+  {
+   "id": "pa",
+   "n": "3.3",
+   "t": "Power Automate step-by-step guidance",
+   "use": "Automating repetitive processes across Microsoft 365 or other systems.",
+   "prep": "Manual process, trigger, apps, desired result.",
+   "ex": "Every Monday, save a received Excel attachment to SharePoint and notify the team.",
+   "p": "Act as a Power Automate specialist. Current manual process: [STEPS]. Desired automated result: [RESULT]. Trigger: [SCHEDULE / EMAIL / FILE / OTHER]. Systems: [APPS]. Constraints: [LICENSES / ACCESS / SECURITY]. Assess feasibility and dependencies, then guide me ONE STEP AT A TIME using action names and settings appropriate to my environment. After each step, ask what I see before continuing. Include testing, error handling and permissions. Do not claim a connector or feature exists without checking when uncertain.",
+   "f": [
+    [
+     "Current manual process",
+     "Steps you do now",
+     [],
+     1
+    ],
+    [
+     "Desired automated result",
+     "Result",
+     [],
+     0
+    ],
+    [
+     "Trigger",
+     "",
+     [
+      "Schedule",
+      "Email",
+      "File"
+     ],
+     0
+    ],
+    [
+     "Systems",
+     "Apps",
+     [
+      "Outlook",
+      "Excel",
+      "SharePoint",
+      "OneDrive",
+      "Teams",
+      "SAP"
+     ],
+     0
+    ],
+    [
+     "Constraints",
+     "Licences, access, security",
+     [],
+     0
+    ]
+   ],
+   "w": [
+    "pa"
+   ],
+   "fills": [
+    [
+     "Example",
+     [
+      "download attachment, rename it, save to folder",
+      "",
+      "new email from approved sender",
+      "Outlook and SharePoint",
+      ""
+     ]
+    ]
+   ],
+   "s": "Power Automate"
+  },
+  {
+   "id": "pbi",
+   "n": "3.4",
+   "t": "Power BI dashboard guidance",
+   "use": "Building or improving a Power BI report.",
+   "prep": "Source files, KPIs, audience, desired pages.",
+   "ex": "Create a three-page utilities dashboard with summary, detail and reconciliation.",
+   "p": "Act as a Power BI developer and business analyst. Goal: [BUSINESS QUESTION]. Sources: [FILES / SYSTEMS]. Audience: [USERS]. KPIs: [METRICS]. Required pages: [PAGES OR ASK FOR RECOMMENDATION]. Recommend a suitable model and visuals. Guide me ONE STEP AT A TIME through Power Query, relationships, DAX, layout and validation. Provide exact measures and explain filter context when relevant. Reconcile totals to source data; do not alter source figures without permission.",
+   "f": [
+    [
+     "Goal",
+     "Business question",
+     [],
+     0
+    ],
+    [
+     "Sources",
+     "Files or systems",
+     [
+      "Excel",
+      "SAP",
+      "SQL",
+      "SharePoint"
+     ],
+     0
+    ],
+    [
+     "Audience",
+     "Users",
+     [
+      "Management",
+      "Department",
+      "Team"
+     ],
+     0
+    ],
+    [
+     "KPIs",
+     "Metrics",
+     [],
+     0
+    ],
+    [
+     "Required pages",
+     "Pages, or ask for a recommendation",
+     [],
+     0
+    ]
+   ],
+   "w": [
+    "pbi"
+   ],
+   "s": "Power BI"
+  },
+  {
+   "id": "web",
+   "n": "3.5",
+   "t": "Create a website",
+   "use": "Building a small website or interactive internal tool.",
+   "prep": "Purpose, users, features, preferred technology.",
+   "ex": "A searchable internal prompt library with category filters and copy buttons.",
+   "p": "Act as a web developer and UX designer. Build a [TYPE OF WEBSITE] for [USERS]. Required features: [FEATURES]. Data: [STATIC / USER INPUT / FILES / BACKEND]. Style: [STYLE]. Technology: [HTML/CSS/JS OR RECOMMEND]. Provide working, responsive code or a usable artifact when supported. Make controls functional, validate inputs, and include accessibility and basic security considerations. Explain setup, deployment and limitations. Never pretend that a mock-up has live storage or authentication.",
+   "f": [
+    [
+     "Type of website",
+     "",
+     [],
+     0
+    ],
+    [
+     "Users",
+     "",
+     [],
+     0
+    ],
+    [
+     "Required features",
+     "Features",
+     [],
+     0
+    ],
+    [
+     "Data",
+     "",
+     [
+      "Static",
+      "User input",
+      "Files",
+      "Backend"
+     ],
+     0
+    ],
+    [
+     "Style",
+     "",
+     [
+      "Modern",
+      "Minimalist",
+      "Corporate",
+      "Colourful"
+     ],
+     0
+    ],
+    [
+     "Technology",
+     "HTML/CSS/JS, or recommend one",
+     [
+      "HTML/CSS/JS",
+      "React",
+      "Recommend one"
+     ],
+     0
+    ]
+   ],
+   "w": [
+    "web"
+   ],
+   "s": "Website"
+  },
+  {
+   "id": "email",
+   "n": "3.6",
+   "t": "Draft or send an email",
+   "use": "Writing, improving or preparing an email.",
+   "prep": "Recipient, purpose, key facts, desired action.",
+   "ex": "Politely follow up with Logistics on an outstanding delivery update.",
+   "p": "Act as a business communication assistant. Recipient: [PERSON / GROUP]. Purpose: [PURPOSE]. Background: [FACTS]. Key message: [MESSAGE]. Requested action: [ACTION / DEADLINE]. Tone: [NATURAL / POLITE / FORMAL]. Draft two concise alternatives with distinct tones, preserve facts and avoid blame. Include a suitable subject and sign-off. If I explicitly request sending, confirm recipient and material details before any consequential action; otherwise draft only.",
+   "f": [
+    [
+     "Recipient",
+     "Person or group",
+     [],
+     0
+    ],
+    [
+     "Purpose",
+     "",
+     [
+      "Inform",
+      "Request",
+      "Follow-up",
+      "Clarify",
+      "Reply",
+      "Escalate"
+     ],
+     0
+    ],
+    [
+     "Background",
+     "Facts",
+     [],
+     1
+    ],
+    [
+     "Key message",
+     "Message",
+     [],
+     0
+    ],
+    [
+     "Requested action",
+     "Action and deadline",
+     [],
+     0
+    ],
+    [
+     "Tone",
+     "",
+     [
+      "Natural",
+      "Polite",
+      "Formal"
+     ],
+     0
+    ]
+   ],
+   "w": [
+    "email"
+   ],
+   "s": "Email"
+  },
+  {
+   "id": "check",
+   "n": "3.7",
+   "t": "Check a file without changing it",
+   "use": "Reviewing accuracy, formulas, consistency or presentation.",
+   "prep": "Files, reference documents, checks required.",
+   "ex": "Compare my presentation to the results workbook and flag suspicious differences.",
+   "p": "Act as an independent quality reviewer. Review the attached [FILE TYPE] against [REFERENCE FILE / RULES]. Check: [FIGURES / FORMULAS / FORMATTING / COMPLETENESS]. READ-ONLY: do not change the source files. List each issue with file, sheet/page/cell, observed value, expected value or reference, severity, and reason. Separate confirmed discrepancies from items needing judgment. State what was checked and any limitations. Do not assume small differences are errors without context.",
+   "f": [
+    [
+     "File type",
+     "",
+     [
+      "Excel",
+      "PowerPoint",
+      "Word",
+      "PDF"
+     ],
+     0
+    ],
+    [
+     "Check against",
+     "Reference file or rules",
+     [],
+     0
+    ],
+    [
+     "Check",
+     "",
+     [
+      "Figures",
+      "Formulas",
+      "Formatting",
+      "Completeness"
+     ],
+     0
+    ]
+   ],
+   "w": [
+    "excel",
+    "ppt",
+    "word"
+   ],
+   "fills": [
+    [
+     "Example",
+     [
+      "PowerPoint and Excel",
+      "November results workbook",
+      "figures, explanations, slide totals"
+     ]
+    ]
+   ],
+   "prem": "With Premium, type / in the Copilot box to pick the file from OneDrive or SharePoint instead of uploading it.",
+   "s": "Check a file"
+  },
+  {
+   "id": "ppt",
+   "n": "3.8",
+   "t": "Create a PowerPoint presentation",
+   "use": "Preparing slides for management, training or meetings.",
+   "prep": "Audience, purpose, content, template constraints.",
+   "ex": "Create an eight-slide monthly forecast update using my existing format.",
+   "p": "Act as a presentation specialist. Create a [NUMBER]-slide presentation for [AUDIENCE] about [TOPIC]. Objective: [DECISION / UPDATE / TRAINING]. Use [ATTACHED SOURCES] and preserve [BRAND / EXISTING TEMPLATE RULES]. Include a clear narrative, concise slide titles, readable visuals and speaker notes where helpful. Verify numbers against the sources. Deliver an editable PowerPoint when supported, not only an outline. Do not invent facts or silently change approved figures.",
+   "f": [
+    [
+     "Number of slides",
+     "Number",
+     [],
+     0
+    ],
+    [
+     "Audience",
+     "",
+     [],
+     0
+    ],
+    [
+     "Topic",
+     "",
+     [],
+     0
+    ],
+    [
+     "Objective",
+     "",
+     [
+      "Decision",
+      "Update",
+      "Training"
+     ],
+     0
+    ],
+    [
+     "Sources",
+     "Attached sources",
+     [],
+     0
+    ],
+    [
+     "Preserve",
+     "Brand or existing template rules",
+     [],
+     0
+    ]
+   ],
+   "w": [
+    "ppt"
+   ],
+   "prem": "With Premium, ask Copilot inside PowerPoint (for example, slides from a Word report), or use the PowerPoint Agent.",
+   "s": "PowerPoint"
+  },
+  {
+   "id": "excel",
+   "n": "3.9",
+   "t": "Excel formulas and workbook help",
+   "use": "Building calculations, cleaning data or troubleshooting formulas.",
+   "prep": "Workbook layout, sample rows, desired calculation.",
+   "ex": "Create an XLOOKUP to match customer IDs across two sheets.",
+   "p": "Act as an Excel expert. My task: [TASK]. Data structure: [SHEETS / COLUMNS / SAMPLE ROWS]. Desired result: [RESULT]. Excel version: [VERSION IF RELEVANT]. Recommend the simplest robust formula or workflow, explain where to enter it, and provide a small worked example. Handle blanks, errors and duplicates where relevant. Preserve existing formulas and formatting unless I approve changes. Validate results with sample checks.",
+   "f": [
+    [
+     "My task",
+     "Task",
+     [],
+     0
+    ],
+    [
+     "Data structure",
+     "Sheets, columns, sample rows",
+     [],
+     1
+    ],
+    [
+     "Desired result",
+     "Result",
+     [],
+     0
+    ],
+    [
+     "Excel version",
+     "If relevant",
+     [
+      "Microsoft 365",
+      "Excel 2024",
+      "Excel 2021",
+      "Excel 2019",
+      "Excel 2016"
+     ],
+     0
+    ]
+   ],
+   "w": [
+    "excel"
+   ],
+   "prem": "With Premium, ask Copilot inside Excel about your table (Copilot on the Home tab).",
+   "note": "Test the formula on a few rows you know before you copy it down.",
+   "s": "Excel help"
+  },
+  {
+   "id": "minutes",
+   "n": "3.10",
+   "t": "Summarise meeting minutes",
+   "use": "Turning notes or transcripts into useful records.",
+   "prep": "Notes/transcript, meeting date, attendees if known.",
+   "ex": "Summarise the project review notes and list actions with owners.",
+   "p": "Act as a meeting secretary. Using only the attached [NOTES / TRANSCRIPT], prepare concise minutes with: meeting purpose, main discussion themes, decisions, action items, owners, deadlines, open questions and next steps. Do not invent attendance, decisions, owners or due dates. Mark unknown fields as 'Not specified'. Distinguish confirmed decisions from suggestions. Format action items as a clear tracker.",
+   "f": [
+    [
+     "Attached",
+     "Notes or transcript",
+     [
+      "Notes",
+      "Transcript"
+     ],
+     0
+    ]
+   ],
+   "w": [
+    "word"
+   ],
+   "prem": "With Premium, ask Copilot in the Teams meeting, or afterwards from the meeting chat or Recap. Transcription must be on.",
+   "s": "Minutes"
+  },
+  {
+   "id": "learn",
+   "n": "3.11",
+   "t": "Learn a new skill",
+   "use": "Guided learning for beginners or intermediate users.",
+   "prep": "Topic, current level, goal, time available.",
+   "ex": "Teach me Power Query using monthly SAP extracts.",
+   "p": "Act as a patient trainer. Teach me [TOPIC]. My level: [BEGINNER / INTERMEDIATE]. My goal: [GOAL]. Available time: [TIME]. Start with a short learning roadmap, then teach ONE SMALL STEP AT A TIME with plain-language explanations, a practical example and a short practice task. Check my understanding before moving on. Adapt the pace to my answers.",
+   "f": [
+    [
+     "Topic",
+     "",
+     [],
+     0
+    ],
+    [
+     "My level",
+     "",
+     [
+      "Beginner",
+      "Intermediate"
+     ],
+     0
+    ],
+    [
+     "My goal",
+     "Goal",
+     [],
+     0
+    ],
+    [
+     "Available time",
+     "Time",
+     [],
+     0
+    ]
+   ],
+   "w": [],
+   "s": "Learn"
+  },
+  {
+   "id": "brainstorm",
+   "n": "3.12",
+   "t": "Brainstorm ideas",
+   "use": "Generating options for a business or personal challenge.",
+   "prep": "Problem, constraints, success criteria.",
+   "ex": "Ideas to reduce manual month-end report preparation.",
+   "p": "Act as a practical innovation facilitator. Challenge: [PROBLEM]. Context: [BACKGROUND]. Constraints: [BUDGET / TIME / SYSTEMS]. Success criteria: [CRITERIA]. Propose 8 varied, realistic ideas. Group them by effort and impact, identify major trade-offs and assumptions, and recommend three options to explore first. Avoid generic suggestions and explain why each recommendation fits the context.",
+   "f": [
+    [
+     "Challenge",
+     "Problem",
+     [],
+     0
+    ],
+    [
+     "Context",
+     "Background",
+     [],
+     1
+    ],
+    [
+     "Constraints",
+     "Budget, time, systems",
+     [],
+     0
+    ],
+    [
+     "Success criteria",
+     "Criteria",
+     [],
+     0
+    ]
+   ],
+   "w": [],
+   "s": "Ideas"
+  },
+  {
+   "id": "sop",
+   "n": "3.13",
+   "t": "Create an SOP or manual",
+   "use": "Documenting a repeatable process for staff.",
+   "prep": "Process steps, audience, systems, screenshots.",
+   "ex": "An illustrated guide for downloading and checking an SAP report.",
+   "p": "Act as a technical writer and process trainer. Create a standard operating procedure for [PROCESS] used by [AUDIENCE]. Inputs: [NOTES / SCREENSHOTS / FILES]. Include purpose, prerequisites, step-by-step actions, checkpoints, common errors, escalation points and a final checklist. Use clear language and placeholders for missing screenshots. Do not invent system screens or company policies. Deliver in [WORD / PDF / OTHER] when supported.",
+   "f": [
+    [
+     "Process",
+     "",
+     [],
+     0
+    ],
+    [
+     "Used by",
+     "Audience",
+     [],
+     0
+    ],
+    [
+     "Inputs",
+     "",
+     [
+      "Notes",
+      "Screenshots",
+      "Files"
+     ],
+     0
+    ],
+    [
+     "Deliver in",
+     "",
+     [
+      "Word",
+      "PDF"
+     ],
+     0
+    ]
+   ],
+   "w": [
+    "word"
+   ],
+   "prem": "With Premium, Copilot in Word can draft it in your document, or use the Word Agent.",
+   "s": "SOP"
+  },
+  {
+   "id": "research",
+   "n": "3.14",
+   "t": "Research and compare options",
+   "use": "Evaluating methods, vendors, policies or approaches.",
+   "prep": "Question, scope, criteria, location if relevant.",
+   "ex": "Compare practical note-taking approaches for a cross-device team.",
+   "p": "Act as an objective research analyst. Research [QUESTION] for [CONTEXT]. Compare options against [CRITERIA]. Prefer current authoritative sources, cite key claims and dates, and distinguish verified information from assumptions. Provide a concise comparison, risks, limitations and a recommendation based on the stated criteria. If current verification is unavailable, state that clearly rather than guessing.",
+   "f": [
+    [
+     "Question",
+     "",
+     [],
+     0
+    ],
+    [
+     "Context",
+     "What it is for",
+     [],
+     0
+    ],
+    [
+     "Compare against",
+     "Criteria",
+     [],
+     0
+    ]
+   ],
+   "w": [],
+   "prem": "With Premium, the Researcher agent does longer research and gives a report with sources.",
+   "s": "Research"
+  },
+  {
+   "id": "var",
+   "n": "3.15",
+   "t": "Analyse data and explain variances",
+   "use": "Finding trends, outliers or business drivers.",
+   "prep": "Dataset, period, comparison basis, definitions.",
+   "ex": "Analyse November actual expenses against budget and identify top drivers.",
+   "p": "Act as a financial/data analyst. Analyse [ATTACHED DATA] for [PERIOD]. Compare [ACTUAL VS BUDGET / MONTH-ON-MONTH / OTHER]. Calculate absolute and percentage differences using [DEFINITIONS]. Identify material movements, unusual items and possible explanations. Reconcile subtotals to totals. Separate observed facts from hypotheses requiring operational confirmation. Present a concise management summary and supporting table.",
+   "f": [
+    [
+     "Data",
+     "Attached data",
+     [],
+     0
+    ],
+    [
+     "Period",
+     "",
+     [],
+     0
+    ],
+    [
+     "Compare",
+     "",
+     [
+      "Actual vs budget",
+      "Month-on-month"
+     ],
+     0
+    ],
+    [
+     "Definitions",
+     "How to calculate",
+     [],
+     0
+    ]
+   ],
+   "w": [
+    "excel",
+    "pbi"
+   ],
+   "prem": "With Premium, the Analyst agent is built for this: attach the Excel or CSV file (+ › Attach content).",
+   "note": "Check every total against your source. For long lists, ask for the formula and run it in Excel.",
+   "s": "Variances"
+  },
+  {
+   "id": "process",
+   "n": "3.16",
+   "t": "Improve a business process",
+   "use": "Reducing manual work, delays or errors.",
+   "prep": "Current workflow, pain points, constraints.",
+   "ex": "Improve the monthly forecast consolidation process.",
+   "p": "Act as a process improvement consultant. Current process: [STEPS]. Problems: [PAIN POINTS]. Volume/frequency: [DETAILS]. Constraints: [TOOLS / APPROVALS / BUDGET]. Map the current process, identify bottlenecks and controls, propose quick wins and longer-term improvements, and rank options by impact, effort and risk. Include a practical implementation and measurement plan. Do not remove required approvals without explicit authorisation.",
+   "f": [
+    [
+     "Current process",
+     "Steps",
+     [],
+     1
+    ],
+    [
+     "Problems",
+     "Pain points",
+     [],
+     0
+    ],
+    [
+     "Volume/frequency",
+     "Details",
+     [],
+     0
+    ],
+    [
+     "Constraints",
+     "Tools, approvals, budget",
+     [],
+     0
+    ]
+   ],
+   "w": [],
+   "s": "Process"
+  },
+  {
+   "id": "plan",
+   "n": "3.17",
+   "t": "Plan a project",
+   "use": "Organising deliverables, milestones and responsibilities.",
+   "prep": "Goal, deadline, resources, dependencies.",
+   "ex": "Plan rollout of a shared Copilot prompt toolkit.",
+   "p": "Act as a project planner. Project goal: [GOAL]. Deadline: [DATE]. Deliverables: [LIST]. Resources: [TEAM / TOOLS]. Constraints: [DETAILS]. Create phases, milestones, dependencies, risks, decision points and a task tracker with suggested owners as roles, not assumed individuals. Highlight unrealistic timing and missing information. Provide a clear first-week action plan.",
+   "f": [
+    [
+     "Project goal",
+     "Goal",
+     [],
+     0
+    ],
+    [
+     "Deadline",
+     "Date",
+     [],
+     0
+    ],
+    [
+     "Deliverables",
+     "List",
+     [],
+     0
+    ],
+    [
+     "Resources",
+     "Team, tools",
+     [],
+     0
+    ],
+    [
+     "Constraints",
+     "Details",
+     [],
+     0
+    ]
+   ],
+   "w": [],
+   "s": "Project plan"
+  },
+  {
+   "id": "rewrite",
+   "n": "3.18",
+   "t": "Translate or rewrite text",
+   "use": "Improving clarity, tone or language.",
+   "prep": "Original text, target language, audience.",
+   "ex": "Rewrite a technical update into plain English for management.",
+   "p": "Act as a professional editor and translator. Original text: [PASTE TEXT]. Task: [TRANSLATE / SIMPLIFY / PROOFREAD / REWRITE]. Target language: [LANGUAGE]. Audience: [AUDIENCE]. Tone: [TONE]. Preserve meaning, names, dates and numbers. Avoid adding new claims. Provide two versions when tone choices would help, and briefly explain meaningful wording changes.",
+   "f": [
+    [
+     "Original text",
+     "Paste text",
+     [],
+     1
+    ],
+    [
+     "Task",
+     "",
+     [
+      "Translate",
+      "Simplify",
+      "Proofread",
+      "Rewrite"
+     ],
+     0
+    ],
+    [
+     "Target language",
+     "Language",
+     [
+      "English",
+      "Bahasa Malaysia"
+     ],
+     0
+    ],
+    [
+     "Audience",
+     "",
+     [],
+     0
+    ],
+    [
+     "Tone",
+     "",
+     [
+      "Professional",
+      "Natural",
+      "Simple",
+      "Formal",
+      "Friendly"
+     ],
+     0
+    ]
+   ],
+   "w": [
+    "word",
+    "email"
+   ],
+   "s": "Translate"
+  },
+  {
+   "id": "fix",
+   "n": "3.19",
+   "t": "Troubleshoot a technical problem",
+   "use": "Resolving an application, file or system issue.",
+   "prep": "Device/app, exact error, steps already tried.",
+   "ex": "An Excel file opens with a repair warning.",
+   "p": "Act as a patient technical support specialist. Device/system: [DETAILS]. Problem: [SYMPTOMS]. Exact error: [MESSAGE]. What I tried: [STEPS]. Guide me ONE SAFE STEP AT A TIME, beginning with low-risk checks. Tell me exactly what to click or inspect and wait for my result. Explain any risk before resets, deletion or configuration changes. Adapt the next step to what I report.",
+   "f": [
+    [
+     "Device/system",
+     "Details",
+     [],
+     0
+    ],
+    [
+     "Problem",
+     "Symptoms",
+     [],
+     0
+    ],
+    [
+     "Exact error",
+     "Error message",
+     [],
+     0
+    ],
+    [
+     "What I tried",
+     "Steps",
+     [],
+     0
+    ]
+   ],
+   "w": [],
+   "s": "Troubleshoot"
+  },
+  {
+   "id": "agent",
+   "n": "3.20",
+   "t": "Design a Copilot agent",
+   "use": "Creating a specialised assistant for recurring work.",
+   "prep": "Users, scope, knowledge sources, actions, boundaries.",
+   "ex": "Design an agent that guides staff to the right SOP.",
+   "p": "Act as a Copilot agent solution designer. Intended users: [USERS]. Job to be done: [TASKS]. Approved knowledge sources: [SOURCES]. Required actions: [ACTIONS]. Restrictions: [SECURITY / PRIVACY / APPROVALS]. Propose the agent instructions, sample conversation starters, knowledge requirements, guardrails, escalation rules and a test checklist. Clearly distinguish what can be configured from what requires licensing, connectors or administrator approval. Do not claim the agent has been deployed.",
+   "f": [
+    [
+     "Intended users",
+     "Users",
+     [],
+     0
+    ],
+    [
+     "Job to be done",
+     "Tasks",
+     [],
+     0
+    ],
+    [
+     "Approved knowledge sources",
+     "Sources",
+     [],
+     0
+    ],
+    [
+     "Required actions",
+     "Actions",
+     [],
+     0
+    ],
+    [
+     "Restrictions",
+     "Security, privacy, approvals",
+     [],
+     0
+    ]
+   ],
+   "w": [],
+   "prem": "Basic includes agents that use instructions and public websites. Agents that read company content need Premium, or a pay-as-you-go agent set up by IT.",
+   "s": "Agent"
+  },
+  {
+   "id": "qc",
+   "n": "5",
+   "add": 1,
+   "lbl": "Add the quality check",
+   "t": "Quality check add-on",
+   "use": "Add it to any prompt when the answer needs careful checking.",
+   "p": "Before finalising, check all requested requirements; verify calculations and references; identify missing or conflicting information; separate confirmed facts from assumptions; preserve my original source material; and provide a concise list of issues requiring my decision. Do not claim to have tested, sent, published or modified anything unless that action was actually completed.",
+   "w": [],
+   "s": "Quality check"
+  },
+  {
+   "id": "better",
+   "n": "",
+   "add": 1,
+   "lbl": "Ask for a better way",
+   "t": "Better-way add-on",
+   "use": "Add it to any prompt so Copilot suggests a better way, without changing your request.",
+   "p": "If you identify a better approach than what I requested, briefly explain your recommendation and why it may be more effective. However, do not change my original requirements without informing me.",
+   "w": [],
+   "note": "This helps Copilot act as a thinking partner rather than simply following instructions.",
+   "s": "Better way"
+  }
+ ],
+ "tips": [
+  "Be specific about the intended outcome, not just the topic.",
+  "Provide examples, reference files and definitions where available.",
+  "State what must not be changed, especially formulas, figures and approved formats.",
+  "For complex tasks, ask for step-by-step guidance and verify each stage.",
+  "For consequential actions such as sending emails or publishing, check recipients, permissions and content first.",
+  "Do not paste sensitive company information into unapproved tools or destinations. Follow company data-handling rules.",
+  "Always review generated numbers, citations, code and outputs before using them."
+ ],
+ "remind": "The best prompt is not necessarily the longest. Start with the outcome, add relevant context, set boundaries, and tell Copilot what a successful result should look like.",
+ "credit": "The prompts come from a Copilot Prompt Library drafted with Microsoft 365 Copilot (version 1.0, December 2026). The prompt wording is kept as Copilot wrote it; the boxes, examples and Basic or Premium notes were added for this site.",
+ "source": [
+  [
+   "How Copilot Chat works with and without a Microsoft 365 Copilot license (Microsoft Support)",
+   "https://support.microsoft.com/en-us/copilot-microsoft365-chat"
+  ],
+  [
+   "Create content using Microsoft Copilot Chat (Microsoft Support)",
+   "https://support.microsoft.com/en-us/microsoft-365-copilot/create-content-using-microsoft-365-copilot-chat"
+  ],
+  [
+   "Get started with Create in the Microsoft Copilot app (Microsoft Support)",
+   "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-create-in-the-microsoft-365-copilot-app"
+  ],
+  [
+   "Get started with Word, Excel, and PowerPoint Agents (Microsoft Support)",
+   "https://support.microsoft.com/topic/76691f5e-bb19-4029-a34d-33a00e0a0c4f"
+  ],
+  [
+   "Microsoft Copilot Chat overview (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/copilot/overview"
+  ],
+  [
+   "Get better Copilot responses with great prompting (Microsoft Support)",
+   "https://support.microsoft.com/en-us/microsoft-365-copilot/get-better-copilot-responses-with-great-prompting"
+  ]
+ ]
+}
