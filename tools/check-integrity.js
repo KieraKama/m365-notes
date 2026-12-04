@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const dir = process.argv[2];
 if (!dir) { console.error('Usage: node tools/check-integrity.js <folder-with-original-json>'); process.exit(2); }
-const files = ['data.json', 'handbook.json', 'ribbon.json', 'formulas.json', 'filetypes.json'];
+const files = ['data.json', 'handbook.json', 'ribbon.json', 'formulas.json', 'filetypes.json', 'dax.json'];
 // Paths whose change is intended and logged in data.json "changes".
 const ALLOWED = [
   /^data\.json:\.?versions\[(8|17)\]\.(v2016|v2019|v2021|v2024|fails)$/, // Python in Excel, PowerPoint Zoom (logged 27 Nov 2026)
@@ -15,7 +15,8 @@ const ALLOWED = [
   /^data\.json:\.?features\[(21|22)\]\.steps\[\d+\]$/,                 // SUMIFS, XLOOKUP: beginner steps with sample cells; old steps kept in "further" (logged 1 Dec 2026)
   /^data\.json:\.?features\[(33|58|60|89|91)\]\.steps\[\d+\]$/,   // PivotTable, From Folder, Merge, relationships, measures: basic-first steps; old steps kept in "further" (logged 1 Dec 2026)
   /^data\.json:\.?features\[22\]\.mistakes\[2\]$/,                       // XLOOKUP: removed a duplicate of the card's own #NAME? warning (logged 1 Dec 2026)
-  /^data\.json:\.?features\[(139|144)\]\.use$/                          // Sharing link types, Retention labels: wording (logged 1 Dec 2026)                          // Workspaces & Apps: F64 correction, verified on Microsoft Learn (logged 1 Dec 2026)
+  /^data\.json:\.?features\[(139|144)\]\.use$/,                         // Sharing link types, Retention labels: wording (logged 1 Dec 2026)                          // Workspaces & Apps: F64 correction, verified on Microsoft Learn (logged 1 Dec 2026)
+  /^handbook\.json:\.?subjects\[(0\]\.pages\[8|1\]\.pages\[5|2\]\.pages\[14|3\]\.pages\[6|4\]\.pages\[3|5\]\.pages\[2|6\]\.pages\[2|8\]\.pages\[8|11\]\.pages\[13)\]\.t$/ // "Interview Q&A" chapters renamed "What to know" (logged 4 Dec 2026)
 ];
 const problems = [];
 function walk(a, b, p) {
@@ -41,6 +42,7 @@ function walk(a, b, p) {
   }
 }
 for (const f of files) {
+  if (!fs.existsSync(path.join(dir, f))) { console.log('(' + f + ' is new: nothing to compare)'); continue; }
   const a = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
   const b = JSON.parse(fs.readFileSync(f, 'utf8'));
   walk(a, b, f + ':');

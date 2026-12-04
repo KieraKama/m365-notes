@@ -16,7 +16,12 @@
     "Handbook font choice: Notes (handwriting style, the default), Comic (Comic Neue, a free lookalike of Comic Sans) or Plain. Print / PDF makes an A5 book of the subject with the quiz answers. Read ticks itself when you move on to the next chapter or answer all of a chapter's quiz questions. The apps panel and chapter list stay the same; no Handbook pages were changed or removed.",
     "Each app page now has a Handbook button that opens that app's Handbook (Copilot has one for Basic, Premium and Full). The back link returns to the app.",
     "Home search: searches with no quick answer are saved (just the words, no names), so missing answers can be added in the monthly update.",
-    "Comment box: a comment shows on the site only after it is marked yes in the comments sheet."
+    "Comment box: a comment shows on the site only after it is marked yes in the comments sheet.",
+    "Handbook: the \"Interview Q&A\" chapters are now called \"What to know\". The questions and answers are the same.",
+    "Handbook Book view: on a PC the cover and the last page now sit in the middle of the screen, the whole book fits on the screen at 100% zoom (it scrolls into place when you open the Handbook), and a new Full screen button gives the book the whole screen (Esc to leave).",
+    "Handbook Book view: a soft page-turn sound when you turn a page. Turn it off or on with the Sound button; your choice is remembered on this device.",
+    "Handbook Print / PDF: now prints on A4, one book page per sheet, with no browser date or web address at the top and bottom. The cover lists the chapters with page numbers, and in a saved PDF the chapter names are links.",
+    "New page: DAX formulas (More › DAX formulas, also linked from the Power BI and Power Automate notes). Every DAX function in Microsoft's DAX reference by group, each with what it does, the syntax and a Finance example; the most used ones are marked. Also: where you write DAX in Power BI, Finance measures to copy for an April–March year, using a DAX query in Power Automate (Run a query against a dataset), DAX query view and DAX user-defined functions. Checked on Microsoft Learn on 4 Dec 2026."
    ]
   },
   {
@@ -697,6 +702,26 @@
   [
    "About the Power Apps Developer Plan (Microsoft Learn)",
    "https://learn.microsoft.com/en-us/power-platform/developer/plan"
+  ],
+  [
+   "DAX function reference (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/dax/dax-function-reference"
+  ],
+  [
+   "New DAX functions (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/dax/new-dax-functions"
+  ],
+  [
+   "Using DAX user-defined functions (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-user-defined-functions-overview"
+  ],
+  [
+   "Visual calculations overview (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-visual-calculations-overview"
+  ],
+  [
+   "Datasets - Execute Queries REST API (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/execute-queries"
   ]
  ],
  "apps": [
