@@ -10,6 +10,7 @@ const rb = JSON.parse(fs.readFileSync('ribbon.json','utf8'));
 const ft = JSON.parse(fs.readFileSync('filetypes.json','utf8'));
 const dx = fs.existsSync('dax.json') ? JSON.parse(fs.readFileSync('dax.json','utf8')) : null;
 const pr = fs.existsSync('prompts.json') ? JSON.parse(fs.readFileSync('prompts.json','utf8')) : null;
+const xf = fs.existsSync('xlfns.json') ? JSON.parse(fs.readFileSync('xlfns.json','utf8')) : null;
 const apps = Object.fromEntries(d.apps.map(a => [a.id, a.name]));
 let h = '<details class="site-index" id="site-index"><summary>Site index: everything on this site</summary><div class="si-grid">';
 h += '<section><h3>Feature notes</h3>' + d.apps.map(a => {
@@ -18,7 +19,12 @@ h += '<section><h3>Feature notes</h3>' + d.apps.map(a => {
 }).join('') + '</section>';
 h += '<section><h3>Common questions</h3><p>' + (d.faq||[]).map(f => `<a href="#faq" data-sifaq="${esc(f.q)}">${esc(f.q)}</a>`).join(' · ') + '</p></section>';
 h += '<section><h3>Handbook</h3>' + hb.subjects.map((s, si) => `<p><b>${esc(s.name)}:</b> ${s.pages.map((p, pi) => `<a href="#handbook" data-sihb="${si}|${pi}">${esc(p.t)}</a>`).join(' · ')}</p>`).join('') + '</section>';
-h += '<section><h3>Excel formulas</h3><p><b>New functions:</b> ' + fx.fns.map(f => `<a href="#formulas" data-sifx="${esc(f[0])}">${esc(f[0])}</a>`).join(' · ') + '</p>';
+h += '<section><h3>Excel formulas</h3>';
+if (xf) {
+  h += '<p><b>Most used:</b> ' + xf.fns.filter(f => f[7].includes('*')).map(f => `<a href="#formulas" data-sixf="${esc(f[0])}">${esc(f[0])}</a>`).join(' · ') + '</p>';
+  h += '<p><b>By what you want to do:</b> ' + xf.uses.map(u => `<a href="#formulas" data-sixfuse="${esc(u[0])}">${esc(u[1])}</a>`).join(' · ') + ` · <a href="#formulas" data-sixfuse="az">All A–Z</a> (${xf.fns.length} functions)</p>`;
+}
+h += '<p><b>New functions:</b> ' + fx.fns.map(f => `<a href="#formulas" data-sifx="${esc(f[0])}">${esc(f[0])}</a>`).join(' · ') + '</p>';
 h += '<p><b>Old → new:</b> ' + fx.swaps.map(s => `<a href="#formulas" data-sifx="${esc(s[1].split(' ')[0])}">${esc(s[0])} → ${esc(s[1])}</a>`).join(' · ') + '</p></section>';
 if (dx) {
   h += '<section><h3>DAX formulas</h3><p><b>How DAX is used:</b> ' + dx.guide.map(g => `<a href="#dax-${esc(g.id)}">${esc(g.h)}</a>`).join(' · ') + '</p>';

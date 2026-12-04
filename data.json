@@ -23,7 +23,8 @@
     "Handbook Print / PDF: now prints on A4, one book page per sheet, with no browser date or web address at the top and bottom. The cover lists the chapters with page numbers, and in a saved PDF the chapter names are links.",
     "New page: DAX formulas (More › DAX formulas, also linked from the Power BI and Power Automate notes). Every DAX function in Microsoft's DAX reference by group, each with what it does, the syntax and a Finance example; the most used ones are marked. Also: where you write DAX in Power BI, Finance measures to copy for an April–March year, using a DAX query in Power Automate (Run a query against a dataset), DAX query view and DAX user-defined functions. Checked on Microsoft Learn on 4 Dec 2026.",
     "DAX formulas: functions are now grouped by what you want to do (for example \"Year to date and last year\", \"Look up from another table\", \"Rank, top N and previous row\"). Tap a group to see a short list; tap a function to open its syntax and example. There is also an All A–Z list with letter buttons.",
-    "New page: Copilot prompts (More › Copilot prompts; also linked from the Copilot app page, the Copilot Handbook and the Copilot sharing session). 24 ready prompts from a Copilot Prompt Library made with Microsoft 365 Copilot, grouped by what you want to do, with a \"Working with\" filter (Excel, PowerPoint, Word or PDF, Email, Power BI, Power Automate, Images, Website). Fill in the boxes and Copy gives the finished prompt; some prompts have examples that fill the boxes for you, and two add-on lines can be ticked (a quality check, and ask for a better way). Each prompt says it works on Basic (free Copilot Chat) and what Premium adds, checked on Microsoft Support and Microsoft Learn on 4 Dec 2026."
+    "New page: Copilot prompts (More › Copilot prompts; also linked from the Copilot app page, the Copilot Handbook and the Copilot sharing session). 24 ready prompts from a Copilot Prompt Library made with Microsoft 365 Copilot, grouped by what you want to do, with a \"Working with\" filter (Excel, PowerPoint, Word or PDF, Email, Power BI, Power Automate, Images, Website). Fill in the boxes and Copy gives the finished prompt; some prompts have examples that fill the boxes for you, and two add-on lines can be ticked (a quality check, and ask for a better way). Each prompt says it works on Basic (free Copilot Chat) and what Premium adds, checked on Microsoft Support and Microsoft Learn on 4 Dec 2026.",
+    "Excel formulas: every Excel function (529) is now on the page, grouped by what you want to do (for example \"Look up a value\", \"Working days and times\", \"Loans, savings and interest\"), with an All A–Z list and a search. Tap a function to see what it does, how to write it, an example to copy and what it gives; the most used ones are marked ★, and anything your Excel version can't use is faded. The old → new list and the new functions are still on the page, further down. Checked against Microsoft's Excel functions list on 4 Dec 2026."
    ]
   },
   {
@@ -744,6 +745,14 @@
   [
    "Microsoft Copilot Chat overview (Microsoft Learn)",
    "https://learn.microsoft.com/en-us/copilot/overview"
+  ],
+  [
+   "Excel functions (alphabetical) (Microsoft Support)",
+   "https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188"
+  ],
+  [
+   "Data types and dot functions in Excel (Microsoft Support)",
+   "https://support.microsoft.com/excel/data-types-dot-functions"
   ]
  ],
  "apps": [
