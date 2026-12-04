@@ -13,7 +13,9 @@
    "date": "2026-12-04",
    "items": [
     "New Handbook layout: read each subject as a Book (turn the pages, with a cover, contents and page numbers; two pages side by side on a wide screen) or as Slides (one idea per screen; swipe or use the ‹ › buttons). Quizzes and Q&A cards are tap to answer in both.",
-    "Handbook font choice: Notes (handwriting style, the default), Comic (Comic Neue, a free lookalike of Comic Sans) or Plain. Print / PDF makes an A5 book of the subject with the quiz answers. Read ticks itself when you move on to the next chapter or answer all of a chapter's quiz questions. The apps panel and chapter list stay the same; no Handbook pages were changed or removed."
+    "Handbook font choice: Notes (handwriting style, the default), Comic (Comic Neue, a free lookalike of Comic Sans) or Plain. Print / PDF makes an A5 book of the subject with the quiz answers. Read ticks itself when you move on to the next chapter or answer all of a chapter's quiz questions. The apps panel and chapter list stay the same; no Handbook pages were changed or removed.",
+    "Each app page now has a Handbook button that opens that app's Handbook (Copilot has one for Basic, Premium and Full). The back link returns to the app.",
+    "Home search: searches with no quick answer are saved (just the words, no names), so missing answers can be added in the monthly update."
    ]
   },
   {

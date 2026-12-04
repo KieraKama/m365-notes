@@ -221,6 +221,7 @@ tbody tr:nth-child(even) td{background:#FBF9FF}
 .howdo-row svg{flex:none;align-self:center;color:var(--muted)}
 .howdo-row input{flex:1;min-width:0;width:100%;border:0;outline:none;background:transparent;font:inherit;font-size:16px;padding:8px 0;color:var(--ink)}
 .howdo-row button{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:0 18px;font-weight:700;font-size:15px;cursor:pointer}
+.howdo-note{margin:8px 0 0;font-size:12px;color:var(--muted)}
 .howdo-pop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .howdo-pop span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
 .howdo-pop button{border:1px solid #D9D0F5;background:#F3F0FF;color:#4337B8;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer}
@@ -1186,6 +1187,7 @@ body[data-view="home"] .brand{display:none}
 #old-new{scroll-margin-top:150px}
 .ncx{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
 .ncx a{background:#E9F8F1!important;border-color:#BFE3CF!important;color:#0B6E4F!important}
+.ncx a.nc-hb{background:#FFF6E0!important;border-color:#F1DCA6!important;color:#8A5A00!important}
 .ncrumb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
 .ncrumb a{color:var(--accent);font-weight:700;text-decoration:none;border:1px solid #D9D0F5;background:#fff;border-radius:99px;padding:6px 14px}
 .ncrumb h2{display:flex;align-items:center;gap:10px;margin:0;font-size:24px}
@@ -1345,6 +1347,7 @@ body[data-view="home"] .season-top{display:none}
           <button type="button" data-howdo="Save email attachments automatically">Save email attachments</button>
           <button type="button" data-howdo="Which Copilot do I have?">Which Copilot do I have?</button>
         </div>
+        <p class="howdo-note">Searches with no quick answer are saved (no names) so I can add answers later.</p>
       </form>
     </div>
     <div class="hero-side">
@@ -2135,7 +2138,7 @@ function showComments(){
   const C = DATA.comments || {};
   if (!C.csv) return;
   fetch(C.csv + (C.csv.includes("?")?"&":"?") + "t=" + Date.now()).then(r=>r.text()).then(t=>{
-    const rows = parseCSV(t).filter(r=>r.length>=3 && r[2].trim() && !/^timestamp$/i.test(r[0].trim()) && !/^#N\/A/.test(r[0]));
+    const rows = parseCSV(t).filter(r=>r.length>=3 && r[2].trim() && r[1].trim() !== MISS_TAG && !/^timestamp$/i.test(r[0].trim()) && !/^#N\/A/.test(r[0]));
     $("cmt-list").innerHTML = rows.length ? rows.reverse().map(r=>`<div class="cmt"><b>${esc(r[1].trim()||"Anonymous")}</b><time>${esc(r[0].split(" ")[0])}</time><p>${esc(r[2].trim())}</p></div>`).join("")
       : `<p class="muted">No comments yet. Be the first.</p>`;
   }).catch(()=>{ $("cmt-list").innerHTML = `<p class="muted">Comments couldn't load right now.</p>`; });
@@ -2236,7 +2239,12 @@ function renderCrumb(){
   const a = S.app !== "all" ? appById[S.app] : null;
   $("v-notes").classList.toggle("one-app", !!a);
   if ($("sf")) $("sf").open = !a || !!S.q;
-  const extra = a && a.id === "x" ? `<span class="ncx"><a href="#old-new">Formulas: old → new</a><a href="#formulas">New functions</a></span>` : "";
+  // this app's Handbook (loaded quietly, so new Handbook subjects show up by themselves)
+  if (a && !HB){ const id = a.id; hbLoad(()=>{ if (HB && S.app === id) renderCrumb(); }); }
+  const hbs = a && HB ? (HB.subjects||[]).filter(x=>x.app === a.id) : [];
+  const links = hbs.map(x=>`<a class="nc-hb" href="#handbook-${esc(x.id)}">📖 ${hbs.length > 1 ? "Handbook: " + esc(x.name) : "Handbook"}</a>`).join("")
+    + (a && a.id === "x" ? `<a href="#old-new">Formulas: old → new</a><a href="#formulas">New functions</a>` : "");
+  const extra = links ? `<span class="ncx">${links}</span>` : "";
   el.innerHTML = `<a href="#apps">‹ All apps</a>` + (a ? `<h2 style="--c:var(${a.c})">${tile(a)}${esc(a.name)}</h2>` : `<h2>All feature cards</h2>`) + extra;
 }
 document.addEventListener("click", e=>{
@@ -2471,7 +2479,7 @@ function homeSearch(q){
   const box = $("hres"); if (!box) return;
   $("howdo-x").hidden = !q;
   $("v-home").classList.toggle("searching", q.length >= 2);
-  if (q.length < 2){ box.hidden = true; box.innerHTML = ""; return; }
+  if (q.length < 2){ clearTimeout(missT); box.hidden = true; box.innerHTML = ""; return; }
   if (!HB) hbLoad(()=>{ if ($("howdo-in").value.trim() === q) homeSearch(q); });
   if (!FX && !HS_FX_LOADING){ HS_FX_LOADING = true; fetch("formulas.json?v=" + Date.now(), {cache:"no-store"}).then(r=>r.json()).then(d=>{ if (!FX) FX = d; if ($("howdo-in").value.trim() === q) homeSearch(q); }).catch(()=>{}); }
   if (!IDX) buildIndex();
@@ -2523,6 +2531,20 @@ function homeSearch(q){
   box.innerHTML = (found ? parts.join("") : `<div class="hr-none"><b>Nothing in the notes matches "${esc(q)}" yet.</b><span>Try a shorter or different word, for example "pivot" or "duplicates".</span></div>`)
     + `<div class="hr-more"><span>${found ? "Not what you need?" : "Or ask:"}</span><button type="button" data-askbot="${esc(q)}">Ask in Find an answer</button><a href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener">Open Microsoft Copilot ↗</a></div>`;
   box.hidden = false;
+  missLog(q, !!fq || !!am);
+}
+// Missed searches: after typing stops, a search with no quick answer is sent once to the comments Google Form (no name), so new answers can be added.
+const MISS_TAG = "Search (no answer)", missSent = new Set();
+let missT = 0;
+function missLog(q, answered){
+  clearTimeout(missT);
+  const t = String(q||"").trim().replace(/\s+/g," "), C = DATA.comments || {};
+  if (answered || !C.form || t.length < 4 || t.length > 120 || /@|\d{6,}/.test(t)) return;
+  missT = setTimeout(()=>{
+    const k = t.toLowerCase(); if (missSent.has(k)) return; missSent.add(k);
+    const fd = new FormData(); fd.append(C.name, MISS_TAG); fd.append(C.text, t);
+    fetch(C.form, {method:"POST", mode:"no-cors", body:fd}).catch(()=>{});
+  }, 2500);
 }
 function wireBot(){
   let asked = false;
