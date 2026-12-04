@@ -22,7 +22,8 @@ h += '<p><b>Old → new:</b> ' + fx.swaps.map(s => `<a href="#formulas" data-sif
 if (dx) {
   h += '<section><h3>DAX formulas</h3><p><b>How DAX is used:</b> ' + dx.guide.map(g => `<a href="#dax-${esc(g.id)}">${esc(g.h)}</a>`).join(' · ') + '</p>';
   h += '<p><b>Most used:</b> ' + dx.fns.filter(f => f[7].includes('*')).map(f => `<a href="#dax" data-sidax="${esc(f[0])}">${esc(f[0])}</a>`).join(' · ') + '</p>';
-  h += '<p><b>All groups:</b> ' + dx.cats.map(c => `<a href="#dax-fns">${esc(c[1])}</a>`).join(' · ') + ` (${dx.fns.length + dx.info.names.length} functions)</p></section>`;
+  const groups = dx.uses || dx.cats.map(c => [c[0], c[1]]);
+  h += '<p><b>By what you want to do:</b> ' + groups.map(u => `<a href="#dax" data-sidaxuse="${esc(u[0])}">${esc(u[1])}</a>`).join(' · ') + ` · <a href="#dax" data-sidaxuse="az">All A–Z</a> (${dx.fns.length + dx.info.names.length} functions)</p></section>`;
 }
 h += '<section><h3>Start here: basics (button guide)</h3><p>' + rb.apps.map(a => `<a href="#basics">${esc(a.name)}</a> (${a.tabs.map(t => esc(t.name)).join(', ')})`).join(' · ') + '</p></section>';
 h += '<section><h3>Learning paths</h3><p>' + (d.paths||[]).map(p => `<a href="#paths">${esc(p.name)}</a>`).join(' · ') + ' · <a href="#finance">Recommended for Finance &amp; Accounts</a></p></section>';
