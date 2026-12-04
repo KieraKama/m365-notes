@@ -2819,7 +2819,7 @@
    "level": "I",
    "core": false,
    "what": "Goal Seek finds the input for a target. Data Table shows results for many inputs at once.",
-   "use": "Sales needed to hit target PBT; sensitivity of PBT to FX rate and resin price.",
+   "use": "Sales needed to hit target PBT; sensitivity of PBT to FX rate and raw material price.",
    "version": "All versions",
    "it": "",
    "licence": "",
