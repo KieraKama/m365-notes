@@ -17,7 +17,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600&family=JetBrains+Mono:wght@500&family=Patrick+Hand&family=Kalam:wght@400;700&family=Comic+Neue:ital,wght@0,400;0,700;1,400&display=swap">
 <style>html{color-scheme:light}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
 /* Layout: a dotted notebook page; sticky tab strip; one coloured tile per app; cards = loose note slips with small tags at the foot */
@@ -763,11 +763,158 @@ footer .copy{font-size:14px;color:var(--ink);margin-bottom:4px}
   .hb-pickw{display:block!important;position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:4}
   .hb-page{padding:14px 12px}
 }
+/* Handbook reader: Book and Slides (Dec 2026). The apps panel (.hb-side) above is unchanged. */
+#v-handbook .hb-pickw{position:static}
+.hv{--hv-hd:var(--f-display);--hv-bd:var(--f-body);--hv-sz:14px;--hv-hw:800}
+.hv.f-notes{--hv-hd:"Kalam","Comic Neue","Segoe Print",cursive;--hv-bd:"Patrick Hand","Comic Neue","Segoe Print",cursive;--hv-sz:16px;--hv-hw:700}
+.hv.f-comic{--hv-hd:"Comic Neue","Comic Sans MS","Chalkboard SE",cursive;--hv-bd:"Comic Neue","Comic Sans MS","Chalkboard SE",cursive;--hv-sz:14.5px;--hv-hw:700}
+.hv-reader{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;height:calc(100svh - var(--hv-top,130px) - 12px);min-height:520px;scroll-margin-top:calc(var(--hv-top,130px) + 6px)}
+.hv-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hv-seg{display:flex;background:#fff;border:1px solid #D9D0F5;border-radius:12px;padding:3px;gap:3px}
+.hv-seg button{border:0;background:transparent;border-radius:9px;padding:0 16px;height:36px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.hv-seg button[aria-selected="true"]{background:var(--ink);color:#fff}
+.hv-fontw{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+.hv-fontw select{height:42px;border:1px solid #D9D0F5;border-radius:12px;padding:0 8px;background:#fff;font-size:14px;color:var(--ink)}
+.hv-btn{margin-left:auto;height:42px;border:1px solid #D9D0F5;border-radius:12px;background:#fff;padding:0 12px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.hv-stage{position:relative;display:grid;min-height:0;overflow:hidden}
+.hv-bookwrap{display:grid;place-items:center;min-height:0;overflow:hidden;padding:6px}
+#hv-book{margin:0 auto}
+.hv-leaf{box-shadow:0 8px 20px rgba(45,25,90,.14)}
+.hv-msg{position:absolute;left:50%;top:8px;transform:translateX(-50%);margin:0;background:#FFF3E0;border:1px solid #F3D2A6;color:#7A4300;border-radius:10px;padding:6px 10px;font-size:13px;z-index:3}
+.hv-measure{position:absolute;left:-30000px;top:0;visibility:hidden;pointer-events:none}
+.hv-pg{background:#FFFEFB radial-gradient(#ECE5F7 1px,transparent 1.3px) 0 0/18px 18px;display:flex;flex-direction:column;padding:16px 18px 10px;overflow:hidden;font:var(--hv-sz)/1.45 var(--hv-bd);color:var(--ink)}
+.stf__item.--right .hv-pg:not(.hv-cover){box-shadow:inset 14px 0 14px -12px rgba(60,40,100,.22)}
+.stf__item.--left .hv-pg:not(.hv-cover){box-shadow:inset -14px 0 14px -12px rgba(60,40,100,.22)}
+.hv-ph,.hv-pf{display:flex;justify-content:space-between;gap:12px;font:12px/1.3 var(--f-body);color:var(--muted);white-space:nowrap}
+.hv-ph span,.hv-pf span{overflow:hidden;text-overflow:ellipsis}
+.hv-ph{border-bottom:1px solid #EEE8F8;padding-bottom:4px;margin-bottom:10px}
+.hv-pf{padding-top:6px}
+.hv-pn{font-variant-numeric:tabular-nums;font-weight:700}
+.hv-pb{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:11px}
+.hv-pg.hv-tall .hv-pb{overflow-y:auto}
+.hv-op{display:grid;gap:6px}
+.hv-chap{margin:0;font:600 25px/1 var(--f-hand);color:var(--c)}
+.hv-op h2{margin:0;font:var(--hv-hw) 26px/1.1 var(--hv-hd);color:color-mix(in oklab,var(--c) 80%,black);text-wrap:balance}
+.hv-meta{margin:0;font:12.5px/1.4 var(--f-body);color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hv-tag{background:var(--c);color:#fff;border-radius:6px;padding:1px 7px;font-weight:700;font-size:11px}
+.hv-pre{margin:0;font-size:.9em;color:var(--muted)}
+.hv-intro{margin:0;font-style:italic;color:color-mix(in oklab,var(--c) 55%,black)}
+.hv-about{margin:0;font-size:.92em;color:var(--muted)}
+.hv-fa{margin:0;background:#EEF8F1;border:1px solid #BFE3CB;border-radius:10px;padding:6px 10px;font-size:.93em}
+.hv-fa b{color:#14653F}
+.hv-blk{display:grid;gap:6px}
+.hv-blk h4{margin:0;display:flex;align-items:center;gap:7px;font:var(--hv-hw) 16.5px/1.2 var(--hv-hd)}
+.hv-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid #F2B705;color:#8A5F00;font:800 11px/1 var(--f-body);flex:none}
+.hv-cont h4::after{content:"continued";font:500 11.5px var(--f-body);color:var(--muted)}
+.hv-flow{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.hv-flow span{border:2px solid var(--c);border-radius:9px;padding:3px 8px;font-weight:700;font-size:.9em;background:color-mix(in oklab,var(--c) 8%,white)}
+.hv-flow i{font-style:normal;color:#C98A00;font-weight:800}
+.hv-t{border-collapse:collapse;width:100%;font-size:.88em;line-height:1.35}
+.hv-t th{background:var(--c);color:#fff;text-align:left;padding:4px 6px;font-weight:700}
+.hv-t td{padding:4px 6px;border-bottom:1px solid #EDEFF4;vertical-align:top;overflow-wrap:break-word;background:rgba(255,254,251,.85)}
+.hv-t td.lt{overflow-wrap:anywhere}
+.hv-t tr:nth-child(even) td{background:rgba(250,248,253,.92)}
+.hv-t tr.hl td{font-weight:800}
+.hv .hv-t{min-width:0}
+.hv .hv-t thead th{position:static;text-transform:none;letter-spacing:0;font-size:1em;color:#fff;background:var(--c)}
+.hv .hv-t tbody tr:last-child td{border-bottom:1px solid #EDEFF4}
+.hv-cv h1,.hv-scover h1{background:none;color:inherit;-webkit-text-fill-color:currentColor}
+.hv-code{margin:0;background:#14202E;color:#E4F5EC;border-radius:8px;padding:8px 10px;font:500 11.5px/1.55 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid var(--c)}
+.hv-ul,.hv-ck,.hv-box ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.hv-ul li,.hv-box ul li{padding-left:13px;position:relative}
+.hv-ul li::before,.hv-box ul li::before{content:"•";position:absolute;left:0;color:var(--c);font-weight:800}
+.hv-ck li{padding-left:21px;position:relative}
+.hv-ck li::before{content:"☑";position:absolute;left:0;color:var(--c)}
+.hv-p,.hv-box p,.hv-ex p{margin:0}
+.hv-note{margin:0;font-size:.85em;color:var(--muted)}
+.hv-qa,.hv-qs{display:grid;gap:9px}
+.hv-qi b{display:block}
+.hv-qi p{margin:2px 0 0}
+.hv-box{border-radius:12px;padding:8px 11px;border:2px dashed;display:grid;gap:3px}
+.hv-key{border-color:#7AC79B;background:#F0FAF4}.hv-key>b{color:#14653F}
+.hv-mis{border-color:#EDA0B6;background:#FFF4F7}.hv-mis>b{color:#A12A57}
+.hv-tip{border-color:#EBC45B;background:#FFFBEA}.hv-tip>b{color:#8A5F00}
+.hv-ex ol{margin:0;padding-left:20px}
+.hv-qz p{margin:0 0 5px}
+.hv-qo{display:flex;flex-wrap:wrap;gap:6px}
+.hv-qo button{border:1.5px solid #D9D0F5;background:#fff;border-radius:9px;padding:5px 11px;min-height:36px;cursor:pointer;font:inherit;font-size:.92em;text-align:left;color:var(--ink)}
+.hv-qo button:disabled{cursor:default}
+.hv-qo button.right{background:#E7F7EE;border-color:#1A8754;color:#0E5634;font-weight:700}
+.hv-qo button.wrong{background:#FDE9F0;border-color:#B83163;color:#7F1A42}
+.hv-why{margin:4px 0 0;font-size:.88em;color:var(--muted)}
+.hv-qp{margin:0;padding-left:18px}
+.hv-qp li.ok{font-weight:700;color:#14653F}
+.hv-star{position:relative;height:170px}
+.hv-star svg{position:absolute;inset:0;width:100%;height:100%}
+.hv-star .d,.hv-star .f{position:absolute;z-index:1;border-radius:9px;text-align:center;font-weight:700;font-size:12px}
+.hv-star .d{background:#fff;border:2px solid var(--c);padding:5px 6px;width:30%}
+.hv-star .d1{left:1%;top:3%}.hv-star .d2{right:1%;top:3%}.hv-star .d3{left:1%;bottom:3%}.hv-star .d4{right:1%;bottom:3%}
+.hv-star .f{left:30%;right:30%;top:36%;background:var(--c);color:#fff;padding:6px}
+.hv-star .f small{display:block;font-weight:400;font-size:10.5px}
+.hv-dash{display:grid;grid-template-columns:1fr repeat(4,1.2fr);grid-template-rows:auto auto 60px 40px;gap:4px;font-size:11px;font-weight:700;text-align:center}
+.hv-dash div{border:1.5px solid var(--c);border-radius:6px;padding:4px;display:grid;place-items:center;background:#fff;color:color-mix(in oklab,var(--c) 70%,black)}
+.hv-dash .t{grid-column:1/-1;background:var(--c);color:#fff}.hv-dash .s{grid-row:2/5}.hv-dash .m{grid-column:2/4}.hv-dash .b{grid-column:4/6}.hv-dash .d{grid-column:2/6}
+.hv-toch{margin:0 0 6px;font:var(--hv-hw) 26px/1.1 var(--hv-hd)}
+.hv-toc{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 2px;border-bottom:1px dotted #DCD3EE;color:var(--ink);text-decoration:none}
+.hv-toc span{color:var(--c);font-weight:800;font-size:.85em}
+.hv-toc i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.hv-cover{background:var(--c);color:#fff;padding:30px 26px}
+.hv-cv{display:grid;gap:12px;align-content:center;justify-items:start;height:100%}
+.hv-cv .tile{width:56px;height:56px;border-radius:15px;font-size:19px;background:#fff;color:var(--c)}
+.hv-cv .tile svg{width:30px;height:30px}
+.hv-hand{margin:4px 0 0;font:600 30px/1 var(--f-hand)}
+.hv-cv h1{margin:0;font:var(--hv-hw) 44px/1.02 var(--hv-hd);letter-spacing:-.01em;text-wrap:balance}
+.hv-cv p{margin:0}
+.hv-small{font-size:.8em;opacity:.9}
+.hv-back .hv-cv{align-content:end}
+.hv-nextsub{display:inline-block;background:#fff;color:var(--c);border-radius:12px;padding:10px 16px;font-weight:700;text-decoration:none;font-family:var(--f-body)}
+.hv-notes .hv-pb{background:repeating-linear-gradient(transparent 0 27px,#E6DEF4 27px 28px)}
+.hv-notes-h{margin:0;font:600 28px/1 var(--f-hand);color:var(--c)}
+.hv-deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:18px}
+.hv-deck::-webkit-scrollbar{display:none}
+.hv-sl{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:flex;flex-direction:column;padding:10px 6px}
+.hv-card{margin:auto;width:min(100%,780px);background:#FFFEFB radial-gradient(#ECE5F7 1px,transparent 1.3px) 0 0/18px 18px;border:1px solid color-mix(in oklab,var(--c) 24%,white);border-radius:22px;padding:clamp(18px,4vw,34px);display:grid;gap:14px;font:calc(var(--hv-sz) + 2px)/1.5 var(--hv-bd);color:var(--ink);box-shadow:0 8px 22px rgba(45,25,90,.08)}
+.hv-card .hv-op h2{font-size:clamp(28px,7vw,44px)}
+.hv-card .hv-chap{font-size:32px}
+.hv-card .hv-meta{font-size:14px}
+.hv-card .hv-blk h4{font-size:clamp(21px,5vw,27px)}
+.hv-card .hv-num{width:28px;height:28px;font-size:13px}
+.hv-card .hv-t th,.hv-card .hv-t td{padding:7px 9px}
+.hv-card .hv-flow{flex-direction:column;align-items:stretch;gap:2px}
+.hv-card .hv-flow span{padding:9px 12px;text-align:center}
+.hv-card .hv-flow i{align-self:center;transform:rotate(90deg)}
+.hv-card .hv-code{font-size:13.5px}
+.hv-card .hv-qo button{min-height:46px;padding:8px 14px}
+.hv-sh{margin:0;font:var(--hv-hw) 23px/1.1 var(--hv-hd);color:color-mix(in oklab,var(--c) 80%,black)}
+.hv-qn{margin:0;color:var(--muted);font:14px/1.4 var(--f-body)}
+.hv-flash h2{margin:0;font:var(--hv-hw) clamp(24px,6vw,36px)/1.15 var(--hv-hd);text-wrap:balance}
+.hv-go{justify-self:start;border:0;background:var(--c);color:#fff;border-radius:12px;padding:0 18px;min-height:46px;font:700 15px var(--f-body);cursor:pointer}
+.hv-ans{margin:0;font-size:1.12em;background:#F0FAF4;border:2px dashed #7AC79B;border-radius:14px;padding:12px 14px}
+.hv-card.hv-scover{background:var(--c);color:#fff;border:0}
+.hv-scover h1{margin:0;font:var(--hv-hw) clamp(36px,9vw,58px)/1.02 var(--hv-hd)}
+.hv-scover p{margin:0}
+.hv-scover .tile{background:#fff;color:var(--c);width:52px;height:52px;border-radius:14px}
+.hv-scover .tile svg{width:28px;height:28px}
+.hv-send .hv-hand{color:var(--c)}
+.hv-send h2{margin:0;font:var(--hv-hw) 26px/1.15 var(--hv-hd)}
+.hv-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding-right:64px}
+.hv-nav{width:48px;height:44px;border-radius:12px;border:1px solid #D9D0F5;background:#fff;font-size:24px;line-height:1;font-weight:800;cursor:pointer;color:var(--ink)}
+.hv-mid{display:grid;gap:5px}
+.hv-prog{height:6px;border-radius:9px;background:#E7E1F6;overflow:hidden}
+.hv-prog i{display:block;height:100%;width:0;background:var(--c);transition:width .25s}
+#hv-where{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv-read{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;height:44px;padding:0 10px;border:1px solid #D9D0F5;border-radius:12px;background:#fff;cursor:pointer}
+.hv-read input{width:18px;height:18px;margin:0;accent-color:var(--c)}
+body[data-view="handbook"] .bot-fab .lbl{display:none}
+body[data-view="handbook"] .bot-fab{padding:12px}
+.hv-printroot{position:absolute;left:-30000px;top:0;visibility:hidden}
+@media (max-width:520px){.hv-seg button{padding:0 12px}.hv-fontw span{display:none}.hv-read{padding:0 8px}#hv-where{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.hv-prog i{transition:none}}
 @media print{
-  body *{visibility:hidden!important}
-  .hb-page,.hb-page *{visibility:visible!important}
-  .hb-page{position:absolute;left:0;top:0;width:100%;border:0;background:#fff!important;padding:0}
-  .hb-print,.hb-nav,.hb-quiz,.bot-fab{display:none!important}
+  body.hv-printing > *:not(.hv-printroot){display:none!important}
+  body.hv-printing{background:#fff!important}
+  body.hv-printing .hv-printroot{position:static;visibility:visible}
+  .hv-printroot .hv-pg{break-after:page}
 }
 
 /* stage 3 pictures */
@@ -1373,10 +1520,25 @@ body[data-view="home"] .season-top{display:none}
 
 <section class="panel" id="v-handbook" hidden>
   <div class="bx-hero" style="background:linear-gradient(135deg,#E9F8F1,#F3F0FF);margin-bottom:14px"><h2>Handbook</h2>
-    <p>Learn one topic per page, in order. Each page has tables, formulas, an example result, a key takeaway, common mistakes, an interview tip and a quick check. Finish with the Interview Q&amp;A and the printable cheat sheet.</p></div>
-  <div class="hb-pickw"><select id="hb-pick" aria-label="Choose a page"></select></div>
+    <p>Read each subject as a <b>Book</b> (turn the pages) or as <b>Slides</b> (swipe, one idea per screen). Pick a subject and chapter, and tick <b>Read</b> when you finish a chapter.</p></div>
+  <div class="hb-pickw"><select id="hb-pick" aria-label="Choose a chapter"></select></div>
   <p id="hb-loading" class="empty">Loading handbook…</p>
-  <div class="hb-wrap"><nav class="hb-side" id="hb-side" aria-label="Handbook pages"></nav><div id="hb-main"></div></div>
+  <div class="hb-wrap"><nav class="hb-side" id="hb-side" aria-label="Handbook chapters"></nav>
+    <div id="hb-main" class="hv hv-reader f-notes" hidden>
+      <div class="hv-top">
+        <div class="hv-seg" role="tablist" aria-label="How to read"><button type="button" role="tab" data-hv="book" aria-selected="true">Book</button><button type="button" role="tab" data-hv="slides" aria-selected="false">Slides</button></div>
+        <label class="hv-fontw"><span>Font</span><select id="hv-font" aria-label="Font"><option value="notes">Notes</option><option value="comic">Comic</option><option value="plain">Plain</option></select></label>
+        <button type="button" class="hv-btn" id="hv-print">Print / PDF</button>
+      </div>
+      <div class="hv-stage" id="hv-stage"><div class="hv-bookwrap" id="hv-bookwrap"></div><div class="hv-deck" id="hv-deck" tabindex="0" aria-label="Slides" hidden></div><p class="hv-msg" id="hv-msg" hidden></p></div>
+      <div class="hv-bar">
+        <button type="button" class="hv-nav" id="hv-prev" aria-label="Previous">‹</button>
+        <div class="hv-mid"><div class="hv-prog"><i id="hv-progi"></i></div><span id="hv-where" aria-live="polite"></span></div>
+        <label class="hv-read"><input type="checkbox" id="hb-done"> Read</label>
+        <button type="button" class="hv-nav" id="hv-next" aria-label="Next">›</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="panel" id="v-files" hidden>
@@ -2841,74 +3003,253 @@ function initFiles(){
 }
 
 
-// ---------- Handbook ----------
+// ---------- Handbook: read as a Book or as Slides (Dec 2026) ----------
+// The apps panel (hb-side) and the phone picker (hb-pick) work as before; only the reading area changed.
+// Reading position (m365-hbpos) and "read" ticks (m365-hbread, keys "subjectId:chapterIndex") keep their old format.
 let HB = null, HBs = store.get("m365-hbpos", {s:0, p:0}), HBread = new Set(store.get("m365-hbread", []));
 const hbKey = (s,p) => HB.subjects[s].id + ":" + p;
-function hbBlock(b){
-  const h = b.h ? `<h4>${esc(b.h)}</h4>` : "";
-  const note = b.note ? `<p class="hb-note">${esc(b.note)}</p>` : "";
-  let body = "";
+const HV = {view: store.get("m365-hbview", "book") === "slides" ? "slides" : "book", font: ["notes","comic","plain"].includes(store.get("m365-hbfont", "notes")) ? store.get("m365-hbfont", "notes") : "notes",
+  book: null, bookFor: "", bookSize: "", pageChap: [], chapStart: [], SL: [], slidesFor: "", idx: 0, no: 0, lib: null, quiz: new Map()};
+const hvReduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const HVF = {notes:['400 16px "Patrick Hand"','700 20px "Kalam"'], comic:['400 15px "Comic Neue"','700 15px "Comic Neue"'], plain:['400 14px "Plus Jakarta Sans"','800 20px "Bricolage Grotesque"']};
+function hvFonts(){
+  const list = HVF[HV.font].concat(['600 24px "Caveat"','500 12px "JetBrains Mono"']);
+  const loads = document.fonts ? Promise.all(list.map(f=>document.fonts.load(f))).catch(()=>{}) : Promise.resolve();
+  return Promise.race([loads, new Promise(r=>setTimeout(r, 3000))]);
+}
+function hvLib(){
+  if (window.St && window.St.PageFlip) return Promise.resolve(true);
+  if (!HV.lib) HV.lib = new Promise(res=>{ const sc = document.createElement("script"); sc.src = "lib/page-flip.browser.js"; sc.onload = ()=>res(!!(window.St && window.St.PageFlip)); sc.onerror = ()=>res(false); document.head.appendChild(sc); });
+  return HV.lib;
+}
+const hvFrag = h => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+
+// ----- the same blocks as before, drawn for book pages and slides -----
+const HV_DASH = '<div class="hv-dash"><div class="t">Title · last refresh · page buttons</div><div class="s">Slicers</div><div>KPI 1</div><div>KPI 2</div><div>KPI 3</div><div>KPI 4</div><div class="m">Main trend (line)</div><div class="b">Breakdown (bar)</div><div class="d">Detail table / matrix</div></div><p class="hv-note">Read like a page: top-left → right → down.</p>';
+const hvStar = b => `<div class="hv-star"><div class="d d1">${esc(b.dims[0])}</div><div class="d d2">${esc(b.dims[1])}</div><div class="f">${esc(b.fact).replace(/\n/,"<small>")}</small></div><div class="d d3">${esc(b.dims[2])}</div><div class="d d4">${esc(b.dims[3])}</div><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M18 12 L50 30 M82 12 L50 30 M18 48 L50 30 M82 48 L50 30" stroke="#D2463C" stroke-width=".6" fill="none" stroke-dasharray="2 1.2"/></svg></div><p class="hv-note">Dimensions (1) filter the fact (*), single direction.</p>`;
+function hvBody(b){
   switch(b.k){
-    case "flow": body = `<div class="hb-flow">${b.steps.map((s,i)=>`${i?'<i>→</i>':''}<span>${esc(s)}</span>`).join("")}</div>`; break;
-    case "table": body = `<div class="hb-tw"><table class="hb-t"><thead><tr>${b.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,i)=>`<tr class="${(b.hl||[]).includes(i)?'hl':''}">${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; break;
-    case "code": body = `<pre class="hb-code">${esc(b.code)}</pre>`; break;
-    case "list": body = `<ul class="hb-ul">${b.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; break;
-    case "check": body = `<ul class="hb-ck">${b.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; break;
-    case "text": body = `<p class="hb-p">${esc(b.body)}</p>`; break;
-    case "qa": body = `<div class="hb-qa">${b.items.map((q,i)=>`<div class="qa"><span class="qn">Q${i+1}</span><div><b>${esc(q[0])}</b><p>${esc(q[1])}</p></div></div>`).join("")}</div>`; break;
-    case "model":
-      if (b.layout) body = `<div class="hb-dash"><div class="t">Title · last refresh · page buttons</div><div class="s">Slicers</div><div class="k">KPI 1</div><div class="k">KPI 2</div><div class="k">KPI 3</div><div class="k">KPI 4</div><div class="m">Main trend (line)</div><div class="b">Breakdown (bar)</div><div class="d">Detail table / matrix</div></div><p class="hb-note">Read like a page: top-left → right → down.</p>`;
-      else body = `<div class="hb-star"><div class="d d1">${esc(b.dims[0])}</div><div class="d d2">${esc(b.dims[1])}</div><div class="f">${esc(b.fact).replace(/\n/,"<small>")}</small></div><div class="d d3">${esc(b.dims[2])}</div><div class="d d4">${esc(b.dims[3])}</div><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M18 12 L50 30 M82 12 L50 30 M18 48 L50 30 M82 48 L50 30" stroke="#D2463C" stroke-width=".6" fill="none" stroke-dasharray="2 1.2"/></svg></div><p class="hb-note">Dimensions (1) filter the fact (*), single direction.</p>`;
-      break;
+    case "flow": return `<div class="hv-flow">${b.steps.map((s,i)=>`${i?'<i aria-hidden="true">→</i>':''}<span>${esc(s)}</span>`).join("")}</div>`;
+    case "table": return `<table class="hv-t"><thead><tr>${b.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,i)=>`<tr${(b.hl||[]).includes(i)?' class="hl"':''}>${r.map(c=>`<td${/\S{16,}/.test(c)?' class="lt"':''}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    case "code": return `<pre class="hv-code">${esc(b.code)}</pre>`;
+    case "list": return `<ul class="hv-ul">${b.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+    case "check": return `<ul class="hv-ck">${b.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+    case "text": return `<p class="hv-p">${esc(b.body)}</p>`;
+    case "qa": return `<div class="hv-qa">${b.items.map((q,i)=>`<div class="hv-qi"><b>Q${i+1}. ${esc(q[0])}</b><p>${esc(q[1])}</p></div>`).join("")}</div>`;
+    case "model": return b.layout ? HV_DASH : hvStar(b);
   }
-  return `<section class="hb-b ${b.w?'wide':''} k-${b.k}">${h}${body}${note}</section>`;
+  return "";
 }
-function hbMeta(sub, pg){
-  const mins = 5 + 3*(pg.blocks||[]).length + ((pg.quiz||[]).length ? 2 : 0);
-  const pre = (pg.pre||[]).map(t=>{ const k = sub.pages.findIndex(p=>p.t===t); return k>=0 ? `<a href="#handbook-${esc(sub.id)}-${k}">${esc(t)}</a>` : esc(t); }).join(", ");
-  return `<div class="hb-meta2">${pg.diff?`<span class="hb-diff ${esc(pg.diff)}">${esc(pg.diff)}</span>`:""}<span>About <b>${mins} min</b></span>${pre?`<span>Before this: ${pre}</span>`:""}</div>`;
+const hvBlock = (b,n) => `<section class="hv-blk">${b.h?`<h4>${n?`<span class="hv-num">${n}</span>`:""}${esc(b.h)}</h4>`:""}${hvBody(b)}${b.note?`<p class="hv-note">${esc(b.note)}</p>`:""}</section>`;
+const hvMins = pg => 5 + 3*(pg.blocks||[]).length + ((pg.quiz||[]).length ? 2 : 0);
+function hvOpener(sub, pg, pi){
+  const cp = pg.cp ? pg : sub;
+  const pre = (pg.pre||[]).map(t=>{ const k = sub.pages.findIndex(x=>x.t===t); return k >= 0 ? `<a href="#handbook-${esc(sub.id)}-${k}" data-hvch="${k}">${esc(t)}</a>` : esc(t); }).join(", ");
+  return `<div class="hv-op"><p class="hv-chap">Chapter ${pi+1}</p><h2>${esc(pg.t)}</h2><p class="hv-meta"><span class="hv-tag">${esc(pg.tag)}</span>${cpPill(cp)}<span>${pg.diff?esc(pg.diff)+" · ":""}about ${hvMins(pg)} min</span></p>${pre?`<p class="hv-pre">Before this: ${pre}</p>`:""}<p class="hv-intro">${esc(pg.intro)}</p>${pi===0&&sub.about?`<p class="hv-about">${esc(sub.about)}</p>`:""}${cpNote(cp)}${pg.fa?`<p class="hv-fa"><b>Finance use:</b> ${esc(pg.fa)}</p>`:""}</div>`;
 }
-function renderHB(){
+const hvPractice = pg => pg.ex ? `<section class="hv-blk hv-ex"><h4>Practice</h4><ol>${pg.ex.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p><b>You should see:</b> ${esc(pg.ex.result)}</p></section>` : "";
+const hvBoxes = pg => [pg.key?`<div class="hv-box hv-key"><b>★ Key takeaway</b><p>${esc(pg.key)}</p></div>`:"", (pg.mistakes||[]).length?`<div class="hv-box hv-mis"><b>⚠ Common mistakes</b><ul>${pg.mistakes.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`:"", pg.tip?`<div class="hv-box hv-tip"><b>✦ At work / interview tip</b><p>${esc(pg.tip)}</p></div>`:""].filter(Boolean);
+const hvQuiz = (q, qi, pi, print) => print
+  ? `<div class="hv-qz"><p><b>${qi+1}.</b> ${esc(q[0])}</p><ul class="hv-qp">${q[1].map((o,oi)=>`<li${oi===q[2]?' class="ok"':''}>${oi===q[2]?"✓ ":""}${esc(o)}</li>`).join("")}</ul>${q[3]?`<p class="hv-why">${esc(q[3])}</p>`:""}</div>`
+  : `<div class="hv-qz" data-ch="${pi}" data-qi="${qi}" data-a="${q[2]}"><p><b>${qi+1}.</b> ${esc(q[0])}</p><div class="hv-qo">${q[1].map((o,oi)=>`<button type="button" data-oi="${oi}">${esc(o)}</button>`).join("")}</div><p class="hv-why" hidden>${esc(q[3]||"")}</p></div>`;
+
+// ----- Book: pour each chapter into fixed-size pages -----
+function hvUnits(el){
+  let box = el.querySelector("tbody"); if (box) return {box};
+  box = el.querySelector(".hv-qs, .hv-qa"); if (box) return {box};
+  box = el.querySelector("ul, ol"); if (box) return {box};
+  box = el.querySelector("pre"); if (box) return {box, lines:true};
+  return null;
+}
+function hvSplit(el, bd, over){
+  const u = hvUnits(el); if (!u) return null;
+  const all = u.lines ? u.box.textContent.split("\n") : [...u.box.children];
+  if (all.length < 2) return null;
+  const part = el.cloneNode(true); part.querySelectorAll(".hv-note").forEach(x=>x.remove());
+  const pb = hvUnits(part).box; pb.textContent = "";
+  bd.appendChild(part);
+  let n = 0;
+  while (n < all.length){
+    if (u.lines) pb.textContent = all.slice(0, n+1).join("\n"); else pb.appendChild(all[n].cloneNode(true));
+    if (over()){ if (u.lines) pb.textContent = all.slice(0, n).join("\n"); else pb.lastChild.remove(); break; }
+    n++;
+  }
+  if (n === 0){ part.remove(); return {fit:false}; }
+  if (n >= all.length){ const nt = el.querySelector(".hv-note"); return {fit:true, rest: nt ? nt.cloneNode(true) : null}; }
+  const rest = el.cloneNode(true), rb = hvUnits(rest).box;
+  if (u.lines) rb.textContent = all.slice(n).join("\n");
+  else { rb.textContent = ""; all.slice(n).forEach(x=>rb.appendChild(x.cloneNode(true))); if (rb.tagName === "OL") rb.start = (u.box.start || 1) + n; }
+  rest.classList.add("hv-cont");
+  return {fit:true, rest};
+}
+function hvItems(sub, pg, pi, print){
+  const out = [hvOpener(sub, pg, pi)]; let n = 0;
+  (pg.blocks||[]).forEach(b=>out.push(hvBlock(b, b.h ? ++n : 0)));
+  if (pg.ex) out.push(hvPractice(pg));
+  out.push(...hvBoxes(pg));
+  if ((pg.quiz||[]).length) out.push(`<section class="hv-blk hv-quiz"><h4>Quick check</h4><div class="hv-qs">${pg.quiz.map((q,qi)=>hvQuiz(q, qi, pi, print)).join("")}</div></section>`);
+  return out.map(hvFrag);
+}
+function hvMakeBook(sub, si, pw, ph, print, host){
+  const meas = document.createElement("div"); meas.className = "hv-measure"; host.appendChild(meas);
+  const mk = (cls, head) => { const p = hvFrag(`<div class="hv-pg ${cls}" style="width:${pw}px;height:${ph}px"><div class="hv-ph"><span>${esc(head)}</span><span>${esc(sub.name)}</span></div><div class="hv-pb"></div><div class="hv-pf"><span>M365 &amp; Power Platform Notes</span><span class="hv-pn"></span></div></div>`); meas.appendChild(p); return p; };
+  const packer = (arr, cls) => {
+    let pg = null, bd = null, head = "";
+    const over = () => bd.scrollHeight > bd.clientHeight + 1;
+    const P = {
+      page(h){ if (h != null) head = h; pg = mk(cls, head); bd = pg.querySelector(".hv-pb"); arr.push(pg); },
+      place(el){
+        bd.appendChild(el);
+        if (!over()) return;
+        el.remove();
+        const sp = hvSplit(el, bd, over);
+        if (sp && sp.fit){ if (sp.rest){ P.page(); P.place(sp.rest); } return; }
+        if (!bd.children.length){ bd.appendChild(el); pg.classList.add("hv-tall"); return; }
+        P.page(); P.place(el);
+      }
+    };
+    return P;
+  };
+  const content = [], starts = [], C = packer(content, "");
+  sub.pages.forEach((pg, pi)=>{ C.page(pg.t); starts.push(content.length - 1); hvItems(sub, pg, pi, print).forEach(C.place); });
+  const toc = off => { const arr = [], T = packer(arr, "hv-tocp"); T.page("Contents"); T.place(hvFrag('<h3 class="hv-toch">Contents</h3>')); sub.pages.forEach((pg,pi)=>T.place(hvFrag(`<a class="hv-toc" href="#hvpg-${off+starts[pi]}" data-go="${off+starts[pi]}"><span>${pi+1}</span><b>${esc(pg.t)}</b><i>${off+starts[pi]}</i></a>`))); return arr; };
+  const first = toc(100); first.forEach(x=>x.remove());
+  const k = first.length, tocPages = toc(1 + k);
+  const ap = appById[sub.app], next = HB.subjects[si+1];
+  const cover = hvFrag(`<div class="hv-pg hv-cover" style="width:${pw}px;height:${ph}px"><div class="hv-cv">${tile(ap)}<p class="hv-hand">KieraKama's notes</p><h1>${esc(sub.name)}</h1><p>${esc(sub.about)}</p><p class="hv-small">M365 &amp; Power Platform Notes · Handbook · ${sub.pages.length} chapters</p></div></div>`);
+  const back = hvFrag(`<div class="hv-pg hv-cover hv-back" style="width:${pw}px;height:${ph}px"><div class="hv-cv"><p class="hv-hand">The end</p>${next && !print ? `<a class="hv-nextsub" href="#handbook-${esc(next.id)}" data-hvsub="${si+1}">Next: ${esc(next.name)} ›</a>` : ""}<p>© KieraKama · M365 &amp; Power Platform Notes</p><p class="hv-small">Microsoft product names are trademarks of the Microsoft group of companies. Not affiliated with Microsoft.</p></div></div>`);
+  const all = [cover, ...tocPages, ...content];
+  if ((all.length + 1) % 2){ const nb = mk("hv-notes", "Notes"); nb.querySelector(".hv-pb").innerHTML = '<p class="hv-notes-h">Notes</p>'; all.push(nb); }
+  all.push(back);
+  all.forEach((p,i)=>{ p.id = "hvpg-" + i; const pn = p.querySelector(".hv-pn"); if (pn) pn.textContent = i; });
+  const cs = starts.map(st=>1 + k + st), pc = all.map(()=>-1);
+  cs.forEach((st, ci)=>{ const end = ci + 1 < cs.length ? cs[ci+1] : 1 + k + content.length; for (let i = st; i < end; i++) pc[i] = ci; });
+  return {pages: all, chapStart: cs, pageChap: pc, meas};
+}
+function hvSize(){
+  const st = $("hv-stage"), aw = st.clientWidth - 12, ah = st.clientHeight - 12;
+  let pw, ph;
+  if (aw >= 860){ ph = Math.min(ah, 860); pw = Math.round(ph / 1.414); if (pw * 2 > aw){ pw = Math.floor(aw / 2); ph = Math.round(pw * 1.414); } }
+  else { pw = Math.min(aw, 470); ph = Math.min(ah, Math.round(pw * 1.62)); }
+  return [Math.max(260, pw), Math.max(360, ph)];
+}
+async function hvBuildBook(ch, fresh){
+  const no = ++HV.no;
+  const ok = await hvLib();
+  if (no !== HV.no) return;
+  if (!ok){ HV.view = "slides"; hvMsg("The book view couldn't load here, so this shows the slides."); hvShow(fresh); return; }
+  await hvFonts();
+  if (no !== HV.no || HV.view !== "book" || !$("hv-stage").clientWidth) return;
+  const sub = HB.subjects[HBs.s], [pw, ph] = hvSize();
+  const B = hvMakeBook(sub, HBs.s, pw, ph, false, $("hb-main"));
+  if (HV.book){ try{ HV.book.destroy(); }catch(e){} HV.book = null; }
+  const wrap = $("hv-bookwrap"); wrap.textContent = "";
+  const el = document.createElement("div"); el.id = "hv-book"; wrap.appendChild(el);
+  B.pages.forEach(p=>{ const leaf = document.createElement("div"); leaf.className = "hv-leaf"; if (p.classList.contains("hv-cover")) leaf.dataset.density = "hard"; leaf.appendChild(p); el.appendChild(leaf); });
+  B.meas.remove();
+  HV.pageChap = B.pageChap; HV.chapStart = B.chapStart; HV.bookFor = sub.id; HV.bookSize = pw + "x" + ph;
+  const start = fresh && ch === 0 ? 0 : (HV.chapStart[ch] || 0);
+  HV.book = new St.PageFlip(el, {width:pw, height:ph, size:"fixed", showCover:true, usePortrait:true, maxShadowOpacity:.3, flippingTime: hvReduce ? 200 : 650, mobileScrollSupport:false, startPage:start});
+  HV.book.on("flip", ()=>{ const ci = HV.pageChap[HV.book.getCurrentPageIndex()]; if (ci >= 0) hvSetChap(ci); hvBar(); });
+  HV.book.loadFromHTML(el.querySelectorAll(".hv-leaf"));
+  hvBar();
+}
+
+// ----- Slides: one idea per screen -----
+function hvBuildSlides(){
+  const si = HBs.s, sub = HB.subjects[si], ap = appById[sub.app], out = [];
+  out.push([-1, `<div class="hv-card hv-scover">${tile(ap)}<p class="hv-hand">KieraKama's notes</p><h1>${esc(sub.name)}</h1><p>${esc(sub.about)}</p><p>${sub.pages.length} chapters · swipe to start ›</p></div>`]);
+  sub.pages.forEach((pg, pi)=>{
+    out.push([pi, `<div class="hv-card">${hvOpener(sub, pg, pi)}</div>`]);
+    let n = 0;
+    (pg.blocks||[]).forEach(b=>{
+      if (b.k === "qa") b.items.forEach((q,qi)=>out.push([pi, `<div class="hv-card hv-flash"><p class="hv-qn">Interview question ${qi+1} of ${b.items.length}</p><h2>${esc(q[0])}</h2><button type="button" class="hv-go hv-reveal">Show answer</button><p class="hv-ans" hidden>${esc(q[1])}</p></div>`]));
+      else out.push([pi, `<div class="hv-card">${hvBlock(b, b.h ? ++n : 0)}</div>`]);
+    });
+    if (pg.ex) out.push([pi, `<div class="hv-card">${hvPractice(pg)}</div>`]);
+    const r = hvBoxes(pg); if (r.length) out.push([pi, `<div class="hv-card"><h3 class="hv-sh">Remember</h3>${r.join("")}</div>`]);
+    (pg.quiz||[]).forEach((q,qi)=>out.push([pi, `<div class="hv-card"><h3 class="hv-sh">Quick check ${qi+1} of ${pg.quiz.length}</h3>${hvQuiz(q, qi, pi, false)}</div>`]));
+  });
+  const next = HB.subjects[si+1];
+  out.push([sub.pages.length - 1, `<div class="hv-card hv-send"><p class="hv-hand">Done!</p><h2>That's all ${sub.pages.length} chapters of ${esc(sub.name)}.</h2>${next ? `<button type="button" class="hv-go" data-hvsub="${si+1}">Next: ${esc(next.name)} ›</button>` : ""}</div>`]);
+  HV.SL = out.map(x=>x[0]);
+  const d = $("hv-deck"); d.innerHTML = out.map((x,i)=>`<section class="hv-sl" aria-label="Slide ${i+1} of ${out.length}">${x[1]}</section>`).join("");
+  HV.slidesFor = sub.id; HV.idx = 0; d.scrollLeft = 0;
+}
+function hvGoSlide(i, instant){ const d = $("hv-deck"); i = Math.max(0, Math.min(HV.SL.length - 1, i)); HV.idx = i; d.scrollTo({left: i * d.clientWidth, behavior: instant || hvReduce ? "auto" : "smooth"}); hvBar(); }
+
+// ----- shared -----
+function hvMsg(t){ const m = $("hv-msg"); m.textContent = t || ""; m.hidden = !t; }
+function hvMarkRead(s, p){ const k = hbKey(s, p); if (HBread.has(k)) return; HBread.add(k); store.set("m365-hbread", [...HBread]); }
+function hvSetChap(ch){
+  if (ch === HBs.p) return;
+  if (ch > HBs.p) hvMarkRead(HBs.s, HBs.p);
+  HBs = {s: HBs.s, p: ch}; store.set("m365-hbpos", HBs); hbSide(); hbPick();
+}
+function hvBar(){
+  let i, n, t;
+  if (HV.view === "book"){ if (!HV.book) return; i = HV.book.getCurrentPageIndex(); n = HV.book.getPageCount(); t = i === 0 ? "Cover · swipe or drag a page corner" : `Page ${i} of ${n-1}`; }
+  else { i = HV.idx; n = HV.SL.length; t = i === 0 ? "Swipe sideways · one idea per screen" : `Slide ${i+1} of ${n}`; }
+  $("hv-progi").style.width = (100 * i / Math.max(1, n - 1)) + "%";
+  $("hv-where").textContent = t;
+  $("hb-done").checked = HBread.has(hbKey(HBs.s, HBs.p));
+}
+function hbPick(){ $("hb-pick").innerHTML = HB.subjects.map((s,si)=>s.pages.map((p,pi)=>`<option value="${si}|${pi}" ${si===HBs.s&&pi===HBs.p?'selected':''}>${esc(s.name)} · ${pi+1}. ${esc(p.t)}</option>`).join("")).join(""); }
+function hvSetTop(){ const nav = document.querySelector("nav.views"); if (nav) $("hb-main").style.setProperty("--hv-top", Math.round(nav.getBoundingClientRect().height) + "px"); }
+// show the current view at chapter HBs.p; fresh = just opened this subject
+function hvShow(fresh){
+  const root = $("hb-main"), sub = HB.subjects[HBs.s], ap = appById[sub.app];
+  root.hidden = false; hvSetTop();
+  root.style.setProperty("--c", `var(${ap.c})`);
+  root.classList.remove("f-notes","f-comic","f-plain"); root.classList.add("f-" + HV.font); $("hv-font").value = HV.font;
+  document.querySelectorAll(".hv-seg button").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.hv === HV.view)));
+  $("hv-bookwrap").hidden = HV.view !== "book"; $("hv-deck").hidden = HV.view !== "slides";
+  store.set("m365-hbview", HV.view);
+  if (HV.view === "book"){
+    if (HV.book && HV.bookFor === sub.id){ const tgt = fresh && HBs.p === 0 ? 0 : HV.chapStart[HBs.p]; if (tgt != null && HV.pageChap[HV.book.getCurrentPageIndex()] !== HBs.p) HV.book.flip(tgt); hvBar(); }
+    else hvBuildBook(HBs.p, fresh);
+  } else {
+    if (HV.slidesFor !== sub.id) hvBuildSlides();
+    const i = fresh && HBs.p === 0 ? 0 : HV.SL.indexOf(HBs.p);
+    if (HV.SL[HV.idx] !== HBs.p || fresh) hvGoSlide(i < 0 ? 0 : i, true); else hvBar();
+  }
+}
+function renderHB(){   // full rebuild (first load, or Copilot level changed)
   if (!HB) return;
   const S0 = HB.subjects;
-  if (!S0[HBs.s]) HBs = {s:0,p:0};
-  const sub = S0[HBs.s]; if (!sub.pages[HBs.p]) HBs.p = 0;
-  const pg = sub.pages[HBs.p], ap = appById[sub.app];
+  if (!S0[HBs.s]) HBs = {s:0, p:0};
+  if (!S0[HBs.s].pages[HBs.p]) HBs.p = 0;
   store.set("m365-hbpos", HBs);
-  hbSide();
-  $("hb-pick").innerHTML = S0.map((s,si)=>s.pages.map((p,pi)=>`<option value="${si}|${pi}" ${si===HBs.s&&pi===HBs.p?'selected':''}>${esc(s.name)} · ${pi+1}. ${esc(p.t)}</option>`).join("")).join("");
-  const quiz = (pg.quiz||[]).length ? `<section class="hb-quiz"><h4>Quick check</h4>${pg.quiz.map((q,qi)=>`<div class="qz" data-q="${qi}"><p><b>${qi+1}.</b> ${esc(q[0])}</p><div class="qo">${q[1].map((o,oi)=>`<button data-qa="${qi}|${oi}">${esc(o)}</button>`).join("")}</div><p class="qr" hidden></p></div>`).join("")}</section>` : "";
-  const first = HBs.s===0 && HBs.p===0, last = HBs.s===S0.length-1 && HBs.p===sub.pages.length-1;
-  $("hb-main").style.setProperty("--c", `var(${ap.c})`);
-  $("hb-main").innerHTML = `<article class="hb-page ${pg.cheat?'cheat':''}">
-    <header class="hb-h"><div class="hb-meta">${tile(ap)}<span>${esc(sub.name)}</span><span class="hb-tag">${esc(pg.tag)}</span>${cpPill(pg.cp?pg:sub)}<span class="hb-n">${HBs.p+1} / ${sub.pages.length}</span></div>
-      <h2>${esc(pg.t)}</h2>${hbMeta(sub, pg)}<p class="hb-intro">${esc(pg.intro)}</p>${HBs.p===0?`<p class="hb-about">${esc(sub.about)}</p>`:""}${cpNote(pg.cp?pg:sub)}
-      ${pg.cheat?`<button class="hb-print" id="hb-print">Print or save as PDF</button>`:""}</header>
-    ${pg.fa?`<div class="hb-fa"><b>Finance use:</b> ${esc(pg.fa)}</div>`:""}
-    <div class="hb-grid">${pg.blocks.map(hbBlock).join("")}</div>
-    ${pg.ex?`<div class="hb-ex"><b>Practice exercise</b><ol>${pg.ex.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><b>Expected result:</b> ${esc(pg.ex.result)}</div>`:""}
-    <div class="hb-boxes">${pg.key?`<div class="hb-key"><b>★ Key takeaway</b><p>${esc(pg.key)}</p></div>`:""}
-      ${pg.mistakes&&pg.mistakes.length?`<div class="hb-mis"><b>⚠ Common mistakes</b><ul>${pg.mistakes.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`:""}
-      ${pg.tip?`<div class="hb-tip"><b>✦ At work / Interview tip</b><p>${esc(pg.tip)}</p></div>`:""}</div>
-    ${sub.pages[HBs.p+1]?`<p class="hb-next">Related next lesson: <button type="button" data-hbstep="1">${esc(sub.pages[HBs.p+1].t)} ›</button></p>`:""}
-    ${quiz}
-    <footer class="hb-nav"><button data-hbstep="-1" ${first?'disabled':''}>‹ Previous</button>
-      <label class="tried"><input type="checkbox" id="hb-done" ${HBread.has(hbKey(HBs.s,HBs.p))?'checked':''}> I've read this page</label>
-      <button data-hbstep="1" ${last?'disabled':''}>Next ›</button></footer>
-    <p class="hb-copy">© KieraKama · M365 &amp; Power Platform Notes</p></article>`;
+  hbSide(); hbPick();
+  HV.bookFor = ""; HV.slidesFor = "";
+  if (!$("v-handbook").hidden) hvShow(HBs.p === 0);
 }
 function hbSide(){
   const S0 = HB.subjects;
   $("hb-side").innerHTML = S0.map((s,si)=>{ const a = appById[s.app]; const done = s.pages.filter((_,pi)=>HBread.has(s.id+":"+pi)).length;
     return `<details ${si===HBs.s?'open':''} style="--c:var(${a.c})"><summary>${tile(a)}<span>${esc(s.name)}</span><em>${done}/${s.pages.length}</em></summary><ol>${s.pages.map((p,pi)=>`<li><button data-hb="${si}|${pi}" class="${si===HBs.s&&pi===HBs.p?'on':''}"><i>${String(pi+1).padStart(2,"0")}</i><span>${esc(p.t)}</span>${HBread.has(s.id+":"+pi)?'<b>✓</b>':''}</button></li>`).join("")}</ol></details>`; }).join("");
 }
-function hbGo(s,p){ HBs = {s,p}; renderHB(); const m = $("hb-main"); if (m) m.scrollIntoView({behavior:"smooth", block:"start"}); }
-function hbStep(d){
-  const S0 = HB.subjects; let {s,p} = HBs; p += d;
-  if (p < 0){ s--; if (s < 0) return; p = S0[s].pages.length-1; }
-  if (p >= S0[s].pages.length){ s++; if (s >= S0.length) return; p = 0; }
-  HBread.add(hbKey(HBs.s,HBs.p)); store.set("m365-hbread",[...HBread]);
-  hbGo(s,p);
+function hbGo(s,p){
+  const fresh = s !== HBs.s;
+  HBs = {s,p}; store.set("m365-hbpos", HBs);
+  hbSide(); hbPick();
+  if (!$("v-handbook").hidden) hvShow(fresh);
+  const m = $("hb-main"); if (m && !m.hidden) m.scrollIntoView({behavior: hvReduce ? "auto" : "smooth", block:"start"});
+}
+function renderSideOnly(){ hbSide(); }
+async function hvPrint(){
+  const sub = HB.subjects[HBs.s];
+  document.querySelectorAll(".hv-printroot, #hv-pstyle").forEach(x=>x.remove());
+  await hvFonts();
+  const root = document.createElement("div"); root.className = "hv hv-printroot f-" + HV.font; root.style.setProperty("--c", `var(${appById[sub.app].c})`);
+  document.body.appendChild(root);
+  const B = hvMakeBook(sub, HBs.s, 559, 794, true, root);
+  B.pages.forEach(p=>root.appendChild(p)); B.meas.remove();
+  const st = document.createElement("style"); st.id = "hv-pstyle"; st.textContent = "@page{size:559px 794px;margin:0}"; document.head.appendChild(st);
+  document.body.classList.add("hv-printing");
+  const done = () => { document.body.classList.remove("hv-printing"); root.remove(); st.remove(); removeEventListener("afterprint", done); };
+  addEventListener("afterprint", done);
+  try{ window.print(); }catch(e){ done(); }
 }
 let hbReady = false;
 let hbWant = "";
@@ -2916,25 +3257,51 @@ function hbWanted(){ if (!hbWant || !HB) return false; const w = hbWant; hbWant 
   if (i < 0){ const m = w.match(/^(.+)-(\d+)$/); if (m){ i = HB.subjects.findIndex(x=>x.id===m[1]); pi = +m[2]; } }
   if (i < 0) return false; if (!HB.subjects[i].pages[pi]) pi = 0; HBs = {s:i, p:pi}; return true; }
 function initHB(){
-  if (hbReady){ if (hbWanted()) renderHB(); return; } hbReady = true;
+  if (hbReady){ if (hbWanted()) hbGo(HBs.s, HBs.p); else if (HB) hvShow(false); return; }
+  hbReady = true;
   fetch("handbook.json?v=" + Date.now(), {cache:"no-store"}).then(r=>r.json()).then(d=>{ HB = d; $("hb-loading").hidden = true; hbWanted(); renderHB(); })
     .catch(()=>{ $("hb-loading").textContent = "Couldn't load handbook.json."; });
   $("hb-side").addEventListener("click", e=>{ const b = e.target.closest("[data-hb]"); if(!b) return; const [s,p] = b.dataset.hb.split("|").map(Number); hbGo(s,p); });
   $("hb-pick").addEventListener("change", e=>{ const [s,p] = e.target.value.split("|").map(Number); hbGo(s,p); });
+  document.querySelectorAll(".hv-seg button").forEach(b=>b.addEventListener("click", ()=>{ if (HV.view === b.dataset.hv) return; HV.view = b.dataset.hv; hvMsg(""); hvShow(false); }));
+  $("hv-font").addEventListener("change", e=>{ HV.font = e.target.value; store.set("m365-hbfont", HV.font); HV.bookFor = ""; hvShow(false); });
+  $("hv-print").addEventListener("click", ()=>{ if (HB) hvPrint(); });
+  $("hv-prev").addEventListener("click", ()=>{ if (HV.view === "book"){ if (HV.book) HV.book.flipPrev(); } else hvGoSlide(HV.idx - 1); });
+  $("hv-next").addEventListener("click", ()=>{ if (HV.view === "book"){ if (HV.book) HV.book.flipNext(); } else hvGoSlide(HV.idx + 1); });
+  $("hb-done").addEventListener("change", e=>{ const k = hbKey(HBs.s, HBs.p); e.target.checked ? HBread.add(k) : HBread.delete(k); store.set("m365-hbread", [...HBread]); hbSide(); });
+  let raf = 0;
+  $("hv-deck").addEventListener("scroll", ()=>{ if (raf) return; raf = requestAnimationFrame(()=>{ raf = 0; const d = $("hv-deck"); if (!d.clientWidth) return; const i = Math.round(d.scrollLeft / d.clientWidth); if (i !== HV.idx){ HV.idx = i; const ch = HV.SL[i]; if (ch >= 0) hvSetChap(ch); } hvBar(); }); }, {passive:true});
   $("hb-main").addEventListener("click", e=>{
-    const st = e.target.closest("[data-hbstep]"); if (st){ hbStep(+st.dataset.hbstep); return; }
-    if (e.target.id === "hb-print"){ try{ window.print(); }catch(err){} return; }
-    const qa = e.target.closest("[data-qa]"); if (qa){
-      const [qi,oi] = qa.dataset.qa.split("|").map(Number), q = HB.subjects[HBs.s].pages[HBs.p].quiz[qi], box = qa.closest(".qz");
-      box.querySelectorAll("button").forEach((b,i)=>{ b.disabled = true; if (i===q[2]) b.classList.add("right"); });
-      if (oi !== q[2]) qa.classList.add("wrong");
-      const r = box.querySelector(".qr"); r.hidden = false; r.innerHTML = `<b>${oi===q[2]?'Correct.':'Not quite.'}</b> ${esc(q[3])}`;
-      if ([...$("hb-main").querySelectorAll(".qz")].every(z=>!z.querySelector(".qr").hidden)){ HBread.add(hbKey(HBs.s,HBs.p)); store.set("m365-hbread",[...HBread]); $("hb-done").checked = true; renderSideOnly(); }
+    const go = e.target.closest("[data-go]"); if (go){ e.preventDefault(); if (HV.book) HV.book.flip(+go.dataset.go); return; }
+    const ch = e.target.closest("[data-hvch]"); if (ch){ e.preventDefault(); hbGo(HBs.s, +ch.dataset.hvch); return; }
+    const ns = e.target.closest("[data-hvsub]"); if (ns){ e.preventDefault(); hbGo(+ns.dataset.hvsub, 0); return; }
+    const ob = e.target.closest(".hv-qo button");
+    if (ob){
+      const box = ob.closest(".hv-qz"), a = +box.dataset.a, oi = +ob.dataset.oi, ci = +box.dataset.ch, qi = +box.dataset.qi;
+      box.querySelectorAll(".hv-qo button").forEach((x,i)=>{ x.disabled = true; if (i === a) x.classList.add("right"); });
+      if (oi !== a) ob.classList.add("wrong");
+      const w = box.querySelector(".hv-why"); w.textContent = (oi === a ? "Correct. " : "Not quite. ") + w.textContent; w.hidden = false;
+      const key = HB.subjects[HBs.s].id + ":" + ci, got = HV.quiz.get(key) || new Set(); got.add(qi); HV.quiz.set(key, got);
+      if (got.size >= (HB.subjects[HBs.s].pages[ci].quiz || []).length){ hvMarkRead(HBs.s, ci); hbSide(); hvBar(); }
+      return;
     }
+    const rv = e.target.closest(".hv-reveal"); if (rv){ const an = rv.parentElement.querySelector(".hv-ans"); if (an){ an.hidden = false; rv.hidden = true; } }
   });
-  $("hb-main").addEventListener("change", e=>{ if (e.target.id !== "hb-done") return; const k = hbKey(HBs.s,HBs.p); e.target.checked ? HBread.add(k) : HBread.delete(k); store.set("m365-hbread",[...HBread]); renderSideOnly(); });
+  document.addEventListener("keydown", e=>{
+    if ($("v-handbook").hidden || !HB || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest("input, select, textarea, [contenteditable]")) return;
+    if (e.key === "ArrowRight"){ e.preventDefault(); $("hv-next").click(); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); $("hv-prev").click(); }
+  });
+  let rt = 0;
+  const hvWatch = new ResizeObserver(()=>{ clearTimeout(rt); rt = setTimeout(()=>{
+    if (!HB || $("v-handbook").hidden || !$("hv-stage").clientWidth) return;
+    hvSetTop();
+    if (HV.view === "book" && HV.book){ const [pw, ph] = hvSize(); if (pw + "x" + ph !== HV.bookSize) hvBuildBook(HBs.p, false); }
+    else if (HV.view === "slides") hvGoSlide(HV.idx, true);
+  }, 300); });
+  hvWatch.observe($("hv-stage"));
 }
-function renderSideOnly(){ hbSide(); }
 
 
 // ---------- auto pictures ----------
