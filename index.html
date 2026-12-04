@@ -2138,7 +2138,7 @@ function showComments(){
   const C = DATA.comments || {};
   if (!C.csv) return;
   fetch(C.csv + (C.csv.includes("?")?"&":"?") + "t=" + Date.now()).then(r=>r.text()).then(t=>{
-    const rows = parseCSV(t).filter(r=>r.length>=3 && r[2].trim() && r[1].trim() !== MISS_TAG && !/^timestamp$/i.test(r[0].trim()) && !/^#N\/A/.test(r[0]));
+    const rows = parseCSV(t).filter(r=>r.length>=3 && r[2].trim() && r[1].trim() !== MISS_TAG && /^(y|yes|ok|approved?|✓|✔)$/i.test(String(r[3]||"").trim()) && !/^timestamp$/i.test(r[0].trim()) && !/^#N\/A/.test(r[0]));
     $("cmt-list").innerHTML = rows.length ? rows.reverse().map(r=>`<div class="cmt"><b>${esc(r[1].trim()||"Anonymous")}</b><time>${esc(r[0].split(" ")[0])}</time><p>${esc(r[2].trim())}</p></div>`).join("")
       : `<p class="muted">No comments yet. Be the first.</p>`;
   }).catch(()=>{ $("cmt-list").innerHTML = `<p class="muted">Comments couldn't load right now.</p>`; });
