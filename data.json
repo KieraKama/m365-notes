@@ -22,7 +22,8 @@
     "Handbook Book view: a soft page-turn sound when you turn a page. Turn it off or on with the Sound button; your choice is remembered on this device.",
     "Handbook Print / PDF: now prints on A4, one book page per sheet, with no browser date or web address at the top and bottom. The cover lists the chapters with page numbers, and in a saved PDF the chapter names are links.",
     "New page: DAX formulas (More › DAX formulas, also linked from the Power BI and Power Automate notes). Every DAX function in Microsoft's DAX reference by group, each with what it does, the syntax and a Finance example; the most used ones are marked. Also: where you write DAX in Power BI, Finance measures to copy for an April–March year, using a DAX query in Power Automate (Run a query against a dataset), DAX query view and DAX user-defined functions. Checked on Microsoft Learn on 4 Dec 2026.",
-    "DAX formulas: functions are now grouped by what you want to do (for example \"Year to date and last year\", \"Look up from another table\", \"Rank, top N and previous row\"). Tap a group to see a short list; tap a function to open its syntax and example. There is also an All A–Z list with letter buttons."
+    "DAX formulas: functions are now grouped by what you want to do (for example \"Year to date and last year\", \"Look up from another table\", \"Rank, top N and previous row\"). Tap a group to see a short list; tap a function to open its syntax and example. There is also an All A–Z list with letter buttons.",
+    "New page: Copilot prompts (More › Copilot prompts; also linked from the Copilot app page, the Copilot Handbook and the Copilot sharing session). 24 ready prompts from a Copilot Prompt Library made with Microsoft 365 Copilot, grouped by what you want to do, with a \"Working with\" filter (Excel, PowerPoint, Word or PDF, Email, Power BI, Power Automate, Images, Website). Fill in the boxes and Copy gives the finished prompt; some prompts have examples that fill the boxes for you, and two add-on lines can be ticked (a quality check, and ask for a better way). Each prompt says it works on Basic (free Copilot Chat) and what Premium adds, checked on Microsoft Support and Microsoft Learn on 4 Dec 2026."
    ]
   },
   {
@@ -723,6 +724,26 @@
   [
    "Datasets - Execute Queries REST API (Microsoft Learn)",
    "https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/execute-queries"
+  ],
+  [
+   "How Copilot Chat works with and without a Microsoft 365 Copilot license (Microsoft Support)",
+   "https://support.microsoft.com/en-us/copilot-microsoft365-chat"
+  ],
+  [
+   "Create content using Microsoft Copilot Chat (Microsoft Support)",
+   "https://support.microsoft.com/en-us/microsoft-365-copilot/create-content-using-microsoft-365-copilot-chat"
+  ],
+  [
+   "Get started with Create in the Microsoft Copilot app (Microsoft Support)",
+   "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-create-in-the-microsoft-365-copilot-app"
+  ],
+  [
+   "Get started with Word, Excel, and PowerPoint Agents (Microsoft Support)",
+   "https://support.microsoft.com/topic/76691f5e-bb19-4029-a34d-33a00e0a0c4f"
+  ],
+  [
+   "Microsoft Copilot Chat overview (Microsoft Learn)",
+   "https://learn.microsoft.com/en-us/copilot/overview"
   ]
  ],
  "apps": [

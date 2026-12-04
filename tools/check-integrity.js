@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const dir = process.argv[2];
 if (!dir) { console.error('Usage: node tools/check-integrity.js <folder-with-original-json>'); process.exit(2); }
-const files = ['data.json', 'handbook.json', 'ribbon.json', 'formulas.json', 'filetypes.json', 'dax.json'];
+const files = ['data.json', 'handbook.json', 'ribbon.json', 'formulas.json', 'filetypes.json', 'dax.json', 'prompts.json'];
 // Paths whose change is intended and logged in data.json "changes".
 const ALLOWED = [
   /^data\.json:\.?versions\[(8|17)\]\.(v2016|v2019|v2021|v2024|fails)$/, // Python in Excel, PowerPoint Zoom (logged 27 Nov 2026)
