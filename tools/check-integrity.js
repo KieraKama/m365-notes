@@ -16,6 +16,7 @@ const ALLOWED = [
   /^data\.json:\.?features\[(33|58|60|89|91)\]\.steps\[\d+\]$/,   // PivotTable, From Folder, Merge, relationships, measures: basic-first steps; old steps kept in "further" (logged 1 Dec 2026)
   /^data\.json:\.?features\[22\]\.mistakes\[2\]$/,                       // XLOOKUP: removed a duplicate of the card's own #NAME? warning (logged 1 Dec 2026)
   /^data\.json:\.?features\[(139|144)\]\.use$/,                         // Sharing link types, Retention labels: wording (logged 1 Dec 2026)                          // Workspaces & Apps: F64 correction, verified on Microsoft Learn (logged 1 Dec 2026)
+  /^prompts\.json:\.?(version|credit|groups\[(1|3)\]\[2\])$/,                    // 10 Dec 2026: two new prompts; their groups' blurbs and the credit line name them
   /^dax\.json:\.?fns\[(35|224|268)\]\[5\]$/,                                   // example names made neutral: company, region, plant code (4 Dec 2026)
   /^data\.json:\.?features\[41\]\.use$/,                                       // example wording: raw material price (4 Dec 2026)
   /^handbook\.json:\.?subjects\[(0\]\.pages\[8|1\]\.pages\[5|2\]\.pages\[14|3\]\.pages\[6|4\]\.pages\[3|5\]\.pages\[2|6\]\.pages\[2|8\]\.pages\[8|11\]\.pages\[13)\]\.t$/ // "Interview Q&A" chapters renamed "What to know" (logged 4 Dec 2026)

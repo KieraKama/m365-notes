@@ -10,6 +10,12 @@
  },
  "changes": [
   {
+   "date": "2026-12-10",
+   "items": [
+    "Copilot prompts: two new prompts. “Prepare my performance review” finds what you did in the review period, with proof, and drafts your self-review plus private notes for the review meeting (on Basic it works from your own notes; with Premium Copilot looks in your emails, Teams chats, meetings and files). “Challenge my plan” has Copilot ask the hard questions before you propose a plan or make a decision. Both written for this site from ideas on CopilotTips."
+   ]
+  },
+  {
    "date": "2026-12-04",
    "items": [
     "New Handbook layout: read each subject as a Book (turn the pages, with a cover, contents and page numbers; two pages side by side on a wide screen) or as Slides (one idea per screen; swipe or use the ‹ › buttons). Quizzes and Q&A cards are tap to answer in both.",
@@ -753,6 +759,14 @@
   [
    "Data types and dot functions in Excel (Microsoft Support)",
    "https://support.microsoft.com/excel/data-types-dot-functions"
+  ],
+  [
+   "The Ultimate Performance Review Prompt (CopilotTips)",
+   "https://www.copilottips.com/blog/the-ultimate-performance-review-prompt"
+  ],
+  [
+   "Grill Me Copilot Skill (CopilotTips)",
+   "https://www.copilottips.com/blog/grill-me"
   ]
  ],
  "apps": [
