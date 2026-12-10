@@ -1,5 +1,5 @@
 {
- "version": "2026-12-04",
+ "version": "2026-12-10",
  "checked": "2026-12-04",
  "how": [
   "Pick what you want to do, then a prompt.",
@@ -25,14 +25,15 @@
   [
    "create",
    "Create something new",
-   "Images, slides, SOPs, sample data, plans, websites",
+   "Images, slides, SOPs, sample data, plans, websites, self-review",
    [
     "img",
     "ppt",
     "sop",
     "dummy",
     "plan",
-    "web"
+    "web",
+    "review"
    ]
   ],
   [
@@ -48,10 +49,11 @@
   [
    "check",
    "Check or verify",
-   "Check a file without changing it, or Copilot's answer",
+   "Check a file without changing it, Copilot's answer, or your own plan",
    [
     "check",
-    "qc"
+    "qc",
+    "grill"
    ]
   ],
   [
@@ -1350,6 +1352,147 @@
    "w": [],
    "note": "This helps Copilot act as a thinking partner rather than simply following instructions.",
    "s": "Better way"
+  },
+  {
+   "id": "review",
+   "n": "",
+   "t": "Prepare my performance review",
+   "use": "Yearly or year-end review: find what you did, with proof, and draft your self-review.",
+   "prep": "The review period, your job title and duties, and the headings of your review form if you have one. On Basic, also your own list of work done.",
+   "ex": "Prepare my self-review for April 2025 to March 2026 from my notes, under our appraisal form headings.",
+   "p": "Act as my performance review coach. Help me prepare my self-review for [REVIEW PERIOD].\nUse [WHERE TO LOOK]. Tell me which sources you could check and what you could not see.\nMy role: [JOB TITLE AND MAIN DUTIES]\n1) List what I achieved: work completed, problems solved, improvements made and help I gave others. Keep my own work separate from what the team did together.\n2) For each item, give the evidence: the date, where it came from, and any numbers such as time saved, cost saved, errors reduced or deadlines met. Mark which numbers are confirmed and which are estimates.\n3) Pick my strongest achievements and write the top five as Situation, Task, Action, Result.\n4) Write [WHAT I NEED] in the first person, in plain words. Headings from my review form: [FORM HEADINGS]\nIf no headings are given, use: Summary, Key results, Feedback received, Teamwork, Learning, Challenges, Areas to develop, Goals for next year.\n5) Separately, for me only: points to raise in the review meeting, questions my manager may ask with short answers, and what I could ask for, such as training, new responsibilities or a promotion.\nDo not invent achievements, numbers or feedback. Ask me about anything that is missing. Do not send or share anything.",
+   "f": [
+    [
+     "Review period",
+     "For example: April 2025 to March 2026",
+     [
+      "the last 12 months",
+      "this year so far"
+     ],
+     0
+    ],
+    [
+     "Where to look",
+     "Pick one or more",
+     [
+      "my Outlook emails",
+      "my Teams chats and meetings",
+      "my OneDrive and SharePoint files",
+      "only the notes I paste below"
+     ],
+     0
+    ],
+    [
+     "My role",
+     "Job title and main duties",
+     [],
+     1
+    ],
+    [
+     "What I need",
+     "",
+     [
+      "a self-review I can paste into our appraisal form",
+      "a self-review as a Word document",
+      "my top 5 achievements as short bullet points"
+     ],
+     0
+    ],
+    [
+     "Form headings",
+     "The headings on your review form, or leave it empty",
+     [],
+     1
+    ]
+   ],
+   "w": [
+    "word"
+   ],
+   "fills": [
+    [
+     "From my notes (Basic)",
+     [
+      "April 2025 to March 2026",
+      "only the notes I paste below",
+      "Finance executive: month-end closing, monthly forecast and variance reports, AP and AR",
+      "a self-review I can paste into our appraisal form",
+      "Job knowledge, Quality of work, Initiative, Teamwork, Training needs"
+     ]
+    ],
+    [
+     "From my work (Premium)",
+     [
+      "the last 12 months",
+      "my Outlook emails, my Teams chats and meetings, my OneDrive and SharePoint files",
+      "Accounts executive: payments, bank reconciliation and audit schedules",
+      "my top 5 achievements as short bullet points",
+      "Key results, Teamwork, Improvements made"
+     ]
+    ]
+   ],
+   "prem": "With Premium, pick your emails, Teams chats and meetings, and files under Where to look: Copilot finds the evidence itself, but only in what your account can open.",
+   "note": "Start a few weeks before your review. Check every date and number before you hand it in: Copilot can miss work, and can mix up your work with the team's.",
+   "from": [
+    "CopilotTips: The Ultimate Performance Review Prompt",
+    "https://www.copilottips.com/blog/the-ultimate-performance-review-prompt"
+   ],
+   "s": "Performance review"
+  },
+  {
+   "id": "grill",
+   "n": "",
+   "t": "Challenge my plan",
+   "use": "Before you propose a plan or make a decision: Copilot asks the hard questions first.",
+   "prep": "Your plan, decision or idea in a few lines: what, why and who it affects.",
+   "ex": "Challenge my proposal to move the monthly accrual list from emailed Excel files to one shared Microsoft List.",
+   "p": "Act as a tough but fair reviewer of my [PLAN / DECISION / IDEA].\nHere it is: [DESCRIBE IT]\nDo not rewrite it for me. Interview me instead. Ask one to three questions at a time, starting with the weakest points. After each question, tell me what you would answer and why. Point out assumptions I have not checked, risks, costs, and who may object.\nBe [HOW TOUGH].\nWhen I type SUMMARY, list what we agreed, the assumptions still open, the main risks and my next step.",
+   "f": [
+    [
+     "What it is",
+     "",
+     [
+      "plan",
+      "decision",
+      "idea",
+      "proposal"
+     ],
+     0
+    ],
+    [
+     "Describe it",
+     "A few lines: what, why and who it affects",
+     [],
+     1
+    ],
+    [
+     "How tough",
+     "",
+     [
+      "friendly",
+      "challenging",
+      "tough"
+     ],
+     0
+    ]
+   ],
+   "w": [],
+   "fills": [
+    [
+     "Example",
+     [
+      "proposal",
+      "Move the monthly accrual list from Excel files sent by email to one shared Microsoft List, with approvals in Power Automate. Goal: fewer late and duplicate entries at month-end.",
+      "challenging"
+     ]
+    ]
+   ],
+   "prem": "With Premium, Copilot can also check your plan against related emails, chats and files that you can open.",
+   "note": "Answer each round in your own words, and disagree when you know better: the point is to test the plan, not to agree.",
+   "from": [
+    "CopilotTips: Grill Me",
+    "https://www.copilottips.com/blog/grill-me"
+   ],
+   "s": "Challenge my plan"
   }
  ],
  "tips": [
@@ -1362,7 +1505,7 @@
   "Always review generated numbers, citations, code and outputs before using them."
  ],
  "remind": "The best prompt is not necessarily the longest. Start with the outcome, add relevant context, set boundaries, and tell Copilot what a successful result should look like.",
- "credit": "The prompts come from a Copilot Prompt Library drafted with Microsoft 365 Copilot (version 1.0, December 2026). The prompt wording is kept as Copilot wrote it; the boxes, examples and Basic or Premium notes were added for this site.",
+ "credit": "Most prompts come from a Copilot Prompt Library drafted with Microsoft 365 Copilot (version 1.0, December 2026): their wording is kept as Copilot wrote it, and the boxes, examples and Basic or Premium notes were added for this site. “Prepare my performance review” and “Challenge my plan” were written for this site from ideas on CopilotTips.",
  "source": [
   [
    "How Copilot Chat works with and without a Microsoft 365 Copilot license (Microsoft Support)",
@@ -1387,6 +1530,14 @@
   [
    "Get better Copilot responses with great prompting (Microsoft Support)",
    "https://support.microsoft.com/en-us/microsoft-365-copilot/get-better-copilot-responses-with-great-prompting"
+  ],
+  [
+   "The Ultimate Performance Review Prompt (CopilotTips)",
+   "https://www.copilottips.com/blog/the-ultimate-performance-review-prompt"
+  ],
+  [
+   "Grill Me Copilot Skill (CopilotTips)",
+   "https://www.copilottips.com/blog/grill-me"
   ]
  ]
 }
